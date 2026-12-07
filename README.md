@@ -5,7 +5,7 @@
 
 ![BenchStack benchmark score atlas](docs/assets/score-atlas.svg)
 
-Six independent benchmark views, generated from the original run data. No blended overall score. Missing results are omitted, not zero; concurrency, judges and scoring denominators differ.
+Each benchmark lists the highest score first, with the model and configuration beside each bar. No blended overall score. Missing results are omitted, not zero; concurrency, judges and scoring denominators differ.
 
 ## Hardware Under Test (`hawg`)
 
