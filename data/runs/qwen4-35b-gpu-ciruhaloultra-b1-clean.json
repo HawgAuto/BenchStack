@@ -257,6 +257,30 @@
         "version": 1,
         "wall_duration_ms": 904606.5619129804
       }
+    },
+    "aa_omniscience": {
+      "score": -31.17,
+      "accuracy_pct": 7.0,
+      "hallucination_pct": 41.04,
+      "abstained": 329,
+      "total": 600,
+      "wall_s": 4398.4,
+      "concurrency": 8,
+      "judge": "gemini-4-hydrogen"
+    },
+    "aa_lcr": {
+      "score": 73.0,
+      "raw": "73/100",
+      "wall_s": 6650.9,
+      "concurrency": 4,
+      "judge": "gemini-4-hydrogen"
+    },
+    "tb21_s01": {
+      "score": 50.0,
+      "raw": "4/8",
+      "scored": 8,
+      "wall_s": 13549.2,
+      "concurrency": 1
     }
   },
   "model_name": "Qwen4-35B-A3B (CiruHaloUltra Q8_0)",
@@ -270,7 +294,7 @@
   "context_len": 262144,
   "sampling": "Qwen4 Thinking Official: temp=1.0, top_p=0.95, top_k=20, effort=high",
   "status": "complete",
-  "notes": "Clean-box B=1 Solo rerun with 600s timeout cap removed (HumanEval+ 3600s, Hermes20 unlimited) + AA-AgentPerf-Local (recorded policy).",
+  "notes": "105 GiB fixed GTT pool (100% solo). ToolEval (92), HumanEval+ (90.85%), HermesAgent-20 (86.75), AA-AgentPerf (24.07 tok/s), and TB2.1 Shard 1 (4/8 = 50.0%) all run clean B=1 Solo with 600s cap removed; AA-Omniscience (-31.17, 600Q) and AA-LCR (73.0%, 100Q) from solo fixed-pool run.",
   "date": "2026-12-07",
   "co_resident": false
 }
