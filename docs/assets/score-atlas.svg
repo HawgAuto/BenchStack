@@ -21,8 +21,8 @@
 <rect x="105.0" y="247.0" width="220.89999999999998" height="12" rx="3" fill="#a99bff" opacity=".8"/>
 <text x="382" y="257.0" text-anchor="end" font-size="12">94</text>
 <text x="58" y="279.0" font-size="12" fill="#64b5ff">03</text>
-<rect x="105.0" y="269.0" width="213.85000000000002" height="12" rx="3" fill="#64b5ff" opacity=".8"/>
-<text x="382" y="279.0" text-anchor="end" font-size="12">91</text>
+<rect x="105.0" y="269.0" width="216.20000000000005" height="12" rx="3" fill="#64b5ff" opacity=".8"/>
+<text x="382" y="279.0" text-anchor="end" font-size="12">92</text>
 <text x="58" y="301.0" font-size="12" fill="#ffb86b">04</text>
 <rect x="105.0" y="291.0" width="204.45" height="12" rx="3" fill="#ffb86b" opacity=".8"/>
 <text x="382" y="301.0" text-anchor="end" font-size="12">87</text>
@@ -41,18 +41,21 @@
 <text x="604.5" y="382" text-anchor="middle" font-size="11" fill="#b0bdd4">50</text>
 <path d="M722.0 239v128" stroke="#33405a"/>
 <text x="722.0" y="382" text-anchor="middle" font-size="11" fill="#b0bdd4">100</text>
-<text x="440" y="257" font-size="12" fill="#a99bff">01</text>
-<rect x="487.0" y="247" width="227.83249999999998" height="12" rx="3" fill="#a99bff" opacity=".8"/>
-<text x="764" y="257" text-anchor="end" font-size="12">96.95</text>
-<text x="440" y="281" font-size="12" fill="#ffb86b">04</text>
-<rect x="487.0" y="271" width="210.63049999999998" height="12" rx="3" fill="#ffb86b" opacity=".8"/>
-<text x="764" y="281" text-anchor="end" font-size="12">89.63</text>
-<text x="440" y="305" font-size="12" fill="#f582ae">05</text>
-<rect x="487.0" y="295" width="219.23149999999998" height="12" rx="3" fill="#f582ae" opacity=".8"/>
-<text x="764" y="305" text-anchor="end" font-size="12">93.29</text>
-<text x="440" y="329" font-size="12" fill="#d7dd80">06</text>
-<rect x="487.0" y="319" width="216.36450000000002" height="12" rx="3" fill="#d7dd80" opacity=".8"/>
-<text x="764" y="329" text-anchor="end" font-size="12">92.07</text>
+<text x="440" y="257.0" font-size="12" fill="#a99bff">01</text>
+<rect x="487.0" y="247.0" width="227.83249999999998" height="12" rx="3" fill="#a99bff" opacity=".8"/>
+<text x="764" y="257.0" text-anchor="end" font-size="12">96.95</text>
+<text x="440" y="279.0" font-size="12" fill="#64b5ff">03</text>
+<rect x="487.0" y="269.0" width="230.69949999999994" height="12" rx="3" fill="#64b5ff" opacity=".8"/>
+<text x="764" y="279.0" text-anchor="end" font-size="12">98.17</text>
+<text x="440" y="301.0" font-size="12" fill="#ffb86b">04</text>
+<rect x="487.0" y="291.0" width="210.63049999999998" height="12" rx="3" fill="#ffb86b" opacity=".8"/>
+<text x="764" y="301.0" text-anchor="end" font-size="12">89.63</text>
+<text x="440" y="323.0" font-size="12" fill="#f582ae">05</text>
+<rect x="487.0" y="313.0" width="219.23149999999998" height="12" rx="3" fill="#f582ae" opacity=".8"/>
+<text x="764" y="323.0" text-anchor="end" font-size="12">93.29</text>
+<text x="440" y="345.0" font-size="12" fill="#d7dd80">06</text>
+<rect x="487.0" y="335.0" width="216.36450000000002" height="12" rx="3" fill="#d7dd80" opacity=".8"/>
+<text x="764" y="345.0" text-anchor="end" font-size="12">92.07</text>
 <rect x="804" y="175" width="358" height="220" rx="14" fill="#141e32" stroke="#2b3853"/>
 <text x="822" y="204" font-size="18" font-weight="700">HermesAgent-20</text>
 <text x="822" y="224" font-size="12" fill="#b0bdd4">/ 100 · higher is better</text>

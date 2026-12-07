@@ -24,7 +24,7 @@ Six independent benchmark views, generated from the original run data. No blende
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **ERNIE-5.5-Flash (HTR v3)** | vLLM-HTR v0.3.0 / v0.3.1 | 🔴 GPU | B=1 Solo | 96 GiB | **94** (21.3m) | **96.95%** (58.4m) | **95.50** (13.6m) | **18.50** | **84.0%** | **50.00%** (4/8) | — |
 | **LFM3-1.7B (HTR-SO4 v2 K5)** | HTR-xdna-server (Zero-GPU NPU) | 🟢 NPU | B=1 Solo | 2 GiB | — | — | — | — | — | — | — |
-| **Qwen3.8-Flash-Next (HTR v0.2.5)** | vLLM-HTR v0.2.0 / v0.2.5 | 🔴 GPU | B=1 Solo | — | **91** (33.5m) | — | **100.0** (14.7m) | — | — | **50.00%** (4/8) | — |
+| **Qwen3.8-Flash-Next (HTR v0.2.5)** | vLLM-HTR v0.2.0 / v0.2.5 | 🔴 GPU | B=1 Solo | — | **92** (26.1m) | **98.17%** (100.1m) | **100.0** (14.7m) | — | — | **50.00%** (4/8) | — |
 | **Qwen4-35B-A3B (CiruHaloUltra Q8_0)** | hrx-loom 0.3.0 (fixed pool) | 🔴 GPU | Batched (B=8/B=4 solo) + B=1 TB2.1 | 105 GiB | **87** (5.8m) | **89.63%** (52.6m) | **79.50** (19.7m) | **-31.17** | **73.0%** | — | — |
 | **Qwen4-35B-A3B (HTR-SO4 Wave 74)** | HTR-xdna-server (Zero-GPU NPU) | 🟢 NPU | Batched (B=8/B=4) + B=1 TB2.1 | 30 GiB | **87** (4.5m) | **92.07%** (15.5m) | **88.75** (9.7m) | **-37.50** | **69.0%** | **62.50%** (5/8) | — |
 | **Qwen4-35B-A3B (Halogen HT4)** | halogen-flash-server 0.22.2 | 🔴 GPU | Batched (B=8/B=4 co-gen) + B=1 TB2.1 | 42 GiB | **90** (3.3m) | **93.29%** (8.5m) | **91.75** (4.4m) | **-39.50** | **65.0%** | **57.14%** (4/7 scored (4/8)) | — |
