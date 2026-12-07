@@ -13,13 +13,13 @@
   "context_len": 262144,
   "sampling": "xhigh thinking, temp=1.0, top_p=0.95",
   "status": "partial",
-  "notes": "HermesAgent-20 scored 100.0 (20/20, 2000/2000) on v0.2.5 task-replay (up from 91.50 on v0.2.0). ToolEval 91 (125/138) from v0.2.0; TB2.1 Shard 1 4/8 (50.0%, 0 errors) on Htr5Core xhigh.",
+  "notes": "Verified HTR v0.2.5 task-replay: HumanEval+ 98.17% (161/164), ToolEval 92, HermesAgent-20 100.0 (20/20, 2000/2000; 91.5 on v0.2.0), TB2.1 Shard 1 4/8 (50.0%, 0 errors on Htr5Core xhigh). AA-LCR & AA-Omniscience queued.",
   "scores": {
     "tooleval": {
-      "score": 91,
-      "raw": "125/138 (90.58%)",
-      "breakdown": "59P/7Pt/3F",
-      "wall_s": 2011.1,
+      "score": 92,
+      "raw": "127/138 (92.03%)",
+      "breakdown": "62P/3Pt/4F",
+      "wall_s": 1565.4,
       "concurrency": 1
     },
     "hermes20": {
