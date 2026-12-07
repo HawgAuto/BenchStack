@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate README.md and interactive docs/index.html leaderboards from data/runs/*.json."""
 import json
-from datetime import datetime, timezone
+from visuals import CSS, SECTION, JS, overview_svg
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,12 +34,16 @@ def load_runs() -> list[dict]:
 
 
 def build_readme(runs: list[dict], hw: dict) -> str:
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    now = max((r.get("date", "") for r in runs), default="unknown")
     lines = [
         "# BenchStack — HawgAuto Local AI Inference Leaderboards",
         "",
         "> **Reproducible local model + engine + accelerator benchmarks on AMD Strix Halo (`gfx1151` GPU + `XDNA2` Zero-GPU NPU) & CUDA workstations.**",
-        f"> *Auto-generated from [`data/runs/`](data/runs/) · Updated `{now}` · Interactive UI in [`docs/index.html`](docs/index.html)*",
+        f"> *Auto-generated from [`data/runs/`](data/runs/) · Latest run `{now}` · [Open the interactive dashboard](https://hawgauto.github.io/BenchStack/)*",
+        "",
+        "![BenchStack benchmark score atlas](docs/assets/score-atlas.svg)",
+        "",
+        "Six independent benchmark views, generated from the original run data. No blended overall score. Missing results are omitted, not zero; concurrency, judges and scoring denominators differ.",
         "",
         "## Hardware Under Test (`hawg`)",
         "",
@@ -58,12 +62,9 @@ def build_readme(runs: list[dict], hw: dict) -> str:
         "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
 
+    # Stable alphabetical presentation; never imply an average across unequal suites.
     def sort_key(r):
-        sc = r.get("scores") or {}
-        vals = [sc[k]["score"] for k in ("tooleval", "humaneval_plus", "hermes20", "aa_lcr") if k in sc and sc[k].get("score") is not None]
-        has_data = 1 if vals else 0
-        avg = sum(vals) / len(vals) if vals else -999
-        return (-has_data, -avg, r["run_id"])
+        return (r["model_name"], r["run_id"])
 
     for r in sorted(runs, key=sort_key):
         sc = r.get("scores") or {}
@@ -86,7 +87,7 @@ def build_readme(runs: list[dict], hw: dict) -> str:
         "",
         "---",
         "",
-        "## Qwen4-35B-A3B Engine Showdown (NPU vs Halogen vs CiruHaloUltra vs Atlas NVFP4)",
+        "## Qwen4-35B-A3B Engine Showdown (NPU vs Halogen vs CiruHaloUltra)",
         "",
         "Exact same base model (`Qwen/Qwen4-35B-A3B`) evaluated with official Thinking Mode sampling (`temp=1.0, top_p=0.95, top_k=20, reasoning_effort=\"high\"`) across competing local Strix Halo engines:",
         "",
@@ -123,10 +124,11 @@ def build_readme(runs: list[dict], hw: dict) -> str:
         "",
         "## Updating the Leaderboards",
         "",
-        "Add or update a JSON file in `data/runs/` (or run `python3 scripts/ingest_campaign.py ...`), then regenerate `README.md` and `docs/index.html`:",
+        "Add or update a JSON file in `data/runs/` (or run `python3 scripts/ingest_campaign.py ...`), then regenerate `README.md`, `docs/index.html`, and the README SVG atlas:",
         "",
         "```bash",
         "python3 scripts/build_leaderboards.py",
+        "python3 -m unittest discover -s scripts -p 'test_*.py' -v",
         "```",
         "",
     ]
@@ -134,7 +136,7 @@ def build_readme(runs: list[dict], hw: dict) -> str:
 
 
 def build_html(runs: list[dict], hw: dict) -> str:
-    payload = json.dumps({"generated_utc": datetime.now(timezone.utc).isoformat(), "hardware": hw, "runs": runs})
+    payload = json.dumps({"hardware": hw, "runs": runs, "benchmarks": json.loads((DATA / "benchmarks.json").read_text())["benchmarks"]}).replace("<", "\\u003c")
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -172,13 +174,14 @@ def build_html(runs: list[dict], hw: dict) -> str:
   .note-card {{ background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 12.5px; line-height: 1.5; }}
   .note-card h3 {{ margin: 0 0 6px; font-size: 14px; color: var(--accent); }}
   .note-meta {{ color: var(--muted); font-size: 11.5px; margin-bottom: 6px; }}
+{CSS}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <div>
-      <h1>HawgAuto / BenchStack</h1>
+      <h1>BenchStack</h1>
       <div class="sub">Local AI Inference Leaderboards &amp; Reproducible Benchmark Repository · AMD Strix Halo GPU &amp; Zero-GPU XDNA2 NPU</div>
     </div>
     <div class="hw-pill" id="hwBox"></div>
@@ -193,6 +196,7 @@ def build_html(runs: list[dict], hw: dict) -> str:
     <input id="searchBox" type="search" placeholder="Filter model / engine..." style="margin-left:auto; min-width:220px; cursor:text;" />
   </div>
 
+{SECTION}
   <div class="table-wrap">
     <table id="lbTable">
       <thead>
@@ -226,6 +230,7 @@ let curFilter = 'all';
 let sortKey = 'hermes20';
 let sortAsc = false;
 const METRICS = ['tooleval','humaneval_plus','hermes20','aa_omniscience','aa_lcr','tb21_s01','agentperf'];
+{JS}
 
 function valOf(r, k) {{
   if (METRICS.includes(k)) return r.scores?.[k]?.score ?? null;
@@ -243,6 +248,7 @@ function render() {{
     return true;
   }});
 
+  renderCharts(rows);
   const best = {{}};
   for (const m of METRICS) {{
     const vals = rows.map(r => valOf(r, m)).filter(v => v !== null);
@@ -264,15 +270,15 @@ function render() {{
     const isBest = best[m] !== undefined && obj.score === best[m] && rows.length > 1;
     const sub = obj.raw ? obj.raw : (obj.wall_s ? `${{(obj.wall_s/60).toFixed(1)}}m` : '');
     const wall = (obj.raw && obj.wall_s) ? ` · ${{(obj.wall_s/60).toFixed(1)}}m` : '';
-    return `<td class="num ${{isBest ? 'best' : ''}}">${{obj.score}}${{suf}}${{sub ? `<span class="subval">${{sub}}${{wall}}</span>` : ''}}</td>`;
+    return `<td class="num ${{isBest ? 'best' : ''}}">${{obj.score}}${{suf}}${{sub ? `<span class="subval">${{esc(sub)}}${{esc(wall)}}</span>` : ''}}</td>`;
   }};
 
   document.querySelector('#lbTable tbody').innerHTML = rows.map(r => `
     <tr>
-      <td><strong>${{r.model_name}}</strong><span class="subval">${{r.quantization}}</span></td>
-      <td>${{r.engine}}<span class="subval">${{r.date}} · ${{r.status}}</span></td>
+      <td><strong>${{esc(r.model_name)}}</strong><span class="subval">${{esc(r.quantization)}}</span></td>
+      <td>${{esc(r.engine)}}<span class="subval">${{esc(r.date)}} · ${{esc(r.status)}}</span></td>
       <td><span class="badge ${{r.accelerator_class}}">${{r.accelerator_class.toUpperCase()}}</span></td>
-      <td>${{r.concurrency_mode}}</td>
+      <td>${{esc(r.concurrency_mode)}}</td>
       <td class="num">${{r.memory_gib ? r.memory_gib.toFixed(0)+' GiB' : '—'}}</td>
       ${{cell(r,'tooleval')}}
       ${{cell(r,'humaneval_plus','%')}}
@@ -286,9 +292,9 @@ function render() {{
 
   document.getElementById('notesGrid').innerHTML = rows.map(r => `
     <div class="note-card">
-      <h3>${{r.model_name}} — ${{r.engine}}</h3>
-      <div class="note-meta">${{r.run_id}} · ${{r.sampling}}</div>
-      <div>${{r.notes || ''}}</div>
+      <h3>${{esc(r.model_name)}} — ${{esc(r.engine)}}</h3>
+      <div class="note-meta">${{esc(r.run_id)}} · ${{esc(r.sampling)}}</div>
+      <div>${{esc(r.notes || '')}}</div>
     </div>
   `).join('');
 }}
@@ -315,6 +321,9 @@ render();
 def main():
     hw = json.loads((DATA / "hardware.json").read_text(encoding="utf-8"))
     runs = load_runs()
+    assets = ROOT / "docs" / "assets"
+    assets.mkdir(parents=True, exist_ok=True)
+    (assets / "score-atlas.svg").write_text(overview_svg(runs), encoding="utf-8")
     (ROOT / "README.md").write_text(build_readme(runs, hw), encoding="utf-8")
     (ROOT / "docs" / "index.html").write_text(build_html(runs, hw), encoding="utf-8")
     print(f"Built README.md and docs/index.html from {len(runs)} runs cleanly.")
