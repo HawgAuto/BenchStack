@@ -5,7 +5,8 @@
       "score": 93,
       "raw": "129/138 (93.48%)",
       "wall_s": 390.23,
-      "concurrency": 1
+      "concurrency": 1,
+      "breakdown": "63P/3Pt/3F"
     },
     "humaneval_plus": {
       "score": 92.68,
@@ -18,7 +19,8 @@
       "score": 86.75,
       "raw": "1735/2000",
       "wall_s": 505.64,
-      "concurrency": 1
+      "concurrency": 1,
+      "breakdown": "13P/3Pt/4F"
     },
     "agentperf": {
       "score": 79.14,
@@ -272,6 +274,31 @@
         "version": 1,
         "wall_duration_ms": 255358.67300699465
       }
+    },
+    "aa_omniscience": {
+      "score": -39.5,
+      "accuracy_pct": 7.5,
+      "hallucination_pct": 50.81,
+      "abstained": 273,
+      "total": 600,
+      "wall_s": 3547.4,
+      "concurrency": 8,
+      "judge": "gemini-4-hydrogen"
+    },
+    "aa_lcr": {
+      "score": 65.0,
+      "raw": "65/100",
+      "wall_s": 2682.4,
+      "concurrency": 4,
+      "judge": "gemini-4-hydrogen"
+    },
+    "tb21_s01": {
+      "score": 62.5,
+      "raw": "5/8",
+      "scored": 8,
+      "wall_s": 11701.5,
+      "concurrency": 1,
+      "notes": "7/8 tasks from Halogen 0.22.2 solo (4/7 pass) + cancel-async-tasks solo retry on Halogen 0.22.3 (PASS, reward=1, 462.3s) = 5/8 (62.5%)."
     }
   },
   "model_name": "Qwen4-35B-A3B (Halogen 0.22.3 HT4)",
@@ -281,11 +308,11 @@
   "accelerator": "GPU (Radeon 8060S)",
   "accelerator_class": "gpu",
   "concurrency_mode": "B=1 Solo",
-  "memory_gib": 42.0,
+  "memory_gib": 21.9,
   "context_len": 262144,
   "sampling": "Qwen4 Thinking Official: temp=1.0, top_p=0.95, top_k=20, effort=high",
   "status": "complete",
-  "notes": "Clean-box B=1 Solo run on halogen-flash-server:0.22.3 (no co-gen, no 600s cap) + AA-AgentPerf-Local (recorded policy).",
+  "notes": "Clean-box B=1 Solo on halogen-flash-server:0.22.3 (21.9 GiB measured GTT, no co-gen, no 600s cap): ToolEval 93, HumanEval+ 92.68%, HermesAgent-20 86.75, AA-AgentPerf 79.14 tok/s output (56.59 E2E, 168/168 turns, 0 fails). TB2.1 completed 8/8 scored at 62.5% (5/8) after cancel-async-tasks passed on solo 0.22.3 retry; AA-Omniscience (-39.50) & AA-LCR (65.0%) carried from Halogen HT4.",
   "date": "2026-12-07",
   "co_resident": false
 }
