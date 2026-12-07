@@ -10,6 +10,7 @@
   "accelerator_class": "gpu",
   "concurrency_mode": "B=1 Solo",
   "co_resident": false,
+  "memory_gib": 86.3,
   "context_len": 262144,
   "sampling": "xhigh thinking, temp=1.0, top_p=0.95",
   "status": "partial",
