@@ -44,13 +44,16 @@
       "abstained": 184,
       "total": 600,
       "judge": "gpt-4.1-mini",
-      "v11_300q_idx": -0.67
+      "v11_300q_idx": -0.67,
+      "wall_s": 5744.4,
+      "concurrency": 1
     },
     "aa_lcr": {
       "score": 84.0,
       "raw": "84/100",
       "judge": "AGY-native",
-      "concurrency": 1
+      "concurrency": 1,
+      "wall_s": 10881.1
     },
     "tb21_s01": {
       "score": 62.5,

@@ -161,6 +161,19 @@ assert(lcrSvg.includes('data-run="qwen4-35b-gpu-halogen-ht4-batched" data-x="42"
 assert(lcrSvg.includes('data-run="qwen4-35b-gpu-ciruhaloultra-batched" data-x="105" data-y="73" data-pareto="0"'), 'CiruHalo should be dominated on AA-LCR');
 assert(lcrSvg.includes('class="pareto-line"'), 'Pareto frontier line missing');
 
+// 2b. Verify ERNIE appears on ALL 3 tradeoff plots & both bar charts for AA-Omniscience & AA-LCR, and suite pills switch suites cleanly
+for (const suite of ['aa_omniscience', 'aa_lcr']) {
+  selectSuite(suite);
+  assert(chartSelect.value === suite, 'selectSuite did not update chartSelect');
+  assert(node('atlasSuitePills').innerHTML.includes(`data-suite-pill="${suite}"`), 'suite pill missing');
+  for (const plot of ['size_quality', 'speed_quality', 'speed_size']) {
+    curPlot = plot; render();
+    assert(node('tradeoffPlot').innerHTML.includes('data-run="ernie55-flash-htr-v3"'), `ERNIE missing on ${plot}/${suite}`);
+  }
+  assert(node('scoreChart').innerHTML.includes('data-run="ernie55-flash-htr-v3"'), `ERNIE missing on scoreChart/${suite}`);
+  assert(node('wallChart').innerHTML.includes('data-run="ernie55-flash-htr-v3"'), `ERNIE missing on wallChart/${suite}`);
+}
+
 // 3. Verify inspector updates on selectRun and includes ERNIE TB2.1 correction note
 selectRun('ernie55-flash-htr-v3');
 const insp = node('tradeoffInspector').innerHTML;

@@ -226,8 +226,9 @@ SECTION = """
 
 <div class="section-head">
   <h2>The benchmark atlas</h2>
-  <span class="chart-copy" style="margin:0">Ranked bars synced to the active suite &amp; filters · click any row to inspect</span>
+  <div class="pill-bar" id="atlasSuitePills" aria-label="Switch benchmark suite"></div>
 </div>
+<p class="chart-copy" style="margin-top:-4px">Ranked bars synced to the active suite &amp; filters · click any suite pill to switch, or click any bar to inspect</p>
 <div class="chart-grid">
  <section class="chart-card"><h3 id="scoreHeading">Benchmark score</h3><div class="chart-copy" id="scoreDefinition"></div><div class="chart-plot" id="scoreChart"></div></section>
  <section class="chart-card"><h3>Time to complete the suite</h3><div class="chart-copy">Recorded wall-clock minutes · lower is better · mixed workload conditions</div><div class="chart-plot" id="wallChart"></div></section>
@@ -284,6 +285,20 @@ const chartSelect = document.getElementById('chartMetric');
 chartSelect.innerHTML = DATA.benchmarks.map(b => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');
 chartSelect.value = 'hermes20';
 chartSelect.onchange = render;
+
+function selectSuite(id) {
+ chartSelect.value = id;
+ render();
+}
+
+function renderSuitePills(activeId) {
+ const wrap = document.getElementById('atlasSuitePills');
+ if (!wrap) return;
+ wrap.innerHTML = DATA.benchmarks.map(b => {
+   const label = b.name.replace(' Standard-69','').replace(' 164','').replace(' 600','').replace(' 100','').replace('AA-AgentPerf-Local','AgentPerf');
+   return `<button class="pill-btn${b.id === activeId ? ' active' : ''}" data-suite-pill="${esc(b.id)}" onclick="selectSuite('${esc(b.id)}')">${esc(label)}</button>`;
+ }).join('');
+}
 
 const paretoBox = document.getElementById('togglePareto');
 if (paretoBox) paretoBox.onchange = () => { showPareto = !!paretoBox.checked; render(); };
@@ -597,6 +612,7 @@ function chartRows(target, items, low, high, unit) {
 
 function renderCharts(rows) {
  const key = chartSelect.value, meta = DATA.benchmarks.find(b => b.id === key);
+ renderSuitePills(key);
  const coverage = rows.reduce((n,r) => n + DATA.benchmarks.filter(b => r.scores?.[b.id]?.score != null).length,0);
  const { frontCount } = renderTradeoff(rows, key, meta);
  document.getElementById('stats').innerHTML =
