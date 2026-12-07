@@ -1,0 +1,11 @@
+{
+  "host": "hawg",
+  "platform": "GMKtec EVO-X2 (AMD Strix Halo)",
+  "cpu": "AMD Ryzen AI Max+ 395 (16C/32T Zen 5, AVX-512)",
+  "igpu": "AMD Radeon 8060S (RDNA 3.5, gfx1151, 40 CUs, unified LPDDR5X)",
+  "npu": "AMD XDNA2 Ryzen AI NPU (32 AIE2P tiles, 50+ TOPS, zero GPU)",
+  "memory": "128 GB LPDDR5X-8000 unified memory (~123.5 GiB OS-visible, ~256 GB/s)",
+  "dgpu": "2x NVIDIA GeForce RTX 3090 (24 GB GDDR6X each, eGPU/PCIe)",
+  "storage": "NVMe Gen4 SSD (used for zero-copy PLE table streaming where applicable)",
+  "os": "Ubuntu 24.04 LTS, ROCm 10 / HIP 7.15, Linux amdxdna"
+}

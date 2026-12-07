@@ -1,0 +1,60 @@
+{
+  "benchmarks": [
+    {
+      "id": "tooleval",
+      "name": "ToolEval Standard-69",
+      "metric": "native_final_score",
+      "unit": "/ 100",
+      "higher_is_better": true,
+      "description": "69-scenario multi-turn tool-calling evaluation (138 max raw points, deterministic harness)."
+    },
+    {
+      "id": "humaneval_plus",
+      "name": "HumanEval+ 164",
+      "metric": "pass_rate_pct",
+      "unit": "%",
+      "higher_is_better": true,
+      "description": "Repaired 164-task HumanEval+ code-execution benchmark in isolated Docker sandbox (pass@1)."
+    },
+    {
+      "id": "hermes20",
+      "name": "HermesAgent-20",
+      "metric": "mean_score",
+      "unit": "/ 100",
+      "higher_is_better": true,
+      "description": "20-scenario end-to-end Hermes coding/memory/tool agent benchmark (local-v3 verifier, 2000 max points)."
+    },
+    {
+      "id": "aa_omniscience",
+      "name": "AA-Omniscience 600",
+      "metric": "omniscience_index",
+      "unit": "idx",
+      "higher_is_better": true,
+      "description": "Artificial Analysis Omniscience-Public (600Q knowledge & calibration index = 100*(correct-incorrect)/total)."
+    },
+    {
+      "id": "aa_lcr",
+      "name": "AA-LCR 100",
+      "metric": "accuracy_pct",
+      "unit": "%",
+      "higher_is_better": true,
+      "description": "Artificial Analysis Long Context Reasoning (100Q across 30 ~100K-token document packs)."
+    },
+    {
+      "id": "tb21_s01",
+      "name": "TB2.1 Shard 1",
+      "metric": "accuracy_pct",
+      "unit": "%",
+      "higher_is_better": true,
+      "description": "Terminal-Bench 2.1 Shard 1 (8 containerized real-world systems/engineering tasks, Terminus-2 agent, B=1 solo)."
+    },
+    {
+      "id": "agentperf",
+      "name": "AA-AgentPerf-Local",
+      "metric": "output_tps",
+      "unit": "tok/s",
+      "higher_is_better": true,
+      "description": "Artificial Analysis AgentPerf-Local (agentperf-default-v1 multi-turn agentic serving throughput & TTFT)."
+    }
+  ]
+}

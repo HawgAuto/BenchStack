@@ -1,0 +1,26 @@
+{
+  "run_id": "lfm3-1.7b-npu-so4-v2-k5",
+  "date": "2026-12-07",
+  "campaign": "clean-b1-5way-20261207",
+  "model_name": "LFM3-1.7B (HTR-SO4 v2 K5)",
+  "model_family": "LFM3-1.7B",
+  "engine": "HTR-xdna-server (Zero-GPU NPU)",
+  "quantization": "SO4-K5.0 (5.00 BPW, v2 calibrated, 1.61 GB total)",
+  "accelerator": "NPU (XDNA2 + Zen 5, 0% GPU)",
+  "accelerator_class": "npu",
+  "concurrency_mode": "B=1 Solo",
+  "co_resident": false,
+  "memory_gib": 2.2,
+  "context_len": 262144,
+  "sampling": "LFM3 Official: temp=0.1, top_k=50, rep_penalty=1.1",
+  "status": "queued",
+  "notes": "Verified v2 K5 quantization scorecard vs BF16: 6-domain KL=0.03391 (-94.0% vs v1), 6-domain Top-1 agreement=93.27%, PPL=11.6479 vs BF16 11.6069. Clean B=1 benchmark suite queued next.",
+  "quant_metrics": {
+    "six_domain_kl": 0.03391,
+    "six_domain_top1_pct": 93.27,
+    "six_domain_ppl": 11.6479,
+    "bf16_ppl": 11.6069,
+    "wikitext2_ppl": 19.6468
+  },
+  "scores": {}
+}

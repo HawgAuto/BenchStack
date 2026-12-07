@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BenchStack — HawgAuto Local AI Leaderboards</title>
+<style>
+  :root {
+    --bg: #0b0f17; --card: #121826; --border: #232d42; --text: #e6edf7;
+    --muted: #8b9bb4; --accent: #58a6ff; --npu: #3fb950; --gpu: #f78166; --gold: #e3b341;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 28px 20px 60px; }
+  header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 22px; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; }
+  .sub { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .hw-pill { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; align-items: center; }
+  button, select, input { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 13px; cursor: pointer; }
+  button.active { border-color: var(--accent); background: #19263d; color: #fff; }
+  .table-wrap { overflow-x: auto; background: var(--card); border: 1px solid var(--border); border-radius: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { color: var(--muted); font-weight: 600; cursor: pointer; user-select: none; background: #0f1522; position: sticky; top: 0; }
+  th:hover { color: var(--text); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr:hover td { background: rgba(88, 166, 255, 0.05); }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+  .badge.npu { background: rgba(63, 185, 80, 0.16); color: var(--npu); border: 1px solid rgba(63, 185, 80, 0.35); }
+  .badge.gpu { background: rgba(247, 129, 102, 0.16); color: var(--gpu); border: 1px solid rgba(247, 129, 102, 0.35); }
+  .best { color: var(--gold); font-weight: 700; }
+  .subval { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+  .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; margin-top: 22px; }
+  .note-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-size: 12.5px; line-height: 1.5; }
+  .note-card h3 { margin: 0 0 6px; font-size: 14px; color: var(--accent); }
+  .note-meta { color: var(--muted); font-size: 11.5px; margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>HawgAuto / BenchStack</h1>
+      <div class="sub">Local AI Inference Leaderboards &amp; Reproducible Benchmark Repository · AMD Strix Halo GPU &amp; Zero-GPU XDNA2 NPU</div>
+    </div>
+    <div class="hw-pill" id="hwBox"></div>
+  </header>
+
+  <div class="controls">
+    <button class="active" data-filter="all">All Runs</button>
+    <button data-filter="Qwen4-35B-A3B">Qwen4-35B-A3B</button>
+    <button data-filter="npu">Zero-GPU NPU Only</button>
+    <button data-filter="gpu">GPU Only</button>
+    <button data-filter="b1">Clean B=1 Solo</button>
+    <input id="searchBox" type="search" placeholder="Filter model / engine..." style="margin-left:auto; min-width:220px; cursor:text;" />
+  </div>
+
+  <div class="table-wrap">
+    <table id="lbTable">
+      <thead>
+        <tr>
+          <th data-sort="model_name">Model + Quant</th>
+          <th data-sort="engine">Engine</th>
+          <th data-sort="accelerator_class">Accel</th>
+          <th data-sort="concurrency_mode">Mode</th>
+          <th class="num" data-sort="memory_gib">RAM</th>
+          <th class="num" data-sort="tooleval">ToolEval ↑</th>
+          <th class="num" data-sort="humaneval_plus">HumanEval+ ↑</th>
+          <th class="num" data-sort="hermes20">Hermes20 ↑</th>
+          <th class="num" data-sort="aa_omniscience">AA-Omni ↑</th>
+          <th class="num" data-sort="aa_lcr">AA-LCR ↑</th>
+          <th class="num" data-sort="tb21_s01">TB2.1 S1 ↑</th>
+          <th class="num" data-sort="agentperf">AgentPerf ↑</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+  <div class="notes-grid" id="notesGrid"></div>
+</div>
+<script>
+const DATA = {"generated_utc": "2026-12-07T18:00:51.549694+00:00", "hardware": {"host": "hawg", "platform": "GMKtec EVO-X2 (AMD Strix Halo)", "cpu": "AMD Ryzen AI Max+ 395 (16C/32T Zen 5, AVX-512)", "igpu": "AMD Radeon 8060S (RDNA 3.5, gfx1151, 40 CUs, unified LPDDR5X)", "npu": "AMD XDNA2 Ryzen AI NPU (32 AIE2P tiles, 50+ TOPS, zero GPU)", "memory": "128 GB LPDDR5X-8000 unified memory (~123.5 GiB OS-visible, ~256 GB/s)", "dgpu": "2x NVIDIA GeForce RTX 3090 (24 GB GDDR6X each, eGPU/PCIe)", "storage": "NVMe Gen4 SSD (used for zero-copy PLE table streaming where applicable)", "os": "Ubuntu 24.04 LTS, ROCm 10 / HIP 7.15, Linux amdxdna"}, "runs": [{"run_id": "ernie55-flash-htr-v3", "date": "2026-12-01", "campaign": "ernie55-v3-eval-20261201", "model_name": "ERNIE-5.5-Flash (HTR v3)", "model_family": "ERNIE-5.5", "engine": "vLLM-HTR v0.3.0 / v0.3.1", "quantization": "HTR v3 + 1M NVFP4 KV + DSpark-5", "accelerator": "GPU (Radeon 8060S)", "accelerator_class": "gpu", "concurrency_mode": "B=1 Solo", "co_resident": false, "memory_gib": 96.0, "context_len": 1048576, "sampling": "temp=1.0, top_p=0.95, top_k=40, pp=0.35, rp=1.05", "status": "complete", "notes": "Flagship 1M-context Strix Halo GPU reference run with NVFP4 DSA MLA KV cache & DSpark-5 speculative decoding. AA-LCR & AA-Omni v1.1 (300Q: -0.67 idx) graded via native AGY; AA-Omni 600Q (+18.50 idx) graded via gpt-4.1-mini.", "scores": {"tooleval": {"score": 94, "raw": "130/138 (94.20%)", "breakdown": "63P/4Pt/2F", "wall_s": 1280.9, "concurrency": 1}, "humaneval_plus": {"score": 96.95, "raw": "159/164", "out_tokens": 137201, "wall_s": 3506.3, "concurrency": 1}, "hermes20": {"score": 95.5, "raw": "1910/2000", "breakdown": "18P/1Pt/1F", "wall_s": 814.0, "concurrency": 1}, "aa_omniscience": {"score": 18.5, "accuracy_pct": 41.17, "hallucination_pct": 38.53, "abstained": 184, "total": 600, "judge": "gpt-4.1-mini", "v11_300q_idx": -0.67}, "aa_lcr": {"score": 84.0, "raw": "84/100", "judge": "AGY-native", "concurrency": 1}, "tb21_s01": {"score": 50.0, "raw": "4/8", "scored": 8, "wall_s": 6299.7, "concurrency": 1}}}, {"run_id": "lfm3-1.7b-npu-so4-v2-k5", "date": "2026-12-07", "campaign": "clean-b1-5way-20261207", "model_name": "LFM3-1.7B (HTR-SO4 v2 K5)", "model_family": "LFM3-1.7B", "engine": "HTR-xdna-server (Zero-GPU NPU)", "quantization": "SO4-K5.0 (5.00 BPW, v2 calibrated, 1.61 GB total)", "accelerator": "NPU (XDNA2 + Zen 5, 0% GPU)", "accelerator_class": "npu", "concurrency_mode": "B=1 Solo", "co_resident": false, "memory_gib": 2.2, "context_len": 262144, "sampling": "LFM3 Official: temp=0.1, top_k=50, rep_penalty=1.1", "status": "queued", "notes": "Verified v2 K5 quantization scorecard vs BF16: 6-domain KL=0.03391 (-94.0% vs v1), 6-domain Top-1 agreement=93.27%, PPL=11.6479 vs BF16 11.6069. Clean B=1 benchmark suite queued next.", "quant_metrics": {"six_domain_kl": 0.03391, "six_domain_top1_pct": 93.27, "six_domain_ppl": 11.6479, "bf16_ppl": 11.6069, "wikitext2_ppl": 19.6468}, "scores": {}}, {"run_id": "qwen38-flash-next-htr", "date": "2026-11-24", "campaign": "qwen38-htr-v020..v025", "model_name": "Qwen3.8-Flash-Next (HTR v0.2.5)", "model_family": "Qwen3.8", "engine": "vLLM-HTR v0.2.0 / v0.2.5", "quantization": "HTR 5-Core + MTP-3", "accelerator": "GPU (Radeon 8060S)", "accelerator_class": "gpu", "concurrency_mode": "B=1 Solo", "co_resident": false, "context_len": 262144, "sampling": "xhigh thinking, temp=1.0, top_p=0.95", "status": "partial", "notes": "HermesAgent-20 scored 100.0 (20/20, 2000/2000) on v0.2.5 task-replay (up from 91.50 on v0.2.0). ToolEval 91 (125/138) from v0.2.0; TB2.1 Shard 1 4/8 (50.0%, 0 errors) on Htr5Core xhigh.", "scores": {"tooleval": {"score": 91, "raw": "125/138 (90.58%)", "breakdown": "59P/7Pt/3F", "wall_s": 2011.1, "concurrency": 1}, "hermes20": {"score": 100.0, "raw": "2000/2000", "breakdown": "20P/0Pt/0F", "wall_s": 880.5, "concurrency": 1, "v020_score": 91.5}, "tb21_s01": {"score": 50.0, "raw": "4/8", "scored": 8, "wall_s": 12915.1, "concurrency": 1}}}, {"run_id": "qwen4-35b-gpu-ciruhaloultra-batched", "date": "2026-12-07", "campaign": "qwen4-3way-bench-20261206", "model_name": "Qwen4-35B-A3B (CiruHaloUltra Q8_0)", "model_family": "Qwen4-35B-A3B", "engine": "hrx-loom 0.3.0 (fixed pool)", "quantization": "Q8_0 weights & PLE + BF16 mHC + MTP-3", "accelerator": "GPU (Radeon 8060S)", "accelerator_class": "gpu", "concurrency_mode": "Batched (B=8/B=4 solo) + B=1 TB2.1", "co_resident": false, "memory_gib": 105.0, "context_len": 262144, "sampling": "Qwen4 Thinking Official: temp=1.0, top_p=0.95, top_k=20, effort=high", "status": "in_progress", "notes": "105 GiB fixed GTT pool (solo). Strongest Qwen4 long-context (AA-LCR 73.0%) and calibration (AA-Omni -31.17). Hit 600s timeouts on HumanEval/32 (47K+43K tokens) and 3 Hermes20 cases (HA-05/19/20) \u2014 clean uncapped B=1 rerun queued next! TB2.1 currently in progress.", "scores": {"tooleval": {"score": 87, "raw": "118/138 (85.51%)", "breakdown": "54P/10Pt/5F", "wall_s": 347.1, "concurrency": 8}, "humaneval_plus": {"score": 89.63, "raw": "147/164", "out_tokens": 127162, "wall_s": 3157.8, "concurrency": 8}, "hermes20": {"score": 79.5, "raw": "1590/2000", "breakdown": "14P/2Pt/4F", "wall_s": 1182.8, "concurrency": 4}, "aa_omniscience": {"score": -31.17, "accuracy_pct": 7.0, "hallucination_pct": 41.04, "abstained": 329, "total": 600, "wall_s": 4398.4, "concurrency": 8, "judge": "gemini-4-hydrogen"}, "aa_lcr": {"score": 73.0, "raw": "73/100", "wall_s": 6650.9, "concurrency": 4, "judge": "gemini-4-hydrogen"}}}, {"run_id": "qwen4-35b-gpu-halogen-ht4-batched", "date": "2026-12-06", "campaign": "qwen4-3way-bench-20261206", "model_name": "Qwen4-35B-A3B (Halogen HT4)", "model_family": "Qwen4-35B-A3B", "engine": "halogen-flash-server 0.22.2", "quantization": "HT4 (4-bit)", "accelerator": "GPU (Radeon 8060S)", "accelerator_class": "gpu", "concurrency_mode": "Batched (B=8/B=4 co-gen) + B=1 TB2.1", "co_resident": true, "memory_gib": 42.0, "context_len": 262144, "sampling": "Qwen4 Thinking Official: temp=1.0, top_p=0.95, top_k=20, effort=high", "status": "complete", "notes": "Benchmarks 1-5 ran co-resident alongside NPU SO4 (~177 tok/s E2E on AA-Omni B=8 while co-generating!). TB2.1 ran 100% solo (97-112 tok/s); cancel-async-tasks aborted in container apt setup (4/7 scored = 57.1%, 4/8 raw = 50.0%).", "scores": {"tooleval": {"score": 90, "raw": "124/138 (89.86%)", "breakdown": "59P/6Pt/4F", "wall_s": 198.5, "concurrency": 8}, "humaneval_plus": {"score": 93.29, "raw": "153/164", "out_tokens": 77038, "wall_s": 509.7, "concurrency": 8}, "hermes20": {"score": 91.75, "raw": "1835/2000", "breakdown": "16P/1Pt/3F", "wall_s": 266.5, "concurrency": 4}, "aa_omniscience": {"score": -39.5, "accuracy_pct": 7.5, "hallucination_pct": 50.81, "abstained": 273, "total": 600, "wall_s": 3547.4, "concurrency": 8, "judge": "gemini-4-hydrogen"}, "aa_lcr": {"score": 65.0, "raw": "65/100", "wall_s": 2682.4, "concurrency": 4, "judge": "gemini-4-hydrogen"}, "tb21_s01": {"score": 57.14, "raw": "4/7 scored (4/8)", "scored": 7, "wall_s": 11239.2, "concurrency": 1}}}, {"run_id": "qwen4-35b-npu-htr-so4-w74-batched", "date": "2026-12-06", "campaign": "qwen4-3way-bench-20261206", "model_name": "Qwen4-35B-A3B (HTR-SO4 Wave 74)", "model_family": "Qwen4-35B-A3B", "engine": "HTR-xdna-server (Zero-GPU NPU)", "quantization": "SO4-K5.0 backbone + SO4-K3.0 MoE + NVMe PLE + Native MTP", "accelerator": "NPU (XDNA2 + Zen 5, 0% GPU)", "accelerator_class": "npu", "concurrency_mode": "Batched (B=8/B=4) + B=1 TB2.1", "co_resident": false, "memory_gib": 30.3, "context_len": 131072, "sampling": "Qwen4 Thinking Official: temp=1.0, top_p=0.95, top_k=20, effort=high", "status": "complete", "notes": "100% Zero-GPU XDNA2 NPU serving! Beat GPU Halogen HT4 on AA-LCR (+4.0%), AA-Omniscience (+2.0 idx), and solo TB2.1 (5/8 vs 4/7), while beating CiruHaloUltra Q8_0 on HumanEval+ (+2.44%) and Hermes20 (+9.25) and tying ToolEval (87 vs 87, 22% faster).", "scores": {"tooleval": {"score": 87, "raw": "118/138 (85.51%)", "breakdown": "54P/10Pt/5F", "wall_s": 271.4, "concurrency": 8}, "humaneval_plus": {"score": 92.07, "raw": "151/164", "out_tokens": 93029, "wall_s": 929.3, "concurrency": 8}, "hermes20": {"score": 88.75, "raw": "1775/2000", "breakdown": "15P/2Pt/3F", "wall_s": 583.3, "concurrency": 4}, "aa_omniscience": {"score": -37.5, "accuracy_pct": 4.83, "hallucination_pct": 44.48, "abstained": 317, "total": 600, "wall_s": 5687.0, "concurrency": 8, "judge": "gemini-4-hydrogen"}, "aa_lcr": {"score": 69.0, "raw": "69/100", "wall_s": 8637.1, "concurrency": 4, "judge": "gemini-4-hydrogen"}, "tb21_s01": {"score": 62.5, "raw": "5/8", "scored": 8, "wall_s": 14376.0, "concurrency": 1}}}]};
+document.getElementById('hwBox').innerHTML =
+  `<strong>${DATA.hardware.platform}</strong><br>${DATA.hardware.cpu}<br>${DATA.hardware.igpu} · ${DATA.hardware.npu}`;
+
+let curFilter = 'all';
+let sortKey = 'hermes20';
+let sortAsc = false;
+const METRICS = ['tooleval','humaneval_plus','hermes20','aa_omniscience','aa_lcr','tb21_s01','agentperf'];
+
+function valOf(r, k) {
+  if (METRICS.includes(k)) return r.scores?.[k]?.score ?? null;
+  return r[k] ?? null;
+}
+
+function render() {
+  const q = document.getElementById('searchBox').value.trim().toLowerCase();
+  let rows = DATA.runs.filter(r => {
+    if (curFilter === 'Qwen4-35B-A3B' && r.model_family !== 'Qwen4-35B-A3B') return false;
+    if (curFilter === 'npu' && r.accelerator_class !== 'npu') return false;
+    if (curFilter === 'gpu' && r.accelerator_class !== 'gpu') return false;
+    if (curFilter === 'b1' && !String(r.concurrency_mode || '').includes('B=1 Solo')) return false;
+    if (q && !`${r.model_name} ${r.engine} ${r.quantization} ${r.run_id}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  const best = {};
+  for (const m of METRICS) {
+    const vals = rows.map(r => valOf(r, m)).filter(v => v !== null);
+    if (vals.length) best[m] = Math.max(...vals);
+  }
+
+  rows.sort((a, b) => {
+    const va = valOf(a, sortKey), vb = valOf(b, sortKey);
+    if (va === null && vb === null) return 0;
+    if (va === null) return 1;
+    if (vb === null) return -1;
+    if (typeof va === 'string') return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+    return sortAsc ? va - vb : vb - va;
+  });
+
+  const cell = (r, m, suf='') => {
+    const obj = r.scores?.[m];
+    if (!obj || obj.score == null) return '<td class="num">—</td>';
+    const isBest = best[m] !== undefined && obj.score === best[m] && rows.length > 1;
+    const sub = obj.raw ? obj.raw : (obj.wall_s ? `${(obj.wall_s/60).toFixed(1)}m` : '');
+    const wall = (obj.raw && obj.wall_s) ? ` · ${(obj.wall_s/60).toFixed(1)}m` : '';
+    return `<td class="num ${isBest ? 'best' : ''}">${obj.score}${suf}${sub ? `<span class="subval">${sub}${wall}</span>` : ''}</td>`;
+  };
+
+  document.querySelector('#lbTable tbody').innerHTML = rows.map(r => `
+    <tr>
+      <td><strong>${r.model_name}</strong><span class="subval">${r.quantization}</span></td>
+      <td>${r.engine}<span class="subval">${r.date} · ${r.status}</span></td>
+      <td><span class="badge ${r.accelerator_class}">${r.accelerator_class.toUpperCase()}</span></td>
+      <td>${r.concurrency_mode}</td>
+      <td class="num">${r.memory_gib ? r.memory_gib.toFixed(0)+' GiB' : '—'}</td>
+      ${cell(r,'tooleval')}
+      ${cell(r,'humaneval_plus','%')}
+      ${cell(r,'hermes20')}
+      ${cell(r,'aa_omniscience')}
+      ${cell(r,'aa_lcr','%')}
+      ${cell(r,'tb21_s01','%')}
+      ${cell(r,'agentperf',' t/s')}
+    </tr>
+  `).join('');
+
+  document.getElementById('notesGrid').innerHTML = rows.map(r => `
+    <div class="note-card">
+      <h3>${r.model_name} — ${r.engine}</h3>
+      <div class="note-meta">${r.run_id} · ${r.sampling}</div>
+      <div>${r.notes || ''}</div>
+    </div>
+  `).join('');
+}
+
+document.querySelectorAll('.controls button').forEach(btn => btn.onclick = () => {
+  document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  curFilter = btn.dataset.filter;
+  render();
+});
+document.getElementById('searchBox').oninput = render;
+document.querySelectorAll('th[data-sort]').forEach(th => th.onclick = () => {
+  const k = th.dataset.sort;
+  if (sortKey === k) sortAsc = !sortAsc; else { sortKey = k; sortAsc = false; }
+  render();
+});
+render();
+</script>
+</body>
+</html>

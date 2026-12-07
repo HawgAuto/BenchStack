@@ -1,0 +1,25 @@
+{
+  "run_id": "qwen4-35b-gpu-ciruhaloultra-batched",
+  "date": "2026-12-07",
+  "campaign": "qwen4-3way-bench-20261206",
+  "model_name": "Qwen4-35B-A3B (CiruHaloUltra Q8_0)",
+  "model_family": "Qwen4-35B-A3B",
+  "engine": "hrx-loom 0.3.0 (fixed pool)",
+  "quantization": "Q8_0 weights & PLE + BF16 mHC + MTP-3",
+  "accelerator": "GPU (Radeon 8060S)",
+  "accelerator_class": "gpu",
+  "concurrency_mode": "Batched (B=8/B=4 solo) + B=1 TB2.1",
+  "co_resident": false,
+  "memory_gib": 105.0,
+  "context_len": 262144,
+  "sampling": "Qwen4 Thinking Official: temp=1.0, top_p=0.95, top_k=20, effort=high",
+  "status": "in_progress",
+  "notes": "105 GiB fixed GTT pool (solo). Strongest Qwen4 long-context (AA-LCR 73.0%) and calibration (AA-Omni -31.17). Hit 600s timeouts on HumanEval/32 (47K+43K tokens) and 3 Hermes20 cases (HA-05/19/20) — clean uncapped B=1 rerun queued next! TB2.1 currently in progress.",
+  "scores": {
+    "tooleval": { "score": 87, "raw": "118/138 (85.51%)", "breakdown": "54P/10Pt/5F", "wall_s": 347.1, "concurrency": 8 },
+    "humaneval_plus": { "score": 89.63, "raw": "147/164", "out_tokens": 127162, "wall_s": 3157.8, "concurrency": 8 },
+    "hermes20": { "score": 79.5, "raw": "1590/2000", "breakdown": "14P/2Pt/4F", "wall_s": 1182.8, "concurrency": 4 },
+    "aa_omniscience": { "score": -31.17, "accuracy_pct": 7.0, "hallucination_pct": 41.04, "abstained": 329, "total": 600, "wall_s": 4398.4, "concurrency": 8, "judge": "gemini-4-hydrogen" },
+    "aa_lcr": { "score": 73.0, "raw": "73/100", "wall_s": 6650.9, "concurrency": 4, "judge": "gemini-4-hydrogen" }
+  }
+}

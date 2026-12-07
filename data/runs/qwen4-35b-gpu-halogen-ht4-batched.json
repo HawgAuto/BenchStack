@@ -1,0 +1,26 @@
+{
+  "run_id": "qwen4-35b-gpu-halogen-ht4-batched",
+  "date": "2026-12-06",
+  "campaign": "qwen4-3way-bench-20261206",
+  "model_name": "Qwen4-35B-A3B (Halogen HT4)",
+  "model_family": "Qwen4-35B-A3B",
+  "engine": "halogen-flash-server 0.22.2",
+  "quantization": "HT4 (4-bit)",
+  "accelerator": "GPU (Radeon 8060S)",
+  "accelerator_class": "gpu",
+  "concurrency_mode": "Batched (B=8/B=4 co-gen) + B=1 TB2.1",
+  "co_resident": true,
+  "memory_gib": 42.0,
+  "context_len": 262144,
+  "sampling": "Qwen4 Thinking Official: temp=1.0, top_p=0.95, top_k=20, effort=high",
+  "status": "complete",
+  "notes": "Benchmarks 1-5 ran co-resident alongside NPU SO4 (~177 tok/s E2E on AA-Omni B=8 while co-generating!). TB2.1 ran 100% solo (97-112 tok/s); cancel-async-tasks aborted in container apt setup (4/7 scored = 57.1%, 4/8 raw = 50.0%).",
+  "scores": {
+    "tooleval": { "score": 90, "raw": "124/138 (89.86%)", "breakdown": "59P/6Pt/4F", "wall_s": 198.5, "concurrency": 8 },
+    "humaneval_plus": { "score": 93.29, "raw": "153/164", "out_tokens": 77038, "wall_s": 509.7, "concurrency": 8 },
+    "hermes20": { "score": 91.75, "raw": "1835/2000", "breakdown": "16P/1Pt/3F", "wall_s": 266.5, "concurrency": 4 },
+    "aa_omniscience": { "score": -39.5, "accuracy_pct": 7.5, "hallucination_pct": 50.81, "abstained": 273, "total": 600, "wall_s": 3547.4, "concurrency": 8, "judge": "gemini-4-hydrogen" },
+    "aa_lcr": { "score": 65.0, "raw": "65/100", "wall_s": 2682.4, "concurrency": 4, "judge": "gemini-4-hydrogen" },
+    "tb21_s01": { "score": 57.14, "raw": "4/7 scored (4/8)", "scored": 7, "wall_s": 11239.2, "concurrency": 1 }
+  }
+}

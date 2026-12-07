@@ -1,0 +1,26 @@
+{
+  "run_id": "qwen4-35b-npu-htr-so4-w74-batched",
+  "date": "2026-12-06",
+  "campaign": "qwen4-3way-bench-20261206",
+  "model_name": "Qwen4-35B-A3B (HTR-SO4 Wave 74)",
+  "model_family": "Qwen4-35B-A3B",
+  "engine": "HTR-xdna-server (Zero-GPU NPU)",
+  "quantization": "SO4-K5.0 backbone + SO4-K3.0 MoE + NVMe PLE + Native MTP",
+  "accelerator": "NPU (XDNA2 + Zen 5, 0% GPU)",
+  "accelerator_class": "npu",
+  "concurrency_mode": "Batched (B=8/B=4) + B=1 TB2.1",
+  "co_resident": false,
+  "memory_gib": 30.3,
+  "context_len": 131072,
+  "sampling": "Qwen4 Thinking Official: temp=1.0, top_p=0.95, top_k=20, effort=high",
+  "status": "complete",
+  "notes": "100% Zero-GPU XDNA2 NPU serving! Beat GPU Halogen HT4 on AA-LCR (+4.0%), AA-Omniscience (+2.0 idx), and solo TB2.1 (5/8 vs 4/7), while beating CiruHaloUltra Q8_0 on HumanEval+ (+2.44%) and Hermes20 (+9.25) and tying ToolEval (87 vs 87, 22% faster).",
+  "scores": {
+    "tooleval": { "score": 87, "raw": "118/138 (85.51%)", "breakdown": "54P/10Pt/5F", "wall_s": 271.4, "concurrency": 8 },
+    "humaneval_plus": { "score": 92.07, "raw": "151/164", "out_tokens": 93029, "wall_s": 929.3, "concurrency": 8 },
+    "hermes20": { "score": 88.75, "raw": "1775/2000", "breakdown": "15P/2Pt/3F", "wall_s": 583.3, "concurrency": 4 },
+    "aa_omniscience": { "score": -37.5, "accuracy_pct": 4.83, "hallucination_pct": 44.48, "abstained": 317, "total": 600, "wall_s": 5687.0, "concurrency": 8, "judge": "gemini-4-hydrogen" },
+    "aa_lcr": { "score": 69.0, "raw": "69/100", "wall_s": 8637.1, "concurrency": 4, "judge": "gemini-4-hydrogen" },
+    "tb21_s01": { "score": 62.5, "raw": "5/8", "scored": 8, "wall_s": 14376.0, "concurrency": 1 }
+  }
+}
