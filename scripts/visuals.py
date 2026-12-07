@@ -138,6 +138,177 @@ def overview_svg(runs):
     return '\n'.join(out)
 
 
+
+def ledger_svg(runs):
+    """Dark-theme Full Ledger SVG card matching the interactive dashboard's Full Ledger mode."""
+    metrics = [
+        ('tooleval', 'TOOLEVAL', ''),
+        ('humaneval_plus', 'HUMANEVAL+', '%'),
+        ('hermes20', 'HERMES20', ''),
+        ('aa_omniscience', 'AA-OMNI', ''),
+        ('aa_lcr', 'AA-LCR', '%'),
+        ('tb21_s01', 'TB2.1 S1', '%'),
+        ('agentperf', 'AGENTPERF', ' t/s'),
+    ]
+    ordered = sorted(runs, key=lambda r: (r['model_name'], r['run_id']))
+    best = {}
+    for key, _, _ in metrics:
+        vals = [r.get('scores', {}).get(key, {}).get('score') for r in ordered]
+        vals = [v for v in vals if v is not None]
+        if vals:
+            best[key] = max(vals)
+
+    W = 1480
+    header_h = 136
+    thead_h = 40
+    row_h = 68
+    footer_h = 54
+    H = header_h + thead_h + row_h * max(1, len(ordered)) + footer_h
+
+    # Column x-positions (left-aligned for text cols, right-aligned for numeric cols)
+    c_model = 28
+    c_engine = 328
+    c_accel = 516
+    c_mode = 584
+    c_mem = 758  # right-aligned
+    score_xs = [854, 956, 1054, 1152, 1244, 1344, 1456]  # right-aligned centers/edges
+    bar_w = 78
+
+    def trunc(txt, n):
+        txt = str(txt or '')
+        return txt if len(txt) <= n else txt[: n - 1] + '\u2026'
+
+    def fmt_sub(m, obj):
+        if m == 'aa_omniscience':
+            acc = obj.get('accuracy_pct')
+            hall = obj.get('hallucination_pct')
+            if acc is not None and hall is not None:
+                return f'{acc:g}% / {hall:g}%'
+        elif m == 'agentperf':
+            e2e = obj.get('e2e_tps')
+            wall = obj.get('wall_s')
+            if e2e is not None and wall is not None:
+                return f'E2E {e2e:g} \u00b7 {wall/60:.1f}m'
+            if e2e is not None:
+                return f'E2E {e2e:g} t/s'
+        else:
+            raw = obj.get('raw') or ''
+            # Keep raw compact for cell width
+            if ' (' in raw:
+                raw = raw.split(' (', 1)[0]
+            wall = obj.get('wall_s')
+            if raw and wall:
+                return f'{raw} \u00b7 {wall/60:.1f}m'
+            if raw:
+                return raw
+            if wall:
+                return f'{wall/60:.1f}m'
+        return ''
+
+    def pct_of(m, val):
+        if m == 'aa_omniscience':
+            return max(4.0, min(100.0, (val + 100.0) / 2.0))
+        if m == 'agentperf':
+            top = best.get('agentperf') or 1.0
+            return max(4.0, min(100.0, (val / top) * 100.0))
+        return max(4.0, min(100.0, float(val)))
+
+    now = max((r.get('date', '') for r in ordered), default='unknown')
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="ltitle ldesc">',
+        '<title id="ltitle">BenchStack Full Ledger</title>',
+        '<desc id="ldesc">Full Ledger comparison table of all verified local model and engine benchmarks across ToolEval, HumanEval+, Hermes20, AA-Omniscience, AA-LCR, TB2.1 S1, and AA-AgentPerf-Local.</desc>',
+        '<defs><linearGradient id="lbg" x2="1" y2="1"><stop stop-color="#121a30"/><stop offset="1" stop-color="#090e1b"/></linearGradient></defs>',
+        f'<rect width="{W}" height="{H}" rx="20" fill="url(#lbg)"/>',
+        '<g font-family="system-ui,-apple-system,Segoe UI,sans-serif" fill="#eef3ff">',
+        '<text x="28" y="38" font-size="12" font-weight="700" fill="#49dfbd" letter-spacing="2.8">HAWGAUTO / LOCAL AI OBSERVATORY</text>',
+        '<text x="28" y="84" font-size="38" font-weight="800">BenchStack \u2014 Full Ledger</text>',
+        '<text x="28" y="112" font-size="14" fill="#9fb0ca">All verified local model + engine + accelerator runs on AMD Strix Halo (gfx1151 GPU + XDNA2 Zero-GPU NPU) \u00b7 gold = highest displayed score</text>',
+        f'<text x="{W-28}" y="76" text-anchor="end" font-size="15" fill="#9fb0ca">{len(ordered)} configurations \u00b7 latest {escape(now)}</text>',
+        # Table container
+        f'<rect x="16" y="{header_h}" width="{W-32}" height="{thead_h + row_h * max(1, len(ordered))}" rx="14" fill="#0f1728" stroke="#25344f"/>',
+        f'<path d="M16 {header_h + thead_h} H{W-16}" stroke="#25344f"/>',
+    ]
+
+    # Header labels
+    hy = header_h + 25
+    out += [
+        f'<text x="{c_model}" y="{hy}" font-size="11.5" font-weight="700" fill="#8fa3c0" letter-spacing="0.8">MODEL + QUANT</text>',
+        f'<text x="{c_engine}" y="{hy}" font-size="11.5" font-weight="700" fill="#8fa3c0" letter-spacing="0.8">ENGINE</text>',
+        f'<text x="{c_accel}" y="{hy}" font-size="11.5" font-weight="700" fill="#8fa3c0" letter-spacing="0.8">ACCEL</text>',
+        f'<text x="{c_mode}" y="{hy}" font-size="11.5" font-weight="700" fill="#8fa3c0" letter-spacing="0.8">MODE</text>',
+        f'<text x="{c_mem}" y="{hy}" text-anchor="end" font-size="11.5" font-weight="700" fill="#8fa3c0" letter-spacing="0.8">ACTIVE MEM</text>',
+    ]
+    for (key, label, _), sx in zip(metrics, score_xs):
+        out.append(f'<text x="{sx}" y="{hy}" text-anchor="end" font-size="11.5" font-weight="700" fill="#8fa3c0" letter-spacing="0.6">{label} \u2191</text>')
+
+    # Rows
+    for idx, r in enumerate(ordered):
+        ry = header_h + thead_h + idx * row_h
+        if idx > 0:
+            out.append(f'<path d="M16 {ry} H{W-16}" stroke="#1c2940"/>')
+        if idx % 2 == 1:
+            out.append(f'<rect x="17" y="{ry+1}" width="{W-34}" height="{row_h-2}" fill="#121d33" opacity="0.55"/>')
+
+        col = COLORS[idx % len(COLORS)]
+        ac = (r.get('accelerator_class') or 'gpu').lower()
+        mem = f"{r['memory_gib']:g} GiB" if r.get('memory_gib') is not None else '\u2014'
+        q_sub = trunc(r.get('quantization', ''), 44)
+        e_sub = f"{r.get('date', '')} \u00b7 {r.get('status', '')}"
+        mode_txt = trunc(r.get('concurrency_mode', ''), 20)
+
+        # Model + Quant
+        out += [
+            f'<circle cx="{c_model + 5}" cy="{ry + 25}" r="5" fill="{col}"/>',
+            f'<text x="{c_model + 17}" y="{ry + 30}" font-size="14" font-weight="700" fill="#eef3ff">{escape(trunc(r["model_name"], 34))}</text>',
+            f'<text x="{c_model + 17}" y="{ry + 49}" font-size="11.5" fill="#8fa3c0">{escape(q_sub)}</text>',
+            # Engine
+            f'<text x="{c_engine}" y="{ry + 30}" font-size="13" fill="#dbe6fa">{escape(trunc(r.get("engine", ""), 26))}</text>',
+            f'<text x="{c_engine}" y="{ry + 49}" font-size="11.5" fill="#8fa3c0">{escape(e_sub)}</text>',
+        ]
+
+        # Accel pill badge
+        if ac == 'npu':
+            bfill, bstroke, btxt = '#11332c', '#2b7a68', '#49dfbd'
+        else:
+            bfill, bstroke, btxt = '#351929', '#7d3457', '#ff8fb3'
+        out += [
+            f'<rect x="{c_accel}" y="{ry + 20}" width="48" height="22" rx="11" fill="{bfill}" stroke="{bstroke}"/>',
+            f'<text x="{c_accel + 24}" y="{ry + 35}" text-anchor="middle" font-size="11" font-weight="700" fill="{btxt}">{ac.upper()}</text>',
+            # Mode & Active Mem
+            f'<text x="{c_mode}" y="{ry + 35}" font-size="12.5" fill="#c9d6eb">{escape(mode_txt)}</text>',
+            f'<text x="{c_mem}" y="{ry + 35}" text-anchor="end" font-size="13" font-weight="600" fill="#dbe6fa">{escape(mem)}</text>',
+        ]
+
+        # Score cells with heat bars
+        sc = r.get('scores') or {}
+        for (m, _, suf), sx in zip(metrics, score_xs):
+            obj = sc.get(m)
+            if not obj or obj.get('score') is None:
+                out.append(f'<text x="{sx}" y="{ry + 35}" text-anchor="end" font-size="14" fill="#4f607d">\u2014</text>')
+                continue
+            val = obj['score']
+            is_best = best.get(m) == val and len(ordered) > 1
+            val_fill = '#ffd166' if is_best else '#eef3ff'
+            sub = fmt_sub(m, obj)
+            pct = pct_of(m, val)
+            bx = sx - bar_w
+            bw = max(3.0, bar_w * (pct / 100.0))
+            out += [
+                f'<text x="{sx}" y="{ry + 28}" text-anchor="end" font-size="14.5" font-weight="700" fill="{val_fill}">{val:g}{escape(suf)}</text>',
+                f'<text x="{sx}" y="{ry + 45}" text-anchor="end" font-size="10.5" fill="#8fa3c0">{escape(sub)}</text>',
+                f'<rect x="{bx}" y="{ry + 53}" width="{bar_w}" height="4" rx="2" fill="#1c2a42"/>',
+                f'<rect x="{bx}" y="{ry + 53}" width="{bw:.1f}" height="4" rx="2" fill="{col}"/>',
+            ]
+
+    fy = H - 20
+    out += [
+        f'<text x="28" y="{fy}" font-size="12.5" fill="#8fa3c0">Source: data/runs/*.json \u00b7 Missing results omitted (\u2014), not zero \u00b7 Click interactive dashboard for Pareto Tradeoff Explorer &amp; Head-to-Head Deltas</text>',
+        f'<text x="{W-28}" y="{fy}" text-anchor="end" font-size="12.5" fill="#49dfbd">hawgauto.github.io/BenchStack</text>',
+        '</g></svg>',
+    ]
+    return '\n'.join(out)
+
 CSS = """
 body { background: radial-gradient(ellipse at 15% 0%, #1a2543 0, transparent 45%), #090e19; }
 .wrap { max-width: 1560px; padding-top: 48px; }
