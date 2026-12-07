@@ -15,8 +15,34 @@
   "status": "partial",
   "notes": "HermesAgent-20 scored 100.0 (20/20, 2000/2000) on v0.2.5 task-replay (up from 91.50 on v0.2.0). ToolEval 91 (125/138) from v0.2.0; TB2.1 Shard 1 4/8 (50.0%, 0 errors) on Htr5Core xhigh.",
   "scores": {
-    "tooleval": { "score": 91, "raw": "125/138 (90.58%)", "breakdown": "59P/7Pt/3F", "wall_s": 2011.1, "concurrency": 1 },
-    "hermes20": { "score": 100.0, "raw": "2000/2000", "breakdown": "20P/0Pt/0F", "wall_s": 880.5, "concurrency": 1, "v020_score": 91.5 },
-    "tb21_s01": { "score": 50.0, "raw": "4/8", "scored": 8, "wall_s": 12915.1, "concurrency": 1 }
+    "tooleval": {
+      "score": 91,
+      "raw": "125/138 (90.58%)",
+      "breakdown": "59P/7Pt/3F",
+      "wall_s": 2011.1,
+      "concurrency": 1
+    },
+    "hermes20": {
+      "score": 100.0,
+      "raw": "2000/2000",
+      "breakdown": "20P/0Pt/0F",
+      "wall_s": 880.5,
+      "concurrency": 1,
+      "v020_score": 91.5
+    },
+    "tb21_s01": {
+      "score": 50.0,
+      "raw": "4/8",
+      "scored": 8,
+      "wall_s": 12915.1,
+      "concurrency": 1
+    },
+    "humaneval_plus": {
+      "score": 98.17,
+      "raw": "161/164",
+      "out_tokens": 204583,
+      "wall_s": 6007.5,
+      "concurrency": 1
+    }
   }
 }
