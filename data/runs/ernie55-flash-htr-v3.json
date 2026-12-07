@@ -14,13 +14,59 @@
   "context_len": 1048576,
   "sampling": "temp=1.0, top_p=0.95, top_k=40, pp=0.35, rp=1.05",
   "status": "complete",
-  "notes": "Flagship 1M-context Strix Halo GPU reference run with NVFP4 DSA MLA KV cache & DSpark-5 speculative decoding. AA-LCR & AA-Omni v1.1 (300Q: -0.67 idx) graded via native AGY; AA-Omni 600Q (+18.50 idx) graded via gpt-4.1-mini.",
+  "notes": "Flagship 1M-context Strix Halo GPU reference run with NVFP4 DSA MLA KV cache & DSpark-5 speculative decoding. AA-LCR & AA-Omni v1.1 (300Q: -0.67 idx) graded via native AGY; AA-Omni 600Q (+18.50 idx) graded via gpt-4.1-mini. TB2.1 shard 1 rescored 2026-12-07: 5/8 (62.5%) after re-verifying break-filter-js-from-html, whose verifier never ran (uv install blocked); the original 4/8 is retained in scores.tb21_s01.correction.",
   "scores": {
-    "tooleval": { "score": 94, "raw": "130/138 (94.20%)", "breakdown": "63P/4Pt/2F", "wall_s": 1280.9, "concurrency": 1 },
-    "humaneval_plus": { "score": 96.95, "raw": "159/164", "out_tokens": 137201, "wall_s": 3506.3, "concurrency": 1 },
-    "hermes20": { "score": 95.5, "raw": "1910/2000", "breakdown": "18P/1Pt/1F", "wall_s": 814.0, "concurrency": 1 },
-    "aa_omniscience": { "score": 18.5, "accuracy_pct": 41.17, "hallucination_pct": 38.53, "abstained": 184, "total": 600, "judge": "gpt-4.1-mini", "v11_300q_idx": -0.67 },
-    "aa_lcr": { "score": 84.0, "raw": "84/100", "judge": "AGY-native", "concurrency": 1 },
-    "tb21_s01": { "score": 50.0, "raw": "4/8", "scored": 8, "wall_s": 6299.7, "concurrency": 1 }
+    "tooleval": {
+      "score": 94,
+      "raw": "130/138 (94.20%)",
+      "breakdown": "63P/4Pt/2F",
+      "wall_s": 1280.9,
+      "concurrency": 1
+    },
+    "humaneval_plus": {
+      "score": 96.95,
+      "raw": "159/164",
+      "out_tokens": 137201,
+      "wall_s": 3506.3,
+      "concurrency": 1
+    },
+    "hermes20": {
+      "score": 95.5,
+      "raw": "1910/2000",
+      "breakdown": "18P/1Pt/1F",
+      "wall_s": 814.0,
+      "concurrency": 1
+    },
+    "aa_omniscience": {
+      "score": 18.5,
+      "accuracy_pct": 41.17,
+      "hallucination_pct": 38.53,
+      "abstained": 184,
+      "total": 600,
+      "judge": "gpt-4.1-mini",
+      "v11_300q_idx": -0.67
+    },
+    "aa_lcr": {
+      "score": 84.0,
+      "raw": "84/100",
+      "judge": "AGY-native",
+      "concurrency": 1
+    },
+    "tb21_s01": {
+      "score": 62.5,
+      "raw": "5/8",
+      "scored": 8,
+      "wall_s": 6299.7,
+      "concurrency": 1,
+      "correction": {
+        "recorded_score": 50.0,
+        "recorded_raw": "4/8",
+        "task": "break-filter-js-from-html",
+        "cause": "verifier environment failure: uv install blocked by a container network reset, so pytest never ran and the harness booked a clean reward 0",
+        "reverified": "reward 1 on the task's own verifier (image alexgshaw/break-filter-js-from-html:20251031) with the artifact the model wrote",
+        "evidence": "ernie55-v3-eval-20261201/tb21_s01_v3_v2profile/CORRECTION-break-filter-js-from-html.md",
+        "date": "2026-12-07"
+      }
+    }
   }
 }

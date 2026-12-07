@@ -35,12 +35,50 @@ class VisualTests(unittest.TestCase):
         root = ET.fromstring(svg)
         text = ''.join(root.itertext())
         for r in self.runs:
-            self.assertIn(r['model_name'], text)
+            # Runs with no score in any of the six suites are named only in the absence footnote.
+            plotted = any(obj.get('score') is not None
+                          for k, obj in r.get('scores', {}).items() if k != 'agentperf')
+            if plotted:
+                self.assertIn(r['model_name'].partition(' (')[0], text)
+            if plotted and r.get('memory_gib') is not None:
+                self.assertIn(f"{r['memory_gib']:g} GiB", text)
             for key, obj in r.get('scores', {}).items():
                 if key != 'agentperf' and obj.get('score') is not None:
                     self.assertIn(f'{obj["score"]:g}', text)
         self.assertIn('4/7', text)
         self.assertIn('Missing scores', text)
+
+    def test_chart_labels_carry_active_memory_inside_the_config_parens(self):
+        from visuals import display_label
+        self.assertEqual(display_label({'model_name': 'M (HTR v3)', 'memory_gib': 96}),
+                         'M (HTR v3 · 96 GiB)')
+        self.assertEqual(display_label({'model_name': 'M (NPU SO4)', 'memory_gib': 30.0}),
+                         'M (NPU SO4 · 30 GiB)')
+        self.assertEqual(display_label({'model_name': 'M (HTR v3)'}), 'M (HTR v3)')
+        self.assertEqual(display_label({'model_name': 'NoParens', 'memory_gib': 2}),
+                         'NoParens (2 GiB)')
+        # The shipped JS must agree with the Python label rule.
+        match = re.search(r'<script>(.*?)</script>', build.build_html(self.runs, self.hw), re.S)
+        assert match is not None
+        check = """
+const runs = DATA.runs.filter(r => r.memory_gib != null);
+assert(runs.length > 0, 'no run carries memory');
+for (const r of runs) {
+  const label = labelOf(r);
+  assert(label.includes(`${Number(r.memory_gib)} GiB`), 'memory missing from ' + r.run_id);
+  if (r.model_name.endsWith(')')) {
+    assert(label.startsWith(r.model_name.slice(0, r.model_name.lastIndexOf(')'))), 'name mangled ' + r.run_id);
+    assert(label.endsWith(')') && label.includes('\u00b7'), 'tag not inside parens ' + r.run_id);
+  }
+}
+assert(labelOf({model_name: 'Plain', memory_gib: null}) === 'Plain', 'plain name changed');
+console.log('memory labels ok');
+"""
+        prelude = "const nodes=new Map();function node(k){if(!nodes.has(k))nodes.set(k,{innerHTML:'',textContent:'',value:'',onclick:null});return nodes.get(k);}\n" \
+                  "const document={getElementById:node,querySelector:node,querySelectorAll:()=>[]};\n" \
+                  "function assert(ok,msg){if(!ok)throw Error(msg);}\n"
+        result = subprocess.run(['node', '-e', prelude + match[1] + check], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_script_payload_cannot_close_script(self):
         runs = copy.deepcopy(self.runs)

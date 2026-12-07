@@ -5,6 +5,24 @@ from textwrap import wrap
 COLORS = ['#a99bff', '#49dfbd', '#64b5ff', '#ffb86b', '#f582ae', '#d7dd80']
 
 
+def display_label(run):
+    """Model name with its recorded active memory inside the config parens.
+
+    "ERNIE-5.5-Flash (HTR v3)" + 96 GiB -> "ERNIE-5.5-Flash (HTR v3 · 96 GiB)".
+    Runs without a recorded figure keep their plain name.
+    """
+    name = run['model_name']
+    mem = run.get('memory_gib')
+    if mem is None:
+        return name
+    tag = f'{mem:g} GiB'
+    base, sep, suffix = name.partition(' (')
+    if sep and suffix.endswith(')'):
+        return f'{base} ({suffix[:-1]} · {tag})'
+    return f'{name} ({tag})'
+
+
+
 def overview_svg(runs):
     """README small multiples: independent axes, native scores, no composite."""
     metrics = [('tooleval', 'ToolEval', '/ 100'),
@@ -16,7 +34,8 @@ def overview_svg(runs):
     # Keep the configuration suffix visible: several runs share one base model.
     labels = []
     for run in runs:
-        base, sep, suffix = run['model_name'].partition(' (')
+        label = display_label(run)
+        base, sep, suffix = label.partition(' (')
         labels.append(wrap(base, 24) + (wrap('(' + suffix, 24) if sep else []))
     row_h = 12 + 17 * max((len(lines) for lines in labels), default=1)
     panels = []
@@ -97,7 +116,7 @@ h2 { font-size: 23px; letter-spacing: -.025em; margin: 0; }
 .chart-card { padding: 24px; border: 1px solid #2b3853; border-radius: 18px; background: linear-gradient(145deg,#172136,#101725); min-width: 0; }
 .chart-card h3 { margin: 0 0 4px; font-size: 18px; }
 .chart-card.wide { grid-column: 1 / -1; }
-.chart-plot { display: grid; grid-template-columns: minmax(0,min(34%,13rem)) minmax(0,1fr) max-content; column-gap: clamp(6px,1vw,14px); }
+.chart-plot { display: grid; grid-template-columns: minmax(0,min(38%,16rem)) minmax(0,1fr) max-content; column-gap: clamp(6px,1vw,14px); }
 .chart-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; margin-top: 18px; }
 .chart-label { overflow-wrap: anywhere; font-size: 13px; }
 .chart-value { text-align: right; white-space: nowrap; font-size: 13px; font-variant-numeric: tabular-nums; }
@@ -118,12 +137,12 @@ a { color: #8bc8ff; }
 SECTION = """
 <div class="stats" id="stats" aria-live="polite"></div>
 <div class="section-head"><h2>The benchmark atlas</h2><label>Explore a suite <select id="chartMetric" aria-label="Chart benchmark"></select></label></div>
-<p class="chart-copy">Native scores, suite wall time, and recorded memory. Filters apply to every chart and the full leaderboard below. Hover a bar for its source run ID.</p>
+<p class="chart-copy">Native scores, suite wall time, and recorded active memory (shown after the config in each chart label). Filters apply to every chart and the full leaderboard below. Hover a bar for its source run ID.</p>
 <div class="notice">Compare conditions, not just bar lengths. Solo and batched/co-generation runs coexist here; judges and quantization differ. Wall time is full-suite elapsed time, not decode throughput or an isolated engine speedup. TB2.1 Halogen uses 4/7 scored (4/8 raw); other scored runs use /8. Missing results are never plotted as zero.</div>
 <div class="chart-grid">
  <section class="chart-card"><h3 id="scoreHeading">Benchmark score</h3><div class="chart-copy" id="scoreDefinition"></div><div class="chart-plot" id="scoreChart"></div></section>
  <section class="chart-card"><h3>Time to complete the suite</h3><div class="chart-copy">Recorded wall-clock minutes · lower is better · mixed workload conditions</div><div class="chart-plot" id="wallChart"></div></section>
- <section class="chart-card wide"><h3>Memory footprint</h3><div class="chart-copy">Recorded configuration memory in GiB, not a uniform peak-RSS measurement. Fixed pools and runtime allocations differ; missing values omitted.</div><div class="chart-plot" id="memoryChart"></div></section>
+ <section class="chart-card wide"><h3>Memory footprint</h3><div class="chart-copy">Active memory in GiB as recorded for each configuration: VRAM + GTT in use for GPU runs, host RAM for NPU runs. Not a uniform peak-RSS measurement — fixed pools and runtime allocations differ; missing values omitted.</div><div class="chart-plot" id="memoryChart"></div></section>
 </div>
 <div class="section-head"><h2>Full result ledger</h2><span class="chart-copy">Click a column to sort · gold = highest displayed score, not matched-condition winner</span></div>
 """
@@ -132,6 +151,13 @@ JS = r"""
 const COLORS = ['#a99bff','#49dfbd','#64b5ff','#ffb86b','#f582ae','#d7dd80'];
 const colorOf = r => COLORS[DATA.runs.findIndex(x => x.run_id === r.run_id) % COLORS.length];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const labelOf = r => {
+ if (r.memory_gib == null) return r.model_name;
+ const mem = `${Number(r.memory_gib)} GiB`, cut = r.model_name.lastIndexOf(')');
+ return (r.model_name.includes('(') && cut > 0)
+   ? `${r.model_name.slice(0,cut)} \u00b7 ${mem})`
+   : `${r.model_name} (${mem})`;
+};
 const chartSelect = document.getElementById('chartMetric');
 chartSelect.innerHTML = DATA.benchmarks.map(b => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');
 chartSelect.value = 'hermes20';
@@ -143,7 +169,7 @@ function chartRows(target, items, low, high, unit) {
  node.innerHTML = items.map(({r,value,detail}) => {
    const start = Math.min(pos(0),pos(value)), width = Math.abs(pos(value)-pos(0));
    return `<div class="chart-row" data-run="${esc(r.run_id)}" data-value="${value}">
-    <span class="chart-label">${esc(r.model_name)}</span>
+    <span class="chart-label">${esc(labelOf(r))}</span>
     <div class="track" title="${esc(r.run_id)}: ${esc(value)} ${unit}"><i class="zero" style="left:${pos(0)}%"></i><i class="bar" style="left:${start}%;width:${width}%;background:${colorOf(r)}"></i></div>
     <strong class="chart-value" style="color:${colorOf(r)}">${esc(value)} ${unit}</strong>
     <div class="row-meta">${esc(detail)}</div></div>`;
