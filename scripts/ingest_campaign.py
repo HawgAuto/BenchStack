@@ -71,7 +71,36 @@ def main():
     if ap_f.exists():
         d = json.loads(ap_f.read_text())
         tps = d.get("output_tokens_per_second") or d.get("mean_output_tokens_per_second") or (d.get("throughput") or {}).get("output_tokens_per_second")
-        rec["scores"]["agentperf"] = {"score": round(float(tps), 2) if tps is not None else None, "details": d}
+        e2e = d.get("end_to_end_output_tokens_per_second")
+        ttft = (d.get("latency_distributions_ms") or {}).get("time_to_first_token") or {}
+        ttft_p50 = ttft.get("p50")
+        ttft_p95 = ttft.get("p95")
+        wall_ms = d.get("wall_duration_ms")
+        wall_s = round(float(wall_ms) / 1000.0, 1) if wall_ms is not None else None
+        totals = d.get("totals") or {}
+        succ = totals.get("successful_turns")
+        turns = totals.get("turns")
+        policy = ((d.get("config") or {}).get("output_tokens") or {}).get("policy") or "recorded"
+        score_val = round(float(tps), 2) if tps is not None else None
+        parts = []
+        if e2e is not None:
+            parts.append(f"E2E {float(e2e):.2f} t/s")
+        if ttft_p50 is not None:
+            parts.append(f"TTFT p50 {float(ttft_p50):.0f}ms")
+        if succ is not None and turns is not None:
+            parts.append(f"{succ}/{turns} turns")
+        parts.append(policy)
+        rec["scores"]["agentperf"] = {
+            "score": score_val,
+            "e2e_tps": round(float(e2e), 2) if e2e is not None else None,
+            "ttft_p50_ms": round(float(ttft_p50), 1) if ttft_p50 is not None else None,
+            "ttft_p95_ms": round(float(ttft_p95), 1) if ttft_p95 is not None else None,
+            "wall_s": wall_s,
+            "concurrency": 1,
+            "policy": policy,
+            "raw": " \u00b7 ".join(parts),
+            "details": d,
+        }
 
     omni = cdir / "aa_omniscience" / "SUMMARY.json"
     if omni.exists():

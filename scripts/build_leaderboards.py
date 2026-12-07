@@ -57,55 +57,80 @@ def build_readme(runs: list[dict], hw: dict, svg_hash: str = "") -> str:
         "",
         "---",
         "",
-        "## Master Leaderboard — All Verified Local Model + Engine Combos",
+        "## Full Ledger — All Verified Local Model + Engine Combos",
         "",
-        "| Model + Quant | Engine | Accel | Mode | RAM | ToolEval ↑ | HumanEval+ ↑ | Hermes20 ↑ | AA-Omni ↑ | AA-LCR ↑ | TB2.1 S1 ↑ | AgentPerf ↑ |",
+        "Matches the **Full Ledger** view on the [interactive dashboard](https://hawgauto.github.io/BenchStack/) — `★` marks the highest displayed score in each column (not a matched-condition winner; check Mode & Active Mem).",
+        "",
+        "| Model + Quant | Engine | Accel | Mode | Active Mem | ToolEval ↑ | HumanEval+ ↑ | Hermes20 ↑ | AA-Omni ↑ | AA-LCR ↑ | TB2.1 S1 ↑ | AgentPerf ↑ |",
         "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
 
-    # Stable alphabetical presentation; never imply an average across unequal suites.
+    metrics_list = ["tooleval", "humaneval_plus", "hermes20", "aa_omniscience", "aa_lcr", "tb21_s01", "agentperf"]
+    best_by_metric = {}
+    for m in metrics_list:
+        vals = [r.get("scores", {}).get(m, {}).get("score") for r in runs]
+        vals = [v for v in vals if v is not None]
+        if vals:
+            best_by_metric[m] = max(vals)
+
+    def ledger_cell(sc, m, suf=""):
+        obj = sc.get(m)
+        if not obj or obj.get("score") is None:
+            return "—"
+        val = obj["score"]
+        is_best = best_by_metric.get(m) == val and len(runs) > 1
+        top = f"★ **{val:g}{suf}**" if is_best else f"**{val:g}{suf}**"
+        sub_parts = []
+        if m == "aa_omniscience":
+            if obj.get("accuracy_pct") is not None and obj.get("hallucination_pct") is not None:
+                sub_parts.append(f"{obj['accuracy_pct']:g}% acc / {obj['hallucination_pct']:g}% hall")
+        elif obj.get("raw"):
+            sub_parts.append(str(obj["raw"]))
+        if obj.get("wall_s"):
+            sub_parts.append(f"{obj['wall_s']/60.0:.1f}m")
+        sub = f"<br><sub>{' · '.join(sub_parts)}</sub>" if sub_parts else ""
+        return top + sub
+
     def sort_key(r):
         return (r["model_name"], r["run_id"])
 
     for r in sorted(runs, key=sort_key):
         sc = r.get("scores") or {}
         ram = f"{r['memory_gib']:g} GiB" if r.get("memory_gib") is not None else "—"
-        te = fmt_score(sc, "tooleval") + fmt_wall(sc, "tooleval")
-        he = fmt_score(sc, "humaneval_plus", "%") + fmt_wall(sc, "humaneval_plus")
-        h20 = fmt_score(sc, "hermes20") + fmt_wall(sc, "hermes20")
-        omni = fmt_score(sc, "aa_omniscience")
-        lcr = fmt_score(sc, "aa_lcr", "%")
-        tb = fmt_score(sc, "tb21_s01", "%")
-        if "tb21_s01" in sc and sc["tb21_s01"].get("raw"):
-            tb += f" ({sc['tb21_s01']['raw']})"
-        ap = fmt_score(sc, "agentperf", " t/s")
         accel = "🟢 NPU" if r.get("accelerator_class") == "npu" else "🔴 GPU"
+        model_col = f"**{r['model_name']}**<br><sub>{r.get('quantization', '')}</sub>"
+        engine_col = f"{r['engine']}<br><sub>{r.get('date', '')} · {r.get('status', '')}</sub>"
         lines.append(
-            f"| **{r['model_name']}** | {r['engine']} | {accel} | {r['concurrency_mode']} | {ram} | {te} | {he} | {h20} | {omni} | {lcr} | {tb} | {ap} |"
+            f"| {model_col} | {engine_col} | {accel} | {r['concurrency_mode']} | {ram} | "
+            f"{ledger_cell(sc, 'tooleval')} | {ledger_cell(sc, 'humaneval_plus', '%')} | "
+            f"{ledger_cell(sc, 'hermes20')} | {ledger_cell(sc, 'aa_omniscience')} | "
+            f"{ledger_cell(sc, 'aa_lcr', '%')} | {ledger_cell(sc, 'tb21_s01', '%')} | "
+            f"{ledger_cell(sc, 'agentperf', ' t/s')} |"
         )
 
     lines += [
         "",
         "---",
         "",
-        "## Qwen4-35B-A3B Engine Showdown (NPU vs Halogen vs CiruHaloUltra)",
+        "## Qwen4-35B-A3B Engine Showdown (NPU vs Halogen vs CiruHaloUltra vs Atlas NVFP4)",
         "",
         "Exact same base model (`Qwen/Qwen4-35B-A3B`) evaluated with official Thinking Mode sampling (`temp=1.0, top_p=0.95, top_k=20, reasoning_effort=\"high\"`) across competing local Strix Halo engines:",
         "",
-        "| Run ID | Engine & Quant | Accel | RAM | ToolEval | HumanEval+ | Hermes20 | AA-Omni (600Q) | AA-LCR (100K) | TB2.1 S1 (B=1) | Notes |",
-        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
+        "| Run ID | Engine & Quant | Accel | Active Mem | ToolEval | HumanEval+ | Hermes20 | AA-Omni (600Q) | AA-LCR (100K) | TB2.1 S1 (B=1) | AgentPerf (B=1) | Notes |",
+        "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
-    for r in [x for x in runs if x.get("model_family") == "Qwen4-35B-A3B"]:
+    for r in [x for x in sorted(runs, key=sort_key) if x.get("model_family") == "Qwen4-35B-A3B"]:
         sc = r.get("scores") or {}
         ram = f"{r['memory_gib']:g} GiB" if r.get("memory_gib") is not None else "—"
         tb = fmt_score(sc, "tb21_s01", "%")
         if "tb21_s01" in sc and sc["tb21_s01"].get("raw"):
             tb += f" ({sc['tb21_s01']['raw']})"
+        ap = fmt_score(sc, "agentperf", " t/s")
         note_short = (r.get("notes") or "")[:110] + ("…" if len(r.get("notes") or "") > 110 else "")
         lines.append(
-            f"| `{r['run_id']}` | {r['engine']} · {r['quantization'][:38]} | {r['accelerator_class'].upper()} | {ram} | "
+            f"| `{r['run_id']}` | {r['engine']} · {r['quantization'][:40]} | {r['accelerator_class'].upper()} | {ram} | "
             f"{fmt_score(sc, 'tooleval')} | {fmt_score(sc, 'humaneval_plus', '%')} | {fmt_score(sc, 'hermes20')} | "
-            f"{fmt_score(sc, 'aa_omniscience')} | {fmt_score(sc, 'aa_lcr', '%')} | {tb} | {note_short} |"
+            f"{fmt_score(sc, 'aa_omniscience')} | {fmt_score(sc, 'aa_lcr', '%')} | {tb} | {ap} | {note_short} |"
         )
 
     lines += [

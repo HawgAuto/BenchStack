@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1589" viewBox="0 0 1200 1589" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1841" viewBox="0 0 1200 1841" role="img" aria-labelledby="title desc">
 <title id="title">BenchStack benchmark score atlas</title>
-<desc id="desc">Six independent charts, ranked highest score first. Each bar shows its model, configuration and score. Missing results are omitted, not zero.</desc>
+<desc id="desc">Independent benchmark charts, ranked highest score first. Each bar shows its model, configuration and score. Missing results are omitted, not zero.</desc>
 <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#121a30"/><stop offset="1" stop-color="#090e1b"/></linearGradient></defs>
-<rect width="1200" height="1589" rx="24" fill="url(#bg)"/>
+<rect width="1200" height="1841" rx="24" fill="url(#bg)"/>
 <g font-family="system-ui,Segoe UI,sans-serif" fill="#eef3ff">
 <text x="40" y="48" font-size="13" fill="#49dfbd" letter-spacing="3">HAWGAUTO / LOCAL AI OBSERVATORY</text>
 <text x="40" y="104" font-size="48" font-weight="800">BenchStack</text>
@@ -214,8 +214,33 @@
 <text class="score" x="532" y="357.5" text-anchor="end" font-size="15">50</text>
 </g>
 </g>
-<text x="40" y="1499" font-size="14" fill="#b0bdd4">No score in these six suites: LFM3-1.7B (HTR-SO4 v2 K5)</text>
-<text x="40" y="1527" font-size="14" fill="#b0bdd4">Source: data/runs/*.json · No composite ranking. Missing scores are omitted, not zero.</text>
-<text x="40" y="1550" font-size="14" fill="#b0bdd4">Concurrency, co-residency and judges differ. TB2.1: Halogen 4/7 scored; others /8.</text>
-<text x="40" y="1573" font-size="14" fill="#b0bdd4">See the dashboard and source tables for full run conditions, raw denominators and timings.</text>
+<g data-metric="agentperf" transform="translate(40 1483)">
+<rect width="1120" height="234" rx="14" fill="#141e32" stroke="#2b3853"/>
+<text x="18" y="32" font-size="20" font-weight="700">AA-AgentPerf-Local (B=1 Multi-Turn Agentic Serving)</text>
+<text x="18" y="53" font-size="14" fill="#b0bdd4">output tok/s (recorded policy, 168 turns up to ~58K ctx) · higher is better</text>
+<path d="M280.0 69V204" stroke="#33405a"/>
+<text x="280.0" y="222" text-anchor="middle" font-size="12" fill="#b0bdd4">0</text>
+<path d="M410.0 69V204" stroke="#33405a"/>
+<text x="410.0" y="222" text-anchor="middle" font-size="12" fill="#b0bdd4">25</text>
+<path d="M540.0 69V204" stroke="#33405a"/>
+<text x="540.0" y="222" text-anchor="middle" font-size="12" fill="#b0bdd4">50</text>
+<path d="M670.0 69V204" stroke="#33405a"/>
+<text x="670.0" y="222" text-anchor="middle" font-size="12" fill="#b0bdd4">75</text>
+<path d="M800.0 69V204" stroke="#33405a"/>
+<text x="800.0" y="222" text-anchor="middle" font-size="12" fill="#b0bdd4">100</text>
+<g class="chart-row">
+<text class="model-name" x="18" y="88.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (Halogen 0.22.3 HT4 ·</tspan><tspan x="18" dy="17"> 21.9 GiB)</tspan></text>
+<rect x="280.0" y="94.5" width="411.528" height="12" rx="3" fill="#f582ae"/>
+<text class="score" x="1102" y="105.5" text-anchor="end" font-size="14">79.14 t/s · E2E 56.59 · TTFT 332ms</text>
+</g>
+<g class="chart-row">
+<text class="model-name" x="18" y="151.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (CiruHaloUltra Q8_0 ·</tspan><tspan x="18" dy="17"> 105 GiB)</tspan></text>
+<rect x="280.0" y="157.5" width="125.16399999999999" height="12" rx="3" fill="#ffb86b"/>
+<text class="score" x="1102" y="168.5" text-anchor="end" font-size="14">24.07 t/s · E2E 19.21 · TTFT 10ms</text>
+</g>
+</g>
+<text x="40" y="1751" font-size="14" fill="#b0bdd4">No recorded scores yet: LFM3-1.7B (HTR-SO4 v2 K5)</text>
+<text x="40" y="1779" font-size="14" fill="#b0bdd4">Source: data/runs/*.json · No composite ranking. Missing scores are omitted, not zero.</text>
+<text x="40" y="1802" font-size="14" fill="#b0bdd4">Concurrency, co-residency and judges differ. All TB2.1 Shard 1 runs are 8/8 scored.</text>
+<text x="40" y="1825" font-size="14" fill="#b0bdd4">See the dashboard and source tables for full run conditions, raw denominators and timings.</text>
 </g></svg>

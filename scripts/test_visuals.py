@@ -45,7 +45,7 @@ class VisualTests(unittest.TestCase):
             for key, obj in r.get('scores', {}).items():
                 if key != 'agentperf' and obj.get('score') is not None:
                     self.assertIn(f'{obj["score"]:g}', text)
-        self.assertIn('4/7', text)
+        self.assertIn('8/8', text)
         self.assertIn('Missing scores', text)
 
     def test_chart_labels_carry_active_memory_inside_the_config_parens(self):

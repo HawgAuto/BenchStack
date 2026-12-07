@@ -43,16 +43,20 @@ def overview_svg(runs):
                 if (score := run.get('scores', {}).get(key, {}).get('score')) is not None]
         rows.sort(key=lambda item: -item[1])  # Stable source order for tied scores.
         panels.append((key, title, unit, rows))
+    ap_rows = [(j, score) for j, run in enumerate(runs)
+               if (score := run.get('scores', {}).get('agentperf', {}).get('score')) is not None]
+    ap_rows.sort(key=lambda item: -item[1])
     band_heights = [108 + row_h * max(1, len(left[3]), len(right[3]))
                     for left, right in zip(panels[::2], panels[1::2])]
-    plotted = {j for _, _, _, rows in panels for j, _ in rows}
-    absent = [f"No score in these six suites: {run['model_name']}" for j, run in enumerate(runs) if j not in plotted]
+    ap_band_h = (108 + row_h * len(ap_rows)) if ap_rows else 0
+    plotted = {j for _, _, _, rows in panels for j, _ in rows} | {j for j, _ in ap_rows}
+    absent = [f"No recorded scores yet: {run['model_name']}" for j, run in enumerate(runs) if j not in plotted]
     absence_lines = [line for note in absent for line in wrap(note, 115)]
-    footer_y = 160 + sum(h + 18 for h in band_heights)
+    footer_y = 160 + sum(h + 18 for h in band_heights) + (ap_band_h + 18 if ap_band_h else 0)
     height = footer_y + 22 * len(absence_lines) + 84
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{height}" viewBox="0 0 1200 {height}" role="img" aria-labelledby="title desc">',
            '<title id="title">BenchStack benchmark score atlas</title>',
-           '<desc id="desc">Six independent charts, ranked highest score first. Each bar shows its model, configuration and score. Missing results are omitted, not zero.</desc>',
+           '<desc id="desc">Independent benchmark charts, ranked highest score first. Each bar shows its model, configuration and score. Missing results are omitted, not zero.</desc>',
            '<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#121a30"/><stop offset="1" stop-color="#090e1b"/></linearGradient></defs>',
            f'<rect width="1200" height="{height}" rx="24" fill="url(#bg)"/>',
            '<g font-family="system-ui,Segoe UI,sans-serif" fill="#eef3ff">',
@@ -90,10 +94,46 @@ def overview_svg(runs):
                     f'<rect x="{a}" y="{cy-6}" width="{b-a}" height="12" rx="3" fill="{COLORS[j%len(COLORS)]}"/>',
                     f'<text class="score" x="532" y="{cy+5}" text-anchor="end" font-size="15">{value:g}</text>', '</g>']
         out.append('</g>')
+    if ap_rows:
+        y = 160 + sum(h + 18 for h in band_heights)
+        h = ap_band_h
+        max_ap = max(v for _, v in ap_rows)
+        ap_hi = max(20, int(((max_ap * 1.15) + 9) // 10) * 10)
+        out += [f'<g data-metric="agentperf" transform="translate(40 {y})">',
+                f'<rect width="1120" height="{h}" rx="14" fill="#141e32" stroke="#2b3853"/>',
+                '<text x="18" y="32" font-size="20" font-weight="700">AA-AgentPerf-Local (B=1 Multi-Turn Agentic Serving)</text>',
+                '<text x="18" y="53" font-size="14" fill="#b0bdd4">output tok/s (recorded policy, 168 turns up to ~58K ctx) · higher is better</text>']
+
+        def pos_ap(value):
+            return 280 + (value / ap_hi) * 520
+
+        for tick in [0, ap_hi / 4, ap_hi / 2, ap_hi * 3 / 4, ap_hi]:
+            xx = pos_ap(tick)
+            out += [f'<path d="M{xx} 69V{h-30}" stroke="#33405a"/>',
+                    f'<text x="{xx}" y="{h-12}" text-anchor="middle" font-size="12" fill="#b0bdd4">{tick:g}</text>']
+        for row, (j, value) in enumerate(ap_rows):
+            cy = 69 + (row + .5) * row_h
+            a, b = pos_ap(0), pos_ap(value)
+            spans = ''.join(f'<tspan x="18" dy="{17 if n else 0}">{" " if n else ""}{escape(line)}</tspan>'
+                            for n, line in enumerate(labels[j]))
+            baseline = cy + 5 - (len(labels[j])-1) * 8.5
+            ap_obj = runs[j]['scores']['agentperf']
+            e2e = ap_obj.get('e2e_tps')
+            ttft = ap_obj.get('ttft_p50_ms')
+            extra = ''
+            if e2e is not None and ttft is not None:
+                extra = f' · E2E {e2e:g} · TTFT {ttft:.0f}ms'
+            elif e2e is not None:
+                extra = f' · E2E {e2e:g}'
+            out += ['<g class="chart-row">',
+                    f'<text class="model-name" x="18" y="{baseline}" font-size="15">{spans}</text>',
+                    f'<rect x="{a}" y="{cy-6}" width="{max(2, b-a)}" height="12" rx="3" fill="{COLORS[j%len(COLORS)]}"/>',
+                    f'<text class="score" x="1102" y="{cy+5}" text-anchor="end" font-size="14">{value:g} t/s{escape(extra)}</text>', '</g>']
+        out.append('</g>')
     for n, line in enumerate(absence_lines):
         out.append(f'<text x="40" y="{footer_y+16+22*n}" font-size="14" fill="#b0bdd4">{escape(line)}</text>')
     out += [f'<text x="40" y="{height-62}" font-size="14" fill="#b0bdd4">Source: data/runs/*.json · No composite ranking. Missing scores are omitted, not zero.</text>',
-            f'<text x="40" y="{height-39}" font-size="14" fill="#b0bdd4">Concurrency, co-residency and judges differ. TB2.1: Halogen 4/7 scored; others /8.</text>',
+            f'<text x="40" y="{height-39}" font-size="14" fill="#b0bdd4">Concurrency, co-residency and judges differ. All TB2.1 Shard 1 runs are 8/8 scored.</text>',
             f'<text x="40" y="{height-16}" font-size="14" fill="#b0bdd4">See the dashboard and source tables for full run conditions, raw denominators and timings.</text>', '</g></svg>']
     return '\n'.join(out)
 
@@ -819,7 +859,7 @@ function renderInteractiveTable(rows) {
    const isBest = best[m] !== undefined && obj.score === best[m] && rows.length > 1;
    const sub = obj.raw ? obj.raw : (obj.wall_s ? `${(obj.wall_s/60).toFixed(1)}m` : '');
    const wall = (obj.raw && obj.wall_s) ? ` · ${(obj.wall_s/60).toFixed(1)}m` : '';
-   const pct = m === 'aa_omniscience' ? Math.max(0, Math.min(100, (obj.score + 100) / 2)) : Math.max(0, Math.min(100, obj.score));
+   const pct = m === 'aa_omniscience' ? Math.max(0, Math.min(100, (obj.score + 100) / 2)) : (m === 'agentperf' ? (best.agentperf ? Math.max(0, Math.min(100, obj.score / best.agentperf * 100)) : 100) : Math.max(0, Math.min(100, obj.score)));
    return `<td class="num heat-cell ${isBest ? 'best' : ''}">${obj.score}${suf}${sub ? `<span class="subval">${esc(sub)}${esc(wall)}</span>` : ''}<span class="heat-bar"><span class="heat-fill" style="width:${pct.toFixed(1)}%;background:${colorOf(r)}"></span></span></td>`;
  };
 

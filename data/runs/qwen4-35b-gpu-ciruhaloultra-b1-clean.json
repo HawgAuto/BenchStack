@@ -256,7 +256,14 @@
         },
         "version": 1,
         "wall_duration_ms": 904606.5619129804
-      }
+      },
+      "e2e_tps": 19.21,
+      "ttft_p50_ms": 9.9,
+      "ttft_p95_ms": 43.7,
+      "wall_s": 904.6,
+      "concurrency": 1,
+      "policy": "recorded",
+      "raw": "E2E 19.21 t/s \u00b7 TTFT p50 10ms \u00b7 168/168 turns \u00b7 recorded"
     },
     "aa_omniscience": {
       "score": -31.17,
