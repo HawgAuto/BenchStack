@@ -1,0 +1,238 @@
+{
+  "run_id": "qwen4-35b-gpu-radixark-nvfp4-atlas-b1-clean",
+  "scores": {
+    "tooleval": {
+      "score": 93,
+      "raw": "128/138 (92.75%)",
+      "wall_s": 1256.83,
+      "concurrency": 1
+    },
+    "humaneval_plus": {
+      "score": 93.29,
+      "raw": "153/164",
+      "out_tokens": 79428,
+      "wall_s": 1873.13,
+      "concurrency": 1
+    },
+    "hermes20": {
+      "score": 83.5,
+      "raw": "1670/2000",
+      "wall_s": 845.87,
+      "concurrency": 1
+    },
+    "agentperf": {
+      "score": 38.52,
+      "e2e_tps": 10.41,
+      "ttft_p50_ms": 6146.9,
+      "ttft_p95_ms": 20673.8,
+      "wall_s": 1753.5,
+      "concurrency": 1,
+      "policy": "recorded",
+      "raw": "E2E 10.41 t/s \u00b7 TTFT p50 6147ms \u00b7 168/168 turns \u00b7 recorded",
+      "details": {
+        "artifacts": {
+          "failures": "failures.json",
+          "tasks": "tasks.json",
+          "tools": "tools.json",
+          "turns": "turns.jsonl"
+        },
+        "config": {
+          "base_url": "http://127.0.0.1:8080/v1",
+          "cache_isolation": {
+            "enabled": true,
+            "mode": "run_namespace_prefix",
+            "namespace": "7 7 9 9 7 5 1 1 0 0 0 9 9 0 1 2 7 4 7 3 0 0 0 0 9 4 2 8 3 0 5 3",
+            "namespace_digits": 32
+          },
+          "client_backend": "python",
+          "context": {
+            "full_benchmark_tokens": 65536,
+            "observed_reason": "reported",
+            "observed_tokens": 131072,
+            "reduced": false,
+            "requested_tokens": 65536
+          },
+          "model": "Qwen4-35B-A3B-NVFP4",
+          "output_tokens": {
+            "fallback": 16384,
+            "margin": 0,
+            "policy": "recorded"
+          },
+          "reasoning_effort": "high",
+          "request_timeout_seconds": 3600.0,
+          "sampling": {
+            "extra_body": {
+              "top_k": 20
+            },
+            "preset": "custom",
+            "temperature": 1.0,
+            "top_p": 0.95
+          },
+          "tool_replay": {
+            "live_image_override": null,
+            "live_network_override": null,
+            "mode": "none",
+            "profile": null,
+            "profile_statistic": null
+          },
+          "transport_policy_id": "direct-sse-no-retry-v1"
+        },
+        "end_to_end_output_tokens_per_second": 10.406111850361482,
+        "ended_at": 1796686090.9709082,
+        "failed_turn_ids": [],
+        "kind": "run_summary",
+        "latency_distributions_ms": {
+          "e2e": {
+            "count": 168,
+            "mean": 10434.572960078402,
+            "p50": 8775.885734983603,
+            "p95": 23228.997193592666
+          },
+          "normalized_e2e": {
+            "count": 168,
+            "mean": 12430.360974883884,
+            "p50": 9008.059408995905,
+            "p95": 23618.984744105546
+          },
+          "time_to_first_token": {
+            "count": 168,
+            "mean": 7536.173452780141,
+            "p50": 6146.85124650714,
+            "p95": 20673.844902402205
+          }
+        },
+        "length_finished_turn_ids": [
+          "task_meeting_council_budget:0002",
+          "task_meeting_council_budget:0005",
+          "task_meeting_council_budget:0007",
+          "task_meeting_council_budget:0018",
+          "task_meeting_council_votes:0003",
+          "task_meeting_searchable_index:0003",
+          "django__django-15851:0005",
+          "django__django-15851:0006",
+          "django__django-15851:0007",
+          "django__django-15851:0009",
+          "django__django-15851:0010",
+          "django__django-15851:0011",
+          "django__django-15851:0014",
+          "django__django-15851:0015",
+          "django__django-15851:0016",
+          "django__django-15851:0017",
+          "django__django-15851:0018",
+          "django__django-15851:0019",
+          "django__django-15851:0021",
+          "django__django-15851:0023",
+          "django__django-15851:0024",
+          "django__django-15851:0025",
+          "django__django-15851:0026",
+          "django__django-15851:0027",
+          "django__django-14500:0002",
+          "django__django-14500:0007",
+          "django__django-14500:0008",
+          "django__django-14500:0009",
+          "django__django-14500:0010",
+          "django__django-14500:0013",
+          "django__django-14500:0015",
+          "django__django-14500:0016",
+          "django__django-14500:0017",
+          "django__django-14500:0018",
+          "django__django-14500:0022",
+          "django__django-14500:0026",
+          "django__django-14500:0027",
+          "django__django-14500:0029",
+          "django__django-14500:0031",
+          "django__django-14500:0032",
+          "django__django-14500:0033",
+          "django__django-14500:0034",
+          "django__django-14500:0035",
+          "django__django-14500:0036",
+          "django__django-14500:0037",
+          "django__django-14500:0038",
+          "django__django-14500:0039",
+          "sphinx-doc__sphinx-10614:0002",
+          "sphinx-doc__sphinx-10614:0003",
+          "sphinx-doc__sphinx-10614:0005",
+          "sphinx-doc__sphinx-10614:0007",
+          "sphinx-doc__sphinx-10614:0011",
+          "sphinx-doc__sphinx-10614:0012",
+          "sphinx-doc__sphinx-10614:0013",
+          "sphinx-doc__sphinx-10614:0018",
+          "sphinx-doc__sphinx-10614:0019",
+          "sphinx-doc__sphinx-10614:0024",
+          "sphinx-doc__sphinx-10614:0026",
+          "sphinx-doc__sphinx-10614:0029",
+          "sphinx-doc__sphinx-10614:0031",
+          "sphinx-doc__sphinx-10614:0032",
+          "sphinx-doc__sphinx-10614:0034",
+          "sphinx-doc__sphinx-10614:0035",
+          "sphinx-doc__sphinx-10614:0036",
+          "sphinx-doc__sphinx-10614:0037",
+          "sphinx-doc__sphinx-10614:0039"
+        ],
+        "manifest": "/home/hawg/aa-agentperf-local/agentperf_local/data/replays/agentperf-default-v1/manifest-x86_64.json",
+        "measured_duration_ms": 1753474.899414985,
+        "observer": {
+          "duration_ms": 0.0,
+          "enabled": false,
+          "ranked_eligible": false
+        },
+        "output_tokens_per_second": 38.51930969824346,
+        "run_id": "7744ab63-2a4f-464f-920e-a9eb4f8620ba",
+        "short_output_warning_turn_ids": [
+          "task_meeting_council_budget:0003",
+          "task_meeting_council_budget:0017",
+          "task_meeting_council_votes:0017",
+          "task_meeting_council_votes:0018",
+          "task_meeting_council_votes:0020",
+          "task_meeting_searchable_index:0007",
+          "task_skill_search:0002",
+          "task_skill_search:0004",
+          "django__django-14500:0014",
+          "django__django-14500:0021",
+          "sphinx-doc__sphinx-10614:0010",
+          "sphinx-doc__sphinx-10614:0015",
+          "sphinx-doc__sphinx-10614:0027"
+        ],
+        "started_at": 1796684337.496005,
+        "success": true,
+        "totals": {
+          "failed_turns": 0,
+          "short_output_warnings": 13,
+          "successful_turns": 168,
+          "tool_calls": 172,
+          "total_agentic_replay_ms": 1753008.2572931715,
+          "total_inference_latency_ms": 1753008.2572931715,
+          "total_local_output_tokens": 16082,
+          "total_normalized_agentic_replay_ms": 2088300.6437804927,
+          "total_normalized_generation_ms": 821856.3968164583,
+          "total_normalized_inference_latency_ms": 2088300.6437804927,
+          "total_recorded_completion_tokens": 30883,
+          "total_recorded_prompt_tokens": 2499441,
+          "total_recorded_tool_delay_ms": 35923.595890000004,
+          "total_replayed_tool_delay_ms": 0.0,
+          "total_server_cached_prompt_tokens": 0,
+          "total_server_output_tokens": 18242,
+          "total_server_prompt_tokens": 2541421,
+          "total_server_uncached_prompt_tokens": 2541421,
+          "turns": 168
+        },
+        "version": 1,
+        "wall_duration_ms": 1753474.899414985
+      }
+    }
+  },
+  "model_name": "Qwen4-35B-A3B (RadixArk NVFP4 \u00b7 Atlas)",
+  "model_family": "Qwen4-35B-A3B",
+  "engine": "Atlas-Inf/atlas (strix-hip)",
+  "quantization": "NVFP4 + BF16 lm_head + FP8 GDN + INT8 mHC + MTP K=2",
+  "accelerator": "GPU (Radeon 8060S)",
+  "accelerator_class": "gpu",
+  "concurrency_mode": "B=1 Solo",
+  "memory_gib": 92.5,
+  "context_len": 131072,
+  "sampling": "Qwen4 Thinking Official: temp=1.0, top_p=0.95, top_k=20, effort=high",
+  "status": "partial",
+  "notes": "Clean-box B=1 Solo on Atlas-Inf/atlas (RadixArk/Qwen4-35B-A3B-NVFP4, default ultra-quality recipe: BF16 lm_head + FP8 GDN + INT8 mHC + MTP K=2, 48.5 GB pre-KV + 44.5 GB BF16 KV pool = 92.5 GiB GTT). AA-Omniscience & AA-LCR queued for Phase 2.",
+  "date": "2026-12-07",
+  "co_resident": false
+}

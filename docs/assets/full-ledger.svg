@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="638" viewBox="0 0 1480 638" role="img" aria-labelledby="ltitle ldesc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="706" viewBox="0 0 1480 706" role="img" aria-labelledby="ltitle ldesc">
 <title id="ltitle">BenchStack Full Ledger</title>
 <desc id="ldesc">Full Ledger comparison table of all verified local model and engine benchmarks across ToolEval, HumanEval+, Hermes20, AA-Omniscience, AA-LCR, TB2.1 S1, and AA-AgentPerf-Local.</desc>
 <defs><linearGradient id="lbg" x2="1" y2="1"><stop stop-color="#121a30"/><stop offset="1" stop-color="#090e1b"/></linearGradient></defs>
-<rect width="1480" height="638" rx="20" fill="url(#lbg)"/>
+<rect width="1480" height="706" rx="20" fill="url(#lbg)"/>
 <g font-family="system-ui,-apple-system,Segoe UI,sans-serif" fill="#eef3ff">
 <text x="28" y="38" font-size="12" font-weight="700" fill="#49dfbd" letter-spacing="2.8">HAWGAUTO / LOCAL AI OBSERVATORY</text>
 <text x="28" y="84" font-size="38" font-weight="800">BenchStack — Full Ledger</text>
 <text x="28" y="112" font-size="14" fill="#9fb0ca">All verified local model + engine + accelerator runs on AMD Strix Halo (gfx1151 GPU + XDNA2 Zero-GPU NPU) · gold = highest displayed score</text>
-<text x="1452" y="76" text-anchor="end" font-size="15" fill="#9fb0ca">6 configurations · latest 2026-12-07</text>
-<rect x="16" y="136" width="1448" height="448" rx="14" fill="#0f1728" stroke="#25344f"/>
+<text x="1452" y="76" text-anchor="end" font-size="15" fill="#9fb0ca">7 configurations · latest 2026-12-07</text>
+<rect x="16" y="136" width="1448" height="516" rx="14" fill="#0f1728" stroke="#25344f"/>
 <path d="M16 176 H1464" stroke="#25344f"/>
 <text x="28" y="161" font-size="11.5" font-weight="700" fill="#8fa3c0" letter-spacing="0.8">MODEL + QUANT</text>
 <text x="328" y="161" font-size="11.5" font-weight="700" fill="#8fa3c0" letter-spacing="0.8">ENGINE</text>
@@ -127,95 +127,124 @@
 <path d="M16 380 H1464" stroke="#1c2940"/>
 <rect x="17" y="381" width="1446" height="66" fill="#121d33" opacity="0.55"/>
 <circle cx="33" cy="405" r="5" fill="#ffb86b"/>
-<text x="45" y="410" font-size="14" font-weight="700" fill="#eef3ff">Qwen4-35B-A3B (HTR-SO4)</text>
-<text x="45" y="429" font-size="11.5" fill="#8fa3c0">SO4-K5.0 backbone + SO4-K3.0 MoE + NVMe PLE…</text>
-<text x="328" y="410" font-size="13" fill="#dbe6fa">HTR-xdna-server (Zero-GPU…</text>
-<text x="328" y="429" font-size="11.5" fill="#8fa3c0">2026-12-06 · complete</text>
-<rect x="516" y="400" width="48" height="22" rx="11" fill="#11332c" stroke="#2b7a68"/>
-<text x="540" y="415" text-anchor="middle" font-size="11" font-weight="700" fill="#49dfbd">NPU</text>
-<text x="584" y="415" font-size="12.5" fill="#c9d6eb">Batched (B=8/B=4) +…</text>
-<text x="758" y="415" text-anchor="end" font-size="13" font-weight="600" fill="#dbe6fa">30.3 GiB</text>
-<text x="854" y="408" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">87</text>
-<text x="854" y="425" text-anchor="end" font-size="10.5" fill="#8fa3c0">118/138 · 4.5m</text>
+<text x="45" y="410" font-size="14" font-weight="700" fill="#eef3ff">Qwen4-35B-A3B (RadixArk NVFP4 · A…</text>
+<text x="45" y="429" font-size="11.5" fill="#8fa3c0">NVFP4 + BF16 lm_head + FP8 GDN + INT8 mHC +…</text>
+<text x="328" y="410" font-size="13" fill="#dbe6fa">Atlas-Inf/atlas (strix-hi…</text>
+<text x="328" y="429" font-size="11.5" fill="#8fa3c0">2026-12-07 · partial</text>
+<rect x="516" y="400" width="48" height="22" rx="11" fill="#351929" stroke="#7d3457"/>
+<text x="540" y="415" text-anchor="middle" font-size="11" font-weight="700" fill="#ff8fb3">GPU</text>
+<text x="584" y="415" font-size="12.5" fill="#c9d6eb">B=1 Solo</text>
+<text x="758" y="415" text-anchor="end" font-size="13" font-weight="600" fill="#dbe6fa">92.5 GiB</text>
+<text x="854" y="408" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">93</text>
+<text x="854" y="425" text-anchor="end" font-size="10.5" fill="#8fa3c0">128/138 · 20.9m</text>
 <rect x="776" y="433" width="78" height="4" rx="2" fill="#1c2a42"/>
-<rect x="776" y="433" width="67.9" height="4" rx="2" fill="#ffb86b"/>
-<text x="956" y="408" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">92.07%</text>
-<text x="956" y="425" text-anchor="end" font-size="10.5" fill="#8fa3c0">151/164 · 15.5m</text>
+<rect x="776" y="433" width="72.5" height="4" rx="2" fill="#ffb86b"/>
+<text x="956" y="408" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">93.29%</text>
+<text x="956" y="425" text-anchor="end" font-size="10.5" fill="#8fa3c0">153/164 · 31.2m</text>
 <rect x="878" y="433" width="78" height="4" rx="2" fill="#1c2a42"/>
-<rect x="878" y="433" width="71.8" height="4" rx="2" fill="#ffb86b"/>
-<text x="1054" y="408" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">88.75</text>
-<text x="1054" y="425" text-anchor="end" font-size="10.5" fill="#8fa3c0">1775/2000 · 9.7m</text>
+<rect x="878" y="433" width="72.8" height="4" rx="2" fill="#ffb86b"/>
+<text x="1054" y="408" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">83.5</text>
+<text x="1054" y="425" text-anchor="end" font-size="10.5" fill="#8fa3c0">1670/2000 · 14.1m</text>
 <rect x="976" y="433" width="78" height="4" rx="2" fill="#1c2a42"/>
-<rect x="976" y="433" width="69.2" height="4" rx="2" fill="#ffb86b"/>
-<text x="1152" y="408" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">-37.5</text>
-<text x="1152" y="425" text-anchor="end" font-size="10.5" fill="#8fa3c0">4.83% / 44.48%</text>
-<rect x="1074" y="433" width="78" height="4" rx="2" fill="#1c2a42"/>
-<rect x="1074" y="433" width="24.4" height="4" rx="2" fill="#ffb86b"/>
-<text x="1244" y="408" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">69%</text>
-<text x="1244" y="425" text-anchor="end" font-size="10.5" fill="#8fa3c0">69/100 · 144.0m</text>
-<rect x="1166" y="433" width="78" height="4" rx="2" fill="#1c2a42"/>
-<rect x="1166" y="433" width="53.8" height="4" rx="2" fill="#ffb86b"/>
-<text x="1344" y="408" text-anchor="end" font-size="14.5" font-weight="700" fill="#ffd166">62.5%</text>
-<text x="1344" y="425" text-anchor="end" font-size="10.5" fill="#8fa3c0">5/8 · 239.6m</text>
-<rect x="1266" y="433" width="78" height="4" rx="2" fill="#1c2a42"/>
-<rect x="1266" y="433" width="48.8" height="4" rx="2" fill="#ffb86b"/>
-<text x="1456" y="415" text-anchor="end" font-size="14" fill="#4f607d">—</text>
+<rect x="976" y="433" width="65.1" height="4" rx="2" fill="#ffb86b"/>
+<text x="1152" y="415" text-anchor="end" font-size="14" fill="#4f607d">—</text>
+<text x="1244" y="415" text-anchor="end" font-size="14" fill="#4f607d">—</text>
+<text x="1344" y="415" text-anchor="end" font-size="14" fill="#4f607d">—</text>
+<text x="1456" y="408" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">38.52 t/s</text>
+<text x="1456" y="425" text-anchor="end" font-size="10.5" fill="#8fa3c0">E2E 10.41 · 29.2m</text>
+<rect x="1378" y="433" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="1378" y="433" width="38.0" height="4" rx="2" fill="#ffb86b"/>
 <path d="M16 448 H1464" stroke="#1c2940"/>
 <circle cx="33" cy="473" r="5" fill="#f582ae"/>
-<text x="45" y="478" font-size="14" font-weight="700" fill="#eef3ff">Qwen4-35B-A3B (Halogen 0.22.3 HT4)</text>
-<text x="45" y="497" font-size="11.5" fill="#8fa3c0">HT4 (4-bit, 512K KV pool)</text>
-<text x="328" y="478" font-size="13" fill="#dbe6fa">halogen-flash-server 0.22…</text>
-<text x="328" y="497" font-size="11.5" fill="#8fa3c0">2026-12-07 · complete</text>
-<rect x="516" y="468" width="48" height="22" rx="11" fill="#351929" stroke="#7d3457"/>
-<text x="540" y="483" text-anchor="middle" font-size="11" font-weight="700" fill="#ff8fb3">GPU</text>
-<text x="584" y="483" font-size="12.5" fill="#c9d6eb">B=1 Solo</text>
-<text x="758" y="483" text-anchor="end" font-size="13" font-weight="600" fill="#dbe6fa">21.9 GiB</text>
-<text x="854" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">93</text>
-<text x="854" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">129/138 · 6.5m</text>
+<text x="45" y="478" font-size="14" font-weight="700" fill="#eef3ff">Qwen4-35B-A3B (HTR-SO4)</text>
+<text x="45" y="497" font-size="11.5" fill="#8fa3c0">SO4-K5.0 backbone + SO4-K3.0 MoE + NVMe PLE…</text>
+<text x="328" y="478" font-size="13" fill="#dbe6fa">HTR-xdna-server (Zero-GPU…</text>
+<text x="328" y="497" font-size="11.5" fill="#8fa3c0">2026-12-06 · complete</text>
+<rect x="516" y="468" width="48" height="22" rx="11" fill="#11332c" stroke="#2b7a68"/>
+<text x="540" y="483" text-anchor="middle" font-size="11" font-weight="700" fill="#49dfbd">NPU</text>
+<text x="584" y="483" font-size="12.5" fill="#c9d6eb">Batched (B=8/B=4) +…</text>
+<text x="758" y="483" text-anchor="end" font-size="13" font-weight="600" fill="#dbe6fa">30.3 GiB</text>
+<text x="854" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">87</text>
+<text x="854" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">118/138 · 4.5m</text>
 <rect x="776" y="501" width="78" height="4" rx="2" fill="#1c2a42"/>
-<rect x="776" y="501" width="72.5" height="4" rx="2" fill="#f582ae"/>
-<text x="956" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">92.68%</text>
-<text x="956" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">152/164 · 13.3m</text>
+<rect x="776" y="501" width="67.9" height="4" rx="2" fill="#f582ae"/>
+<text x="956" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">92.07%</text>
+<text x="956" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">151/164 · 15.5m</text>
 <rect x="878" y="501" width="78" height="4" rx="2" fill="#1c2a42"/>
-<rect x="878" y="501" width="72.3" height="4" rx="2" fill="#f582ae"/>
-<text x="1054" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">86.75</text>
-<text x="1054" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">1735/2000 · 8.4m</text>
+<rect x="878" y="501" width="71.8" height="4" rx="2" fill="#f582ae"/>
+<text x="1054" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">88.75</text>
+<text x="1054" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">1775/2000 · 9.7m</text>
 <rect x="976" y="501" width="78" height="4" rx="2" fill="#1c2a42"/>
-<rect x="976" y="501" width="67.7" height="4" rx="2" fill="#f582ae"/>
-<text x="1152" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">-39.5</text>
-<text x="1152" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">7.5% / 50.81%</text>
+<rect x="976" y="501" width="69.2" height="4" rx="2" fill="#f582ae"/>
+<text x="1152" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">-37.5</text>
+<text x="1152" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">4.83% / 44.48%</text>
 <rect x="1074" y="501" width="78" height="4" rx="2" fill="#1c2a42"/>
-<rect x="1074" y="501" width="23.6" height="4" rx="2" fill="#f582ae"/>
-<text x="1244" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">65%</text>
-<text x="1244" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">65/100 · 44.7m</text>
+<rect x="1074" y="501" width="24.4" height="4" rx="2" fill="#f582ae"/>
+<text x="1244" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">69%</text>
+<text x="1244" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">69/100 · 144.0m</text>
 <rect x="1166" y="501" width="78" height="4" rx="2" fill="#1c2a42"/>
-<rect x="1166" y="501" width="50.7" height="4" rx="2" fill="#f582ae"/>
+<rect x="1166" y="501" width="53.8" height="4" rx="2" fill="#f582ae"/>
 <text x="1344" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#ffd166">62.5%</text>
-<text x="1344" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">5/8 · 195.0m</text>
+<text x="1344" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">5/8 · 239.6m</text>
 <rect x="1266" y="501" width="78" height="4" rx="2" fill="#1c2a42"/>
 <rect x="1266" y="501" width="48.8" height="4" rx="2" fill="#f582ae"/>
-<text x="1456" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#ffd166">79.14 t/s</text>
-<text x="1456" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">E2E 56.59 · 4.3m</text>
-<rect x="1378" y="501" width="78" height="4" rx="2" fill="#1c2a42"/>
-<rect x="1378" y="501" width="78.0" height="4" rx="2" fill="#f582ae"/>
+<text x="1456" y="483" text-anchor="end" font-size="14" fill="#4f607d">—</text>
 <path d="M16 516 H1464" stroke="#1c2940"/>
 <rect x="17" y="517" width="1446" height="66" fill="#121d33" opacity="0.55"/>
 <circle cx="33" cy="541" r="5" fill="#d7dd80"/>
-<text x="45" y="546" font-size="14" font-weight="700" fill="#eef3ff">LFM3-1.7B (HTR-SO4 v2 K5)</text>
-<text x="45" y="565" font-size="11.5" fill="#8fa3c0">SO4-K5.0 (5.00 BPW, v2 calibrated, 1.61 GB …</text>
-<text x="328" y="546" font-size="13" fill="#dbe6fa">HTR-xdna-server (Zero-GPU…</text>
-<text x="328" y="565" font-size="11.5" fill="#8fa3c0">2026-12-07 · queued</text>
-<rect x="516" y="536" width="48" height="22" rx="11" fill="#11332c" stroke="#2b7a68"/>
-<text x="540" y="551" text-anchor="middle" font-size="11" font-weight="700" fill="#49dfbd">NPU</text>
+<text x="45" y="546" font-size="14" font-weight="700" fill="#eef3ff">Qwen4-35B-A3B (Halogen 0.22.3 HT4)</text>
+<text x="45" y="565" font-size="11.5" fill="#8fa3c0">HT4 (4-bit, 512K KV pool)</text>
+<text x="328" y="546" font-size="13" fill="#dbe6fa">halogen-flash-server 0.22…</text>
+<text x="328" y="565" font-size="11.5" fill="#8fa3c0">2026-12-07 · complete</text>
+<rect x="516" y="536" width="48" height="22" rx="11" fill="#351929" stroke="#7d3457"/>
+<text x="540" y="551" text-anchor="middle" font-size="11" font-weight="700" fill="#ff8fb3">GPU</text>
 <text x="584" y="551" font-size="12.5" fill="#c9d6eb">B=1 Solo</text>
-<text x="758" y="551" text-anchor="end" font-size="13" font-weight="600" fill="#dbe6fa">2.2 GiB</text>
-<text x="854" y="551" text-anchor="end" font-size="14" fill="#4f607d">—</text>
-<text x="956" y="551" text-anchor="end" font-size="14" fill="#4f607d">—</text>
-<text x="1054" y="551" text-anchor="end" font-size="14" fill="#4f607d">—</text>
-<text x="1152" y="551" text-anchor="end" font-size="14" fill="#4f607d">—</text>
-<text x="1244" y="551" text-anchor="end" font-size="14" fill="#4f607d">—</text>
-<text x="1344" y="551" text-anchor="end" font-size="14" fill="#4f607d">—</text>
-<text x="1456" y="551" text-anchor="end" font-size="14" fill="#4f607d">—</text>
-<text x="28" y="618" font-size="12.5" fill="#8fa3c0">Source: data/runs/*.json · Missing results omitted (—), not zero · Click interactive dashboard for Pareto Tradeoff Explorer &amp; Head-to-Head Deltas</text>
-<text x="1452" y="618" text-anchor="end" font-size="12.5" fill="#49dfbd">hawgauto.github.io/BenchStack</text>
+<text x="758" y="551" text-anchor="end" font-size="13" font-weight="600" fill="#dbe6fa">21.9 GiB</text>
+<text x="854" y="544" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">93</text>
+<text x="854" y="561" text-anchor="end" font-size="10.5" fill="#8fa3c0">129/138 · 6.5m</text>
+<rect x="776" y="569" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="776" y="569" width="72.5" height="4" rx="2" fill="#d7dd80"/>
+<text x="956" y="544" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">92.68%</text>
+<text x="956" y="561" text-anchor="end" font-size="10.5" fill="#8fa3c0">152/164 · 13.3m</text>
+<rect x="878" y="569" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="878" y="569" width="72.3" height="4" rx="2" fill="#d7dd80"/>
+<text x="1054" y="544" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">86.75</text>
+<text x="1054" y="561" text-anchor="end" font-size="10.5" fill="#8fa3c0">1735/2000 · 8.4m</text>
+<rect x="976" y="569" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="976" y="569" width="67.7" height="4" rx="2" fill="#d7dd80"/>
+<text x="1152" y="544" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">-39.5</text>
+<text x="1152" y="561" text-anchor="end" font-size="10.5" fill="#8fa3c0">7.5% / 50.81%</text>
+<rect x="1074" y="569" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="1074" y="569" width="23.6" height="4" rx="2" fill="#d7dd80"/>
+<text x="1244" y="544" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">65%</text>
+<text x="1244" y="561" text-anchor="end" font-size="10.5" fill="#8fa3c0">65/100 · 44.7m</text>
+<rect x="1166" y="569" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="1166" y="569" width="50.7" height="4" rx="2" fill="#d7dd80"/>
+<text x="1344" y="544" text-anchor="end" font-size="14.5" font-weight="700" fill="#ffd166">62.5%</text>
+<text x="1344" y="561" text-anchor="end" font-size="10.5" fill="#8fa3c0">5/8 · 195.0m</text>
+<rect x="1266" y="569" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="1266" y="569" width="48.8" height="4" rx="2" fill="#d7dd80"/>
+<text x="1456" y="544" text-anchor="end" font-size="14.5" font-weight="700" fill="#ffd166">79.14 t/s</text>
+<text x="1456" y="561" text-anchor="end" font-size="10.5" fill="#8fa3c0">E2E 56.59 · 4.3m</text>
+<rect x="1378" y="569" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="1378" y="569" width="78.0" height="4" rx="2" fill="#d7dd80"/>
+<path d="M16 584 H1464" stroke="#1c2940"/>
+<circle cx="33" cy="609" r="5" fill="#a99bff"/>
+<text x="45" y="614" font-size="14" font-weight="700" fill="#eef3ff">LFM3-1.7B (HTR-SO4 v2 K5)</text>
+<text x="45" y="633" font-size="11.5" fill="#8fa3c0">SO4-K5.0 (5.00 BPW, v2 calibrated, 1.61 GB …</text>
+<text x="328" y="614" font-size="13" fill="#dbe6fa">HTR-xdna-server (Zero-GPU…</text>
+<text x="328" y="633" font-size="11.5" fill="#8fa3c0">2026-12-07 · queued</text>
+<rect x="516" y="604" width="48" height="22" rx="11" fill="#11332c" stroke="#2b7a68"/>
+<text x="540" y="619" text-anchor="middle" font-size="11" font-weight="700" fill="#49dfbd">NPU</text>
+<text x="584" y="619" font-size="12.5" fill="#c9d6eb">B=1 Solo</text>
+<text x="758" y="619" text-anchor="end" font-size="13" font-weight="600" fill="#dbe6fa">2.2 GiB</text>
+<text x="854" y="619" text-anchor="end" font-size="14" fill="#4f607d">—</text>
+<text x="956" y="619" text-anchor="end" font-size="14" fill="#4f607d">—</text>
+<text x="1054" y="619" text-anchor="end" font-size="14" fill="#4f607d">—</text>
+<text x="1152" y="619" text-anchor="end" font-size="14" fill="#4f607d">—</text>
+<text x="1244" y="619" text-anchor="end" font-size="14" fill="#4f607d">—</text>
+<text x="1344" y="619" text-anchor="end" font-size="14" fill="#4f607d">—</text>
+<text x="1456" y="619" text-anchor="end" font-size="14" fill="#4f607d">—</text>
+<text x="28" y="686" font-size="12.5" fill="#8fa3c0">Source: data/runs/*.json · Missing results omitted (—), not zero · Click interactive dashboard for Pareto Tradeoff Explorer &amp; Head-to-Head Deltas</text>
+<text x="1452" y="686" text-anchor="end" font-size="12.5" fill="#49dfbd">hawgauto.github.io/BenchStack</text>
 </g></svg>
