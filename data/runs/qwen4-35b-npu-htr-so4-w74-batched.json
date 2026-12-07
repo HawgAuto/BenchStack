@@ -2,7 +2,7 @@
   "run_id": "qwen4-35b-npu-htr-so4-w74-batched",
   "date": "2026-12-06",
   "campaign": "qwen4-3way-bench-20261206",
-  "model_name": "Qwen4-35B-A3B (HTR-SO4 Wave 74)",
+  "model_name": "Qwen4-35B-A3B (HTR-SO4)",
   "model_family": "Qwen4-35B-A3B",
   "engine": "HTR-xdna-server (Zero-GPU NPU)",
   "quantization": "SO4-K5.0 backbone + SO4-K3.0 MoE + NVMe PLE + Native MTP",

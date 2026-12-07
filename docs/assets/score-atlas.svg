@@ -39,7 +39,7 @@
 <text class="score" x="532" y="235.0" text-anchor="end" font-size="15">87</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="272.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 Wave 74)</tspan></text>
+<text class="model-name" x="18" y="272.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4)</tspan></text>
 <rect x="225.0" y="270.0" width="214.01999999999998" height="12" rx="3" fill="#d7dd80"/>
 <text class="score" x="532" y="281.0" text-anchor="end" font-size="15">87</text>
 </g>
@@ -70,7 +70,7 @@
 <text class="score" x="532" y="189.0" text-anchor="end" font-size="15">93.29</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="226.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 Wave 74)</tspan></text>
+<text class="model-name" x="18" y="226.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4)</tspan></text>
 <rect x="225.0" y="224.0" width="226.49220000000003" height="12" rx="3" fill="#d7dd80"/>
 <text class="score" x="532" y="235.0" text-anchor="end" font-size="15">92.07</text>
 </g>
@@ -106,7 +106,7 @@
 <text class="score" x="532" y="189.0" text-anchor="end" font-size="15">91.75</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="226.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 Wave 74)</tspan></text>
+<text class="model-name" x="18" y="226.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4)</tspan></text>
 <rect x="225.0" y="224.0" width="218.325" height="12" rx="3" fill="#d7dd80"/>
 <text class="score" x="532" y="235.0" text-anchor="end" font-size="15">88.75</text>
 </g>
@@ -137,7 +137,7 @@
 <text class="score" x="532" y="143.0" text-anchor="end" font-size="15">-31.17</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="180.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 Wave 74)</tspan></text>
+<text class="model-name" x="18" y="180.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4)</tspan></text>
 <rect x="301.875" y="178.0" width="46.125" height="12" rx="3" fill="#d7dd80"/>
 <text class="score" x="532" y="189.0" text-anchor="end" font-size="15">-37.5</text>
 </g>
@@ -168,7 +168,7 @@
 <text class="score" x="532" y="143.0" text-anchor="end" font-size="15">73</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="180.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 Wave 74)</tspan></text>
+<text class="model-name" x="18" y="180.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4)</tspan></text>
 <rect x="225.0" y="178.0" width="169.74" height="12" rx="3" fill="#d7dd80"/>
 <text class="score" x="532" y="189.0" text-anchor="end" font-size="15">69</text>
 </g>
@@ -189,7 +189,7 @@
 <path d="M471.0 69V262" stroke="#33405a"/>
 <text x="471.0" y="280" text-anchor="middle" font-size="12" fill="#b0bdd4">100</text>
 <g class="chart-row">
-<text class="model-name" x="18" y="88.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 Wave 74)</tspan></text>
+<text class="model-name" x="18" y="88.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4)</tspan></text>
 <rect x="225.0" y="86.0" width="153.75" height="12" rx="3" fill="#d7dd80"/>
 <text class="score" x="532" y="97.0" text-anchor="end" font-size="15">62.5</text>
 </g>
