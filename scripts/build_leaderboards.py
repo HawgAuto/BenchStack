@@ -2,7 +2,7 @@
 """Generate README.md and interactive docs/index.html leaderboards from data/runs/*.json."""
 import hashlib
 import json
-from visuals import CSS, SECTION, JS, ledger_svg, overview_svg
+from visuals import CSS, SECTION, JS, ledger_svg, model_size_rank, overview_svg
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -78,8 +78,7 @@ def build_readme(runs: list[dict], hw: dict, svg_hash: str = "", ledger_hash: st
         sub = f"<br><sub>{' · '.join(sub_parts)}</sub>" if sub_parts else ""
         return top + sub
 
-    def sort_key(r):
-        return (r["model_name"], r["run_id"])
+    sort_key = model_size_rank
 
     for r in sorted(runs, key=sort_key):
         sc = r.get("scores") or {}

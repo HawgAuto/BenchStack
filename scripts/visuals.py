@@ -139,6 +139,36 @@ def overview_svg(runs):
 
 
 
+
+def model_size_rank(run):
+    """Descending sort key by model+PLE weight size (not runtime KV pool carve-out)."""
+    if run.get('weight_size_gb') is not None:
+        return (-float(run['weight_size_gb']), run['model_name'], run['run_id'])
+    name = (run.get('model_name') or '').lower()
+    fam = (run.get('model_family') or '').lower()
+    quant = (run.get('quantization') or '').lower()
+    # Explicit approximate weight+PLE size in GB (largest -> smallest)
+    if 'ernie-5.5' in fam or 'ernie-5.5' in name:
+        gb = 85.0
+    elif 'qwen3.8-flash-next' in fam or 'flash-next' in name:
+        gb = 72.0
+    elif 'qwen4-35b' in fam or 'qwen4-35b' in name:
+        if 'ciruhalo' in name or 'q8_0' in quant:
+            gb = 48.0
+        elif 'radixark' in name or 'atlas' in name or 'nvfp4' in quant:
+            gb = 44.0
+        elif 'so4' in name or 'so4' in quant:
+            gb = 25.0
+        elif 'halogen' in name or 'ht4' in quant:
+            gb = 20.5
+        else:
+            gb = 30.0
+    elif 'lfm3-1.7b' in fam or 'lfm3-1.7b' in name:
+        gb = 1.61
+    else:
+        gb = float(run.get('memory_gib') or 0.0)
+    return (-gb, run['model_name'], run['run_id'])
+
 def ledger_svg(runs):
     """Dark-theme Full Ledger SVG card matching the interactive dashboard's Full Ledger mode."""
     metrics = [
@@ -150,7 +180,7 @@ def ledger_svg(runs):
         ('tb21_s01', 'TB2.1 S1', '%'),
         ('agentperf', 'AGENTPERF', ' t/s'),
     ]
-    ordered = sorted(runs, key=lambda r: (r['model_name'], r['run_id']))
+    ordered = sorted(runs, key=model_size_rank)
     best = {}
     for key, _, _ in metrics:
         vals = [r.get('scores', {}).get(key, {}).get('score') for r in ordered]
