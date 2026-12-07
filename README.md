@@ -3,7 +3,7 @@
 > **Reproducible local model + engine + accelerator benchmarks on AMD Strix Halo (`gfx1151` GPU + `XDNA2` Zero-GPU NPU) & CUDA workstations.**
 > *Auto-generated from [`data/runs/`](data/runs/) · Latest run `2026-12-07` · [Open the interactive dashboard](https://hawgauto.github.io/BenchStack/)*
 
-![BenchStack benchmark score atlas](docs/assets/score-atlas.svg)
+![BenchStack benchmark score atlas](docs/assets/score-atlas.svg?v=a9a4beb3)
 
 Each benchmark lists the highest score first, with the model and configuration beside each bar. No blended overall score. Missing results are omitted, not zero; concurrency, judges and scoring denominators differ.
 

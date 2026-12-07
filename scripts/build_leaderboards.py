@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Generate README.md and interactive docs/index.html leaderboards from data/runs/*.json."""
+import hashlib
 import json
 from visuals import CSS, SECTION, JS, overview_svg
 from pathlib import Path
@@ -33,7 +34,7 @@ def load_runs() -> list[dict]:
     return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(RUNS_DIR.glob("*.json"))]
 
 
-def build_readme(runs: list[dict], hw: dict) -> str:
+def build_readme(runs: list[dict], hw: dict, svg_hash: str = "") -> str:
     now = max((r.get("date", "") for r in runs), default="unknown")
     lines = [
         "# BenchStack — HawgAuto Local AI Inference Leaderboards",
@@ -41,7 +42,7 @@ def build_readme(runs: list[dict], hw: dict) -> str:
         "> **Reproducible local model + engine + accelerator benchmarks on AMD Strix Halo (`gfx1151` GPU + `XDNA2` Zero-GPU NPU) & CUDA workstations.**",
         f"> *Auto-generated from [`data/runs/`](data/runs/) · Latest run `{now}` · [Open the interactive dashboard](https://hawgauto.github.io/BenchStack/)*",
         "",
-        "![BenchStack benchmark score atlas](docs/assets/score-atlas.svg)",
+        f"![BenchStack benchmark score atlas](docs/assets/score-atlas.svg?v={svg_hash})" if svg_hash else "![BenchStack benchmark score atlas](docs/assets/score-atlas.svg)",
         "",
         "Each benchmark lists the highest score first, with the model and configuration beside each bar. No blended overall score. Missing results are omitted, not zero; concurrency, judges and scoring denominators differ.",
         "",
@@ -278,8 +279,10 @@ def main():
     runs = load_runs()
     assets = ROOT / "docs" / "assets"
     assets.mkdir(parents=True, exist_ok=True)
-    (assets / "score-atlas.svg").write_text(overview_svg(runs), encoding="utf-8")
-    (ROOT / "README.md").write_text(build_readme(runs, hw), encoding="utf-8")
+    svg_text = overview_svg(runs)
+    svg_hash = hashlib.sha256(svg_text.encode("utf-8")).hexdigest()[:8]
+    (assets / "score-atlas.svg").write_text(svg_text, encoding="utf-8")
+    (ROOT / "README.md").write_text(build_readme(runs, hw, svg_hash), encoding="utf-8")
     (ROOT / "docs" / "index.html").write_text(build_html(runs, hw), encoding="utf-8")
     print(f"Built README.md and docs/index.html from {len(runs)} runs cleanly.")
 
