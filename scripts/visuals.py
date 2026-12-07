@@ -22,7 +22,6 @@ def display_label(run):
     return f'{name} ({tag})'
 
 
-
 def overview_svg(runs):
     """README small multiples: independent axes, native scores, no composite."""
     metrics = [('tooleval', 'ToolEval', '/ 100'),
@@ -106,51 +105,156 @@ header { align-items: center; padding-bottom: 32px; }
 h1 { font-size: clamp(36px, 6vw, 64px); letter-spacing: -.055em; }
 h1::before { content: 'HAWGAUTO / LOCAL AI OBSERVATORY'; display: block; font-size: 11px; letter-spacing: .24em; color: #49dfbd; margin-bottom: 14px; }
 .sub { max-width: 720px; line-height: 1.7; }
-.stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin: 24px 0; }
-.stat { border: 1px solid #2b3853; border-radius: 16px; padding: 20px 24px; background: linear-gradient(125deg,#1b2840,#121826); }
-.stat strong { display: block; font-size: 36px; letter-spacing: -.04em; color: #b5a8ff; }
-.stat span, .chart-copy { color: #acbad0; font-size: 13px; line-height: 1.7; }
-.section-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin: 32px 0 14px; }
+.stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin: 24px 0; }
+.stat { border: 1px solid #2b3853; border-radius: 16px; padding: 18px 22px; background: linear-gradient(125deg,#1b2840,#121826); }
+.stat strong { display: block; font-size: 32px; letter-spacing: -.03em; color: #eef3ff; }
+.stat span { font-size: 11px; color: #8fa3c0; text-transform: uppercase; letter-spacing: .12em; }
+.section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 40px 0 12px; }
 h2 { font-size: 23px; letter-spacing: -.025em; margin: 0; }
-.chart-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin-bottom: 24px; }
+.chart-copy { color: #9fb0ca; font-size: 13px; line-height: 1.55; margin: 0 0 12px; }
+.notice { padding: 12px 16px; border: 1px solid #2b3853; border-left: 3px solid #49dfbd; border-radius: 10px; background: #101725; color: #b6c5dc; font-size: 13px; line-height: 1.55; margin-bottom: 18px; }
+.pill-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pill-btn { padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; background: #101726; border: 1px solid #2b3853; color: #b6c5dc; transition: border-color .15s, background .15s, color .15s; }
+.pill-btn:hover { border-color: #64b5ff; color: #eef3ff; }
+.pill-btn.active { background: #182b45; border-color: #49dfbd; color: #eef3ff; box-shadow: 0 0 0 1px rgba(73,223,189,.25); }
+.toggle-chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; border: 1px solid #2b3853; background: #101726; color: #b6c5dc; font-size: 12px; cursor: pointer; user-select: none; }
+.toggle-chip input { margin: 0; padding: 0; accent-color: #49dfbd; }
+.tradeoff-layout { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(290px, 1fr); gap: 18px; align-items: stretch; }
+.tradeoff-card { padding: 22px; border: 1px solid #2b3853; border-radius: 18px; background: linear-gradient(145deg,#172136,#0f1624); min-width: 0; }
+.tradeoff-svg-wrap { width: 100%; overflow: hidden; border-radius: 12px; background: #0c1220; border: 1px solid #202d45; }
+.tradeoff-svg-wrap svg { display: block; width: 100%; height: auto; }
+.scatter-pt { cursor: pointer; }
+.scatter-pt:hover .pt-halo { opacity: 0.42; }
+.tradeoff-legend { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 12px; font-size: 12px; color: #9fb0ca; }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.omitted-note { margin-top: 10px; font-size: 12px; color: #8fa3c0; }
+.inspector { padding: 20px; border: 1px solid #2b3853; border-radius: 18px; background: linear-gradient(155deg,#151f33,#0e1421); display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.inspector-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.inspector h3 { margin: 0; font-size: 16px; color: #eef3ff; line-height: 1.35; }
+.inspector-sub { font-size: 12px; color: #9fb0ca; margin-top: 3px; }
+.pareto-pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .02em; white-space: nowrap; }
+.pareto-pill.on { background: rgba(73,223,189,.16); color: #49dfbd; border: 1px solid rgba(73,223,189,.4); }
+.pareto-pill.off { background: rgba(159,176,202,.12); color: #9fb0ca; border: 1px solid rgba(159,176,202,.28); }
+.kv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.kv-box { padding: 9px 11px; border-radius: 10px; background: #0c1220; border: 1px solid #202d45; }
+.kv-box span { display: block; font-size: 10.5px; color: #8fa3c0; text-transform: uppercase; letter-spacing: .08em; }
+.kv-box strong { display: block; font-size: 15px; color: #eef3ff; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.mini-scores { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.mini-score { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; padding: 6px 9px; border-radius: 8px; background: rgba(12,18,32,.8); border: 1px solid #1d283d; font-size: 12px; }
+.mini-score.active-suite { border-color: #49dfbd; background: rgba(73,223,189,.08); }
+.mini-score span { color: #9fb0ca; }
+.mini-score strong { color: #eef3ff; font-variant-numeric: tabular-nums; }
+.correction-box { padding: 9px 11px; border-radius: 9px; background: rgba(73,223,189,.08); border: 1px solid rgba(73,223,189,.3); font-size: 11.5px; color: #c7ece3; line-height: 1.45; }
+.chart-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
 .chart-card { padding: 24px; border: 1px solid #2b3853; border-radius: 18px; background: linear-gradient(145deg,#172136,#101725); min-width: 0; }
 .chart-card h3 { margin: 0 0 4px; font-size: 18px; }
 .chart-card.wide { grid-column: 1 / -1; }
 .chart-plot { display: grid; grid-template-columns: minmax(0,min(38%,16rem)) minmax(0,1fr) max-content; column-gap: clamp(6px,1vw,14px); }
-.chart-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; margin-top: 18px; }
+.chart-row { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; margin-top: 18px; cursor: pointer; border-radius: 8px; padding: 3px 4px; margin-left: -4px; margin-right: -4px; transition: background .12s; }
+.chart-row:hover, .chart-row.selected { background: rgba(100,181,255,.09); }
 .chart-label { overflow-wrap: anywhere; font-size: 13px; }
 .chart-value { text-align: right; white-space: nowrap; font-size: 13px; font-variant-numeric: tabular-nums; }
-.track { height: 13px; position: relative; background: #253148; border-radius: 4px; overflow: hidden; }
-.bar { position: absolute; height: 100%; min-width: 2px; border-radius: 4px; }
-.zero { position: absolute; top: 0; bottom: 0; width: 1px; background: #eef3ff; z-index: 1; }
-.row-meta { grid-column: 1 / -1; color: #acbad0; font-size: 11px; line-height: 1.65; margin-top: 5px; overflow-wrap: anywhere; }
-.axis { grid-column: 2; display: flex; justify-content: space-between; color: #acbad0; font-size: 11px; margin-top: 15px; border-top: 1px solid #34445f; padding-top: 5px; }
-.notice { border-left: 3px solid #ffb86b; background: #1b2333; padding: 14px 18px; color: #c1cce0; font-size: 13px; line-height: 1.7; margin: 18px 0; }
-.empty { grid-column: 1 / -1; padding: 30px 0; color: #acbad0; }
-.notes-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,340px),1fr)); }
-.note-meta { overflow-wrap: anywhere; }
-:focus-visible { outline: 2px solid #49dfbd; outline-offset: 4px; }
+.row-meta { grid-column: 2 / -1; margin-top: 4px; color: #8fa3c0; font-size: 11.5px; overflow-wrap: anywhere; }
+.track { position: relative; height: 11px; border-radius: 99px; background: #222d44; overflow: hidden; }
+.bar { position: absolute; top: 0; bottom: 0; border-radius: 99px; }
+.zero { position: absolute; top: 0; bottom: 0; width: 2px; background: #607294; }
+.axis { grid-column: 2; display: flex; justify-content: space-between; font-size: 11px; color: #8fa3c0; margin-top: 10px; }
+.empty { grid-column: 1 / -1; padding: 24px 0; color: #8fa3c0; font-size: 13px; }
+.table-controls { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.baseline-picker { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: #9fb0ca; }
+.baseline-picker.hidden { display: none; }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; vertical-align: middle; }
+.dot.npu { border-radius: 2px; transform: rotate(45deg); }
+.delta-pos { color: #49dfbd; font-weight: 700; }
+.delta-neg { color: #f78166; font-weight: 700; }
+.delta-zero { color: #8fa3c0; }
+.base-tag { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 5px; font-size: 10px; font-weight: 700; background: rgba(100,181,255,.18); color: #8bc8ff; border: 1px solid rgba(100,181,255,.4); vertical-align: middle; }
+.rank-tag { display: inline-block; margin-left: 5px; padding: 1px 6px; border-radius: 5px; font-size: 10.5px; font-weight: 700; background: rgba(159,176,202,.13); color: #b6c5dc; }
+.rank-tag.r1 { background: rgba(227,179,65,.2); color: #e3b341; }
+.heat-cell { position: relative; }
+.heat-bar { display: block; height: 3px; border-radius: 99px; margin-top: 4px; background: #222d44; overflow: hidden; }
+.heat-fill { display: block; height: 100%; border-radius: 99px; }
+tr.baseline-row td { background: rgba(100,181,255,.08); }
+.note-card, .table-wrap { border-color: #2b3853; border-radius: 16px; }
 a { color: #8bc8ff; }
-@media(max-width:760px) { .chart-grid { grid-template-columns: 1fr; } .stats { gap: 8px; } .stat { padding: 14px; } .stat strong { font-size: 28px; } .wrap { padding: 24px 14px; } .chart-card { padding: 18px; } .hw-pill { width: 100%; } }
+@media (max-width: 1080px) {
+  .tradeoff-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 880px) {
+  .stats { grid-template-columns: repeat(2,1fr); }
+  .chart-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .stats { grid-template-columns: 1fr; }
+  .chart-plot { grid-template-columns: minmax(0,1fr) max-content; }
+  .chart-label { grid-column: 1 / -1; margin-bottom: 5px; }
+  .row-meta, .axis { grid-column: 1 / -1; }
+}
 """
 
 SECTION = """
 <div class="stats" id="stats" aria-live="polite"></div>
-<div class="section-head"><h2>The benchmark atlas</h2><label>Explore a suite <select id="chartMetric" aria-label="Chart benchmark"></select></label></div>
-<p class="chart-copy">Native scores, suite wall time, and recorded active memory (shown after the config in each chart label). Filters apply to every chart and the full leaderboard below. Hover a bar for its source run ID.</p>
-<div class="notice">Compare conditions, not just bar lengths. Solo and batched/co-generation runs coexist here; judges and quantization differ. Wall time is full-suite elapsed time, not decode throughput or an isolated engine speedup. TB2.1 Halogen uses 4/7 scored (4/8 raw); other scored runs use /8. Missing results are never plotted as zero.</div>
+
+<div class="section-head">
+  <h2>Tradeoff explorer</h2>
+  <div class="pill-bar">
+    <button class="pill-btn active" data-plot="size_quality">Size vs Quality</button>
+    <button class="pill-btn" data-plot="speed_quality">Speed vs Quality</button>
+    <button class="pill-btn" data-plot="speed_size">Speed vs Size</button>
+    <label style="margin-left:6px">Suite <select id="chartMetric" aria-label="Chart benchmark"></select></label>
+    <label class="toggle-chip"><input id="togglePareto" type="checkbox" checked /> Pareto frontier</label>
+    <label class="toggle-chip"><input id="toggleLogX" type="checkbox" /> Log X</label>
+  </div>
+</div>
+<p class="chart-copy" id="tradeoffCopy">Compare active memory footprint, suite wall time, and benchmark score directly. Click any point to inspect its full scorecard.</p>
+<div class="notice">Compare conditions, not just coordinates or bar lengths. Solo and batched/co-generation runs coexist here; judges and quantization differ. Wall time is full-suite elapsed time, not decode throughput or an isolated engine speedup. TB2.1 Halogen uses 4/7 scored (4/8 raw); other scored runs use /8. Missing results are never plotted as zero.</div>
+
+<div class="tradeoff-layout">
+  <section class="tradeoff-card">
+    <div class="tradeoff-svg-wrap" id="tradeoffPlot"></div>
+    <div class="tradeoff-legend">
+      <span class="legend-item"><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="#a99bff"/></svg> GPU</span>
+      <span class="legend-item"><svg width="12" height="12"><path d="M6 1 L11 6 L6 11 L1 6 Z" fill="#49dfbd"/></svg> Zero-GPU NPU</span>
+      <span class="legend-item"><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="#9fb0ca"/></svg> B=1 Solo</span>
+      <span class="legend-item"><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="#0c1220" stroke="#9fb0ca" stroke-width="2.2"/></svg> Batched / Co-gen</span>
+      <span class="legend-item"><svg width="24" height="10"><line x1="0" y1="5" x2="24" y2="5" stroke="#49dfbd" stroke-width="2" stroke-dasharray="4 3"/></svg> Pareto frontier</span>
+    </div>
+    <div class="omitted-note" id="tradeoffOmitted"></div>
+  </section>
+  <aside class="inspector" id="tradeoffInspector" aria-live="polite"></aside>
+</div>
+
+<div class="section-head">
+  <h2>The benchmark atlas</h2>
+  <span class="chart-copy" style="margin:0">Ranked bars synced to the active suite &amp; filters · click any row to inspect</span>
+</div>
 <div class="chart-grid">
  <section class="chart-card"><h3 id="scoreHeading">Benchmark score</h3><div class="chart-copy" id="scoreDefinition"></div><div class="chart-plot" id="scoreChart"></div></section>
  <section class="chart-card"><h3>Time to complete the suite</h3><div class="chart-copy">Recorded wall-clock minutes · lower is better · mixed workload conditions</div><div class="chart-plot" id="wallChart"></div></section>
  <section class="chart-card wide"><h3>Memory footprint</h3><div class="chart-copy">Active memory in GiB as recorded for each configuration: VRAM + GTT in use for GPU runs, host RAM for NPU runs. Not a uniform peak-RSS measurement — fixed pools and runtime allocations differ; missing values omitted.</div><div class="chart-plot" id="memoryChart"></div></section>
 </div>
-<div class="section-head"><h2>Full result ledger</h2><span class="chart-copy">Click a column to sort · gold = highest displayed score, not matched-condition winner</span></div>
+
+<div class="section-head">
+  <h2>Interactive comparison table</h2>
+  <div class="pill-bar">
+    <button class="pill-btn active" data-table-mode="ledger">Full Ledger</button>
+    <button class="pill-btn" data-table-mode="delta">Head-to-Head Delta</button>
+    <button class="pill-btn" data-table-mode="efficiency">Efficiency &amp; Ranks</button>
+  </div>
+</div>
+<div class="table-controls">
+  <span class="chart-copy" id="tableModeHint" style="margin:0">Click any column header to sort · gold = highest displayed score, not matched-condition winner</span>
+  <label class="baseline-picker hidden" id="baselineWrap">Baseline run <select id="baselineSelect" aria-label="Delta baseline run"></select></label>
+</div>
 """
 
 JS = r"""
 const COLORS = ['#a99bff','#49dfbd','#64b5ff','#ffb86b','#f582ae','#d7dd80'];
 const colorOf = r => COLORS[DATA.runs.findIndex(x => x.run_id === r.run_id) % COLORS.length];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtMem = m => m == null ? '—' : `${Number(m)} GiB`;
+const fmtCtx = c => !c ? '—' : (c >= 1048576 ? `${Math.round(c/1048576)}M` : `${Math.round(c/1024)}K`);
+const fmtMin = s => s == null ? '—' : `${(s/60).toFixed(1)}m`;
 const labelOf = r => {
  if (r.memory_gib == null) return r.model_name;
  const mem = `${Number(r.memory_gib)} GiB`, cut = r.model_name.lastIndexOf(')');
@@ -158,27 +262,348 @@ const labelOf = r => {
    ? `${r.model_name.slice(0,cut)} \u00b7 ${mem})`
    : `${r.model_name} (${mem})`;
 };
+const shortLabel = r => {
+ const mem = r.memory_gib != null ? `${Number(r.memory_gib)}G` : '';
+ const idx = r.model_name.indexOf(' (');
+ if (idx > 0 && r.model_name.endsWith(')')) {
+   const base = r.model_name.slice(0, idx).replace('Qwen4-35B-A3B','Qwen4').replace('ERNIE-5.5-Flash','ERNIE-5.5').replace('Qwen3.8-Flash-Next','Qwen3.8');
+   const cfg = r.model_name.slice(idx + 2, -1).replace('CiruHaloUltra Q8_0','CiruHalo Q8');
+   return mem ? `${base} ${cfg} (${mem})` : `${base} ${cfg}`;
+ }
+ return mem ? `${r.model_name} (${mem})` : r.model_name;
+};
+
+let curPlot = 'size_quality';
+let showPareto = true;
+let logX = false;
+let curTableMode = 'ledger';
+let baselineRunId = '';
+let selectedRunId = '';
+
 const chartSelect = document.getElementById('chartMetric');
 chartSelect.innerHTML = DATA.benchmarks.map(b => `<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');
 chartSelect.value = 'hermes20';
 chartSelect.onchange = render;
+
+const paretoBox = document.getElementById('togglePareto');
+if (paretoBox) paretoBox.onchange = () => { showPareto = !!paretoBox.checked; render(); };
+const logXBox = document.getElementById('toggleLogX');
+if (logXBox) logXBox.onchange = () => { logX = !!logXBox.checked; render(); };
+
+const baselineSelect = document.getElementById('baselineSelect');
+if (baselineSelect) baselineSelect.onchange = () => { baselineRunId = baselineSelect.value; render(); };
+
+document.querySelectorAll('[data-plot]').forEach(btn => btn.onclick = () => {
+ document.querySelectorAll('[data-plot]').forEach(b => b.classList && b.classList.remove('active'));
+ if (btn.classList) btn.classList.add('active');
+ curPlot = btn.dataset.plot;
+ render();
+});
+document.querySelectorAll('[data-table-mode]').forEach(btn => btn.onclick = () => {
+ document.querySelectorAll('[data-table-mode]').forEach(b => b.classList && b.classList.remove('active'));
+ if (btn.classList) btn.classList.add('active');
+ curTableMode = btn.dataset.tableMode;
+ render();
+});
+
+function selectRun(runId) {
+ selectedRunId = runId || '';
+ render();
+}
+
+function isSolo(r) {
+ return String(r.concurrency_mode || '').includes('B=1 Solo');
+}
+
+function computePareto(pts, xLowerBetter, yHigherBetter) {
+ const front = [];
+ const domBy = new Map();
+ for (const p of pts) {
+   let dominator = null;
+   for (const q of pts) {
+     if (q.r.run_id === p.r.run_id) continue;
+     const xBetterOrEq = xLowerBetter ? q.x <= p.x : q.x >= p.x;
+     const xStrict = xLowerBetter ? q.x < p.x : q.x > p.x;
+     const yBetterOrEq = yHigherBetter ? q.y >= p.y : q.y <= p.y;
+     const yStrict = yHigherBetter ? q.y > p.y : q.y < p.y;
+     if (xBetterOrEq && yBetterOrEq && (xStrict || yStrict)) {
+       dominator = q.r;
+       break;
+     }
+   }
+   if (!dominator) front.push(p);
+   else domBy.set(p.r.run_id, dominator);
+ }
+ front.sort((a, b) => a.x - b.x || (yHigherBetter ? b.y - a.y : a.y - b.y));
+ return { front, frontIds: new Set(front.map(p => p.r.run_id)), domBy };
+}
+
+function niceTicks(lo, hi, count, isLog) {
+ if (isLog) {
+   const base = [1,2,3,5,10,15,20,30,50,75,100,150,200,300,500];
+   const t = base.filter(v => v >= lo * 0.98 && v <= hi * 1.02);
+   return t.length >= 2 ? t : [Number(lo.toFixed(1)), Number(Math.sqrt(lo*hi).toFixed(1)), Number(hi.toFixed(1))];
+ }
+ const span = Math.max(1e-6, hi - lo);
+ const raw = span / Math.max(1, count - 1);
+ const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+ const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw) || raw;
+ const start = Math.ceil(lo / step) * step;
+ const out = [];
+ for (let v = start; v <= hi + step * 0.01; v += step) out.push(Number(v.toFixed(4)));
+ return out.length >= 2 ? out : [Number(lo.toFixed(2)), Number(hi.toFixed(2))];
+}
+
+function renderTradeoff(rows, key, meta) {
+ const plotNode = document.getElementById('tradeoffPlot');
+ const omitNode = document.getElementById('tradeoffOmitted');
+ const copyNode = document.getElementById('tradeoffCopy');
+ const inspNode = document.getElementById('tradeoffInspector');
+ if (!plotNode) return { frontCount: 0 };
+
+ const scoreUnit = meta.unit === '/ 100' ? 'pts' : meta.unit;
+ let cfg;
+ if (curPlot === 'size_quality') {
+   cfg = {
+     title: `Active Memory vs ${meta.name}`,
+     copy: `Size vs Quality for ${meta.name}: upper-left is better (higher score in less active memory).`,
+     xLabel: 'Active Memory (GiB) · smaller ←',
+     yLabel: `${meta.name} (${scoreUnit}) · higher ↑`,
+     xUnit: 'GiB', yUnit: scoreUnit,
+     xLower: true, yHigher: true,
+     cornerText: '★ Better: smaller & smarter', cornerPos: 'tl',
+     extract: r => (r.memory_gib != null && r.scores?.[key]?.score != null)
+       ? { r, x: Number(r.memory_gib), y: Number(r.scores[key].score) } : null
+   };
+ } else if (curPlot === 'speed_quality') {
+   cfg = {
+     title: `Suite Wall Time vs ${meta.name}`,
+     copy: `Speed vs Quality for ${meta.name}: upper-left is better (higher score in less full-suite wall time). Note: solo B=1 and batched runs share this axis — check marker fill.`,
+     xLabel: 'Suite Wall Time (min) · faster ←',
+     yLabel: `${meta.name} (${scoreUnit}) · higher ↑`,
+     xUnit: 'min', yUnit: scoreUnit,
+     xLower: true, yHigher: true,
+     cornerText: '★ Better: faster & smarter', cornerPos: 'tl',
+     extract: r => (r.scores?.[key]?.wall_s != null && r.scores?.[key]?.score != null)
+       ? { r, x: Number((r.scores[key].wall_s / 60).toFixed(2)), y: Number(r.scores[key].score) } : null
+   };
+ } else {
+   cfg = {
+     title: `Active Memory vs ${meta.name} Wall Time`,
+     copy: `Speed vs Size for ${meta.name}: lower-left is better (smaller footprint and faster suite completion).`,
+     xLabel: 'Active Memory (GiB) · smaller ←',
+     yLabel: 'Suite Wall Time (min) · faster ↓',
+     xUnit: 'GiB', yUnit: 'min',
+     xLower: true, yHigher: false,
+     cornerText: '★ Better: smaller & faster', cornerPos: 'bl',
+     extract: r => (r.memory_gib != null && r.scores?.[key]?.wall_s != null)
+       ? { r, x: Number(r.memory_gib), y: Number((r.scores[key].wall_s / 60).toFixed(2)) } : null
+   };
+ }
+ if (copyNode) copyNode.textContent = cfg.copy;
+
+ const pts = [];
+ const omitted = [];
+ for (const r of rows) {
+   const pt = cfg.extract(r);
+   if (pt) pts.push(pt);
+   else omitted.push(r.model_name);
+ }
+ if (omitNode) {
+   omitNode.textContent = omitted.length
+     ? `Omitted from this 2D view (missing axis value, never plotted as zero): ${omitted.join(' · ')}`
+     : 'All visible configurations plotted on both axes.';
+ }
+
+ if (!pts.length) {
+   plotNode.innerHTML = `<div class="empty" style="padding:48px 20px;text-align:center">No visible configurations have both ${esc(cfg.xUnit)} and ${esc(cfg.yUnit)} recorded for ${esc(meta.name)}.</div>`;
+   if (inspNode) inspNode.innerHTML = '<div class="empty">Select a suite or filter with plotted runs to inspect details.</div>';
+   return { frontCount: 0 };
+ }
+
+ const { front, frontIds, domBy } = computePareto(pts, cfg.xLower, cfg.yHigher);
+ const W = 820, H = 390, ML = 68, MR = 34, MT = 34, MB = 54;
+ const PW = W - ML - MR, PH = H - MT - MB;
+
+ const useLog = logX && pts.every(p => p.x > 0);
+ const xs = pts.map(p => p.x), ys = pts.map(p => p.y);
+ let xMin = Math.min(...xs), xMax = Math.max(...xs);
+ let yMin = Math.min(...ys), yMax = Math.max(...ys);
+
+ if (useLog) {
+   xMin = Math.max(0.5, xMin * 0.72);
+   xMax = xMax * 1.32;
+ } else {
+   const xSpan = Math.max(5, xMax - xMin);
+   xMin = Math.max(0, xMin - xSpan * 0.14);
+   xMax = xMax + xSpan * 0.16;
+ }
+ const ySpan = Math.max(cfg.yUnit === 'min' ? 5 : 8, yMax - yMin);
+ if (cfg.yUnit === 'min') {
+   yMin = Math.max(0, yMin - ySpan * 0.16);
+   yMax = yMax + ySpan * 0.18;
+ } else if (key === 'aa_omniscience') {
+   yMin = Math.max(-100, yMin - ySpan * 0.18);
+   yMax = Math.min(100, yMax + ySpan * 0.18);
+ } else {
+   yMin = Math.max(0, yMin - ySpan * 0.18);
+   yMax = Math.min(key === 'agentperf' ? yMax * 1.18 : 102, yMax + ySpan * 0.16);
+ }
+ if (xMax <= xMin) xMax = xMin + 10;
+ if (yMax <= yMin) yMax = yMin + 10;
+
+ const sx = v => useLog
+   ? ML + (Math.log10(v) - Math.log10(xMin)) / (Math.log10(xMax) - Math.log10(xMin)) * PW
+   : ML + (v - xMin) / (xMax - xMin) * PW;
+ const sy = v => MT + PH - (v - yMin) / (yMax - yMin) * PH;
+
+ const xTicks = niceTicks(xMin, xMax, 6, useLog);
+ const yTicks = niceTicks(yMin, yMax, 5, false);
+
+ if (!pts.some(p => p.r.run_id === selectedRunId)) selectedRunId = front[0].r.run_id;
+
+ const placed = pts.map(p => {
+   const px = sx(p.x), py = sy(p.y);
+   const txt = shortLabel(p.r);
+   const flipLeft = px > W - MR - 175;
+   return { p, px, py, txt, flipLeft, lx: flipLeft ? px - 13 : px + 13, ly: py + 4 };
+ }).sort((a, b) => a.ly - b.ly);
+
+ for (let pass = 0; pass < 3; pass++) {
+   for (let i = 1; i < placed.length; i++) {
+     const prev = placed[i - 1], cur = placed[i];
+     if (Math.abs(cur.px - prev.px) < 170 && Math.abs(cur.ly - prev.ly) < 17) {
+       cur.ly = prev.ly + 17;
+     }
+   }
+ }
+ for (const item of placed) {
+   item.ly = Math.max(MT + 16, Math.min(MT + PH - 8, item.ly));
+ }
+
+ const svgParts = [
+   `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(cfg.title)}" data-plot-mode="${esc(curPlot)}" data-suite="${esc(key)}">`,
+   `<rect x="${ML}" y="${MT}" width="${PW}" height="${PH}" rx="8" fill="#0d1424" stroke="#22304a"/>`
+ ];
+
+ for (const t of xTicks) {
+   const gx = sx(t);
+   if (gx < ML - 1 || gx > ML + PW + 1) continue;
+   svgParts.push(`<line x1="${gx.toFixed(1)}" y1="${MT}" x2="${gx.toFixed(1)}" y2="${MT+PH}" stroke="#1c273d" stroke-width="1"/>`);
+   svgParts.push(`<text x="${gx.toFixed(1)}" y="${MT+PH+18}" text-anchor="middle" font-size="11.5" fill="#8fa3c0">${t}</text>`);
+ }
+ for (const t of yTicks) {
+   const gy = sy(t);
+   if (gy < MT - 1 || gy > MT + PH + 1) continue;
+   const isZero = t === 0 && yMin < 0;
+   svgParts.push(`<line x1="${ML}" y1="${gy.toFixed(1)}" x2="${ML+PW}" y2="${gy.toFixed(1)}" stroke="${isZero ? '#56698c' : '#1c273d'}" stroke-width="${isZero ? 1.5 : 1}"/>`);
+   svgParts.push(`<text x="${ML-10}" y="${(gy+4).toFixed(1)}" text-anchor="end" font-size="11.5" fill="#8fa3c0">${t}</text>`);
+ }
+
+ svgParts.push(`<text x="${ML + PW/2}" y="${H-12}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#b6c5dc">${esc(cfg.xLabel)}${useLog ? ' (log)' : ''}</text>`);
+ svgParts.push(`<text x="18" y="${MT + PH/2}" text-anchor="middle" font-size="12.5" font-weight="600" fill="#b6c5dc" transform="rotate(-90 18 ${MT+PH/2})">${esc(cfg.yLabel)}</text>`);
+ const cyPill = cfg.cornerPos === 'tl' ? MT + 18 : MT + PH - 10;
+ svgParts.push(`<text x="${ML+12}" y="${cyPill}" font-size="11.5" font-weight="600" fill="#49dfbd" opacity="0.9">${esc(cfg.cornerText)}</text>`);
+
+ if (showPareto && front.length >= 2) {
+   const d = front.map((p, idx) => `${idx ? 'L' : 'M'}${sx(p.x).toFixed(1)} ${sy(p.y).toFixed(1)}`).join(' ');
+   svgParts.push(`<path class="pareto-line" d="${d}" fill="none" stroke="#49dfbd" stroke-width="2.2" stroke-dasharray="6 4" opacity="0.85"/>`);
+ }
+
+ for (const item of placed) {
+   const { p, px, py, txt, flipLeft, lx, ly } = item;
+   const col = colorOf(p.r);
+   const onFront = frontIds.has(p.r.run_id);
+   const isSel = p.r.run_id === selectedRunId;
+   const solo = isSolo(p.r);
+   const npu = p.r.accelerator_class === 'npu';
+   const fill = solo ? col : '#0d1424';
+   const stroke = solo ? '#0d1424' : col;
+   const sw = solo ? 1.8 : 3;
+
+   if (Math.abs(ly - (py + 4)) > 10) {
+     svgParts.push(`<line x1="${px.toFixed(1)}" y1="${py.toFixed(1)}" x2="${(flipLeft ? lx + 3 : lx - 3).toFixed(1)}" y2="${(ly - 3).toFixed(1)}" stroke="#3b4d70" stroke-width="1"/>`);
+   }
+
+   svgParts.push(`<g class="scatter-pt${onFront ? ' pareto-pt' : ''}${isSel ? ' selected-pt' : ''}" data-run="${esc(p.r.run_id)}" data-x="${p.x}" data-y="${p.y}" data-pareto="${onFront ? '1' : '0'}" onclick="selectRun('${esc(p.r.run_id)}')">`);
+   if (showPareto && onFront) {
+     svgParts.push(`<circle class="pt-halo" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${isSel ? 15 : 12.5}" fill="${col}" opacity="${isSel ? 0.3 : 0.16}"/>`);
+   } else if (isSel) {
+     svgParts.push(`<circle class="pt-halo" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="14" fill="${col}" opacity="0.24"/>`);
+   }
+   if (npu) {
+     const r = isSel ? 9.5 : 8;
+     svgParts.push(`<path d="M${px.toFixed(1)} ${(py-r).toFixed(1)} L${(px+r).toFixed(1)} ${py.toFixed(1)} L${px.toFixed(1)} ${(py+r).toFixed(1)} L${(px-r).toFixed(1)} ${py.toFixed(1)} Z" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`);
+   } else {
+     svgParts.push(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${isSel ? 8.5 : 7}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`);
+   }
+   svgParts.push(`<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${flipLeft ? 'end' : 'start'}" font-size="12" font-weight="${isSel ? '700' : '500'}" fill="${isSel ? '#ffffff' : '#d5e0f2'}">${esc(txt)}</text>`);
+   svgParts.push(`<title>${esc(labelOf(p.r))} · ${p.x} ${esc(cfg.xUnit)} · ${p.y} ${esc(cfg.yUnit)}</title></g>`);
+ }
+ svgParts.push('</svg>');
+ plotNode.innerHTML = svgParts.join('');
+
+ if (inspNode) {
+   const selPt = pts.find(p => p.r.run_id === selectedRunId) || front[0];
+   const r = selPt.r;
+   const onFront = frontIds.has(r.run_id);
+   const dom = domBy.get(r.run_id);
+   const suiteCells = DATA.benchmarks.filter(b => b.id !== 'agentperf' || r.scores?.agentperf?.score != null).map(b => {
+     const s = r.scores?.[b.id];
+     const val = s && s.score != null ? `${s.score}${b.unit === '%' ? '%' : ''}` : '—';
+     const wall = s?.wall_s ? ` · ${fmtMin(s.wall_s)}` : '';
+     return `<div class="mini-score${b.id === key ? ' active-suite' : ''}"><span>${esc(b.name.replace(' Standard-69','').replace(' 164','').replace(' 600','').replace(' 100',''))}</span><strong>${esc(val)}${esc(wall)}</strong></div>`;
+   }).join('');
+   const corr = r.scores?.tb21_s01?.correction;
+   const corrHtml = corr ? `<div class="correction-box"><strong>TB2.1 Audit Correction (${esc(corr.date)}):</strong> ${esc(corr.recorded_raw)} → ${esc(r.scores.tb21_s01.raw)} (${esc(corr.task)}). ${esc(corr.cause)}.</div>` : '';
+   inspNode.innerHTML = `
+     <div class="inspector-head">
+       <div>
+         <h3><span class="dot ${r.accelerator_class}" style="background:${colorOf(r)}"></span>${esc(r.model_name)}</h3>
+         <div class="inspector-sub">${esc(r.engine)} · ${esc(r.quantization)}</div>
+       </div>
+       <span class="pareto-pill ${onFront ? 'on' : 'off'}">${onFront ? '★ Pareto Optimal' : 'Dominated'}</span>
+     </div>
+     <div class="kv-grid">
+       <div class="kv-box"><span>Active Memory</span><strong>${esc(fmtMem(r.memory_gib))}</strong></div>
+       <div class="kv-box"><span>${esc(meta.name)}</span><strong>${r.scores?.[key]?.score != null ? esc(r.scores[key].score) + (meta.unit === '%' ? '%' : '') : '—'}</strong></div>
+       <div class="kv-box"><span>Suite Wall Time</span><strong>${esc(fmtMin(r.scores?.[key]?.wall_s))}</strong></div>
+       <div class="kv-box"><span>Mode · Context</span><strong>${esc(r.accelerator_class.toUpperCase())} · ${esc(fmtCtx(r.context_len))}</strong></div>
+     </div>
+     <div class="inspector-sub">${onFront
+       ? 'Not dominated by any visible configuration on this plot.'
+       : `Dominated on this plot by <strong>${esc(labelOf(dom))}</strong>.`} · ${esc(r.concurrency_mode)}</div>
+     <div class="mini-scores">${suiteCells}</div>
+     ${corrHtml}
+   `;
+ }
+ return { frontCount: front.length };
+}
+
 function chartRows(target, items, low, high, unit) {
  const node = document.getElementById(target);
  if (!items.length) { node.innerHTML = '<div class="empty">No recorded values for this selection.</div>'; return; }
  const pos = v => (v-low)/(high-low)*100;
  node.innerHTML = items.map(({r,value,detail}) => {
    const start = Math.min(pos(0),pos(value)), width = Math.abs(pos(value)-pos(0));
-   return `<div class="chart-row" data-run="${esc(r.run_id)}" data-value="${value}">
+   const sel = r.run_id === selectedRunId ? ' selected' : '';
+   return `<div class="chart-row${sel}" data-run="${esc(r.run_id)}" data-value="${value}" onclick="selectRun('${esc(r.run_id)}')">
     <span class="chart-label">${esc(labelOf(r))}</span>
     <div class="track" title="${esc(r.run_id)}: ${esc(value)} ${unit}"><i class="zero" style="left:${pos(0)}%"></i><i class="bar" style="left:${start}%;width:${width}%;background:${colorOf(r)}"></i></div>
     <strong class="chart-value" style="color:${colorOf(r)}">${esc(value)} ${unit}</strong>
     <div class="row-meta">${esc(detail)}</div></div>`;
  }).join('') + `<div class="axis"><span>${low} ${unit}</span><span>${high} ${unit}</span></div>`;
 }
+
 function renderCharts(rows) {
  const key = chartSelect.value, meta = DATA.benchmarks.find(b => b.id === key);
  const coverage = rows.reduce((n,r) => n + DATA.benchmarks.filter(b => r.scores?.[b.id]?.score != null).length,0);
- document.getElementById('stats').innerHTML = `<div class="stat"><strong>${rows.length}</strong><span>visible configurations</span></div><div class="stat"><strong>${coverage}</strong><span>recorded suite scores</span></div><div class="stat"><strong>${new Set(rows.map(r=>r.model_family)).size}</strong><span>model families</span></div>`;
+ const { frontCount } = renderTradeoff(rows, key, meta);
+ document.getElementById('stats').innerHTML =
+   `<div class="stat"><strong>${rows.length}</strong><span>visible configurations</span></div>` +
+   `<div class="stat"><strong>${coverage}</strong><span>recorded suite scores</span></div>` +
+   `<div class="stat"><strong>${new Set(rows.map(r=>r.model_family)).size}</strong><span>model families</span></div>` +
+   `<div class="stat"><strong>${frontCount}</strong><span>Pareto-optimal (active plot)</span></div>`;
  document.getElementById('scoreHeading').textContent = meta.name;
  document.getElementById('scoreDefinition').textContent = `${meta.description} Highest score first. Each suite keeps its native scale.`;
  const detail = (r,s) => `${r.accelerator_class.toUpperCase()} · ${r.concurrency_mode} · suite B=${s.concurrency ?? '?'}${s.judge ? ' · judge: '+s.judge : ''}${s.raw ? ' · '+s.raw : ''}`;
@@ -190,5 +615,213 @@ function renderCharts(rows) {
  chartRows('wallChart',timed,0,Math.ceil(Math.max(1,...timed.map(x=>x.value))*1.1),'min');
  const memory = rows.filter(r=>r.memory_gib != null).map(r=>({r,value:r.memory_gib,detail:r.engine+' · '+r.concurrency_mode})).sort((a,b)=>a.value-b.value);
  chartRows('memoryChart',memory,0,Math.ceil(Math.max(1,...memory.map(x=>x.value))*1.1),'GiB');
+}
+
+function fmtDelta(diff, suf, lowerBetter) {
+ if (Math.abs(diff) < 0.005) return `<span class="delta-zero">0${suf}</span>`;
+ const good = lowerBetter ? diff < 0 : diff > 0;
+ const sign = diff > 0 ? '+' : '';
+ const txt = `${sign}${Number(diff.toFixed(2))}${suf}`;
+ return `<span class="${good ? 'delta-pos' : 'delta-neg'}">${txt}</span>`;
+}
+
+function renderInteractiveTable(rows) {
+ const thead = document.querySelector('#lbTable thead');
+ const tbody = document.querySelector('#lbTable tbody');
+ const hint = document.getElementById('tableModeHint');
+ const baseWrap = document.getElementById('baselineWrap');
+ const baseSel = document.getElementById('baselineSelect');
+
+ if (baseWrap && baseWrap.classList) {
+   if (curTableMode === 'delta') baseWrap.classList.remove('hidden');
+   else baseWrap.classList.add('hidden');
+ }
+
+ if (!rows.length) {
+   tbody.innerHTML = '';
+   return;
+ }
+
+ const key = chartSelect.value;
+ const meta = DATA.benchmarks.find(b => b.id === key);
+
+ if (!rows.some(r => r.run_id === baselineRunId)) baselineRunId = rows[0].run_id;
+ if (baseSel) {
+   baseSel.innerHTML = rows.map(r => `<option value="${esc(r.run_id)}"${r.run_id === baselineRunId ? ' selected' : ''}>${esc(labelOf(r))}</option>`).join('');
+   baseSel.value = baselineRunId;
+ }
+
+ const best = {};
+ for (const m of METRICS) {
+   const vals = rows.map(r => valOf(r, m)).filter(v => v !== null);
+   if (vals.length) best[m] = Math.max(...vals);
+ }
+
+ if (curTableMode === 'efficiency') {
+   if (hint) hint.textContent = `Efficiency & per-suite rankings for ${meta.name} · Score / 10 GiB omitted for signed negative-scale suites`;
+   const scoreRanks = new Map();
+   const wallRanks = new Map();
+   rows.filter(r => r.scores?.[key]?.score != null).sort((a,b) => b.scores[key].score - a.scores[key].score)
+     .forEach((r, i) => scoreRanks.set(r.run_id, i + 1));
+   rows.filter(r => r.scores?.[key]?.wall_s != null).sort((a,b) => a.scores[key].wall_s - b.scores[key].wall_s)
+     .forEach((r, i) => wallRanks.set(r.run_id, i + 1));
+
+   const effOf = r => {
+     const sc = r.scores?.[key]?.score;
+     if (sc == null || r.memory_gib == null || r.memory_gib <= 0 || key === 'aa_omniscience') return null;
+     return Number(((sc / r.memory_gib) * 10).toFixed(2));
+   };
+   const winsOf = r => METRICS.filter(m => best[m] !== undefined && valOf(r, m) === best[m]).length;
+   const covOf = r => METRICS.filter(m => valOf(r, m) !== null).length;
+
+   if (thead) {
+     thead.innerHTML = `<tr>
+       <th data-sort="model_name">Model + Quant</th>
+       <th data-sort="accelerator_class">Accel &amp; Mode</th>
+       <th class="num" data-sort="memory_gib">Active Mem</th>
+       <th class="num" data-sort="context_len">Context</th>
+       <th class="num" data-sort="_cov">Suites</th>
+       <th class="num" data-sort="${esc(key)}">${esc(meta.name)} ↑</th>
+       <th class="num" data-sort="_wall">Wall Time ↓</th>
+       <th class="num" data-sort="_eff">Score / 10 GiB ↑</th>
+       <th class="num" data-sort="_wins">Top-1 Suites ↑</th>
+     </tr>`;
+     bindSortHeaders();
+   }
+
+   const effSortVal = (r, k) => {
+     if (k === '_cov') return covOf(r);
+     if (k === '_wall') return r.scores?.[key]?.wall_s ?? null;
+     if (k === '_eff') return effOf(r);
+     if (k === '_wins') return winsOf(r);
+     return valOf(r, k);
+   };
+   const sorted = [...rows].sort((a, b) => {
+     const va = effSortVal(a, sortKey), vb = effSortVal(b, sortKey);
+     if (va === null && vb === null) return 0;
+     if (va === null) return 1;
+     if (vb === null) return -1;
+     if (typeof va === 'string') return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+     return sortAsc ? va - vb : vb - va;
+   });
+
+   tbody.innerHTML = sorted.map(r => {
+     const sObj = r.scores?.[key];
+     const sRank = scoreRanks.get(r.run_id);
+     const wRank = wallRanks.get(r.run_id);
+     const eff = effOf(r);
+     const wins = winsOf(r);
+     const suf = meta.unit === '%' ? '%' : (meta.unit === 'tok/s' ? ' t/s' : '');
+     return `<tr data-run="${esc(r.run_id)}" onclick="selectRun('${esc(r.run_id)}')">
+       <td><strong><span class="dot ${r.accelerator_class}" style="background:${colorOf(r)}"></span>${esc(r.model_name)}</strong><span class="subval">${esc(r.quantization)}</span></td>
+       <td><span class="badge ${r.accelerator_class}">${r.accelerator_class.toUpperCase()}</span><span class="subval">${esc(r.concurrency_mode)}</span></td>
+       <td class="num">${esc(fmtMem(r.memory_gib))}</td>
+       <td class="num">${esc(fmtCtx(r.context_len))}</td>
+       <td class="num">${covOf(r)} / 6</td>
+       <td class="num ${sRank === 1 && rows.length > 1 ? 'best' : ''}">${sObj?.score != null ? `${sObj.score}${suf}<span class="rank-tag${sRank === 1 ? ' r1' : ''}">#${sRank}</span>` : '—'}</td>
+       <td class="num">${sObj?.wall_s != null ? `${fmtMin(sObj.wall_s)}<span class="rank-tag${wRank === 1 ? ' r1' : ''}">#${wRank}</span>` : '—'}</td>
+       <td class="num">${eff != null ? `${eff}` : '—'}</td>
+       <td class="num ${wins > 0 ? 'best' : ''}">${wins}</td>
+     </tr>`;
+   }).join('');
+   return;
+ }
+
+ if (thead) {
+   thead.innerHTML = `<tr>
+     <th data-sort="model_name">Model + Quant</th>
+     <th data-sort="engine">Engine</th>
+     <th data-sort="accelerator_class">Accel</th>
+     <th data-sort="concurrency_mode">Mode</th>
+     <th class="num" data-sort="memory_gib">Active Mem</th>
+     <th class="num" data-sort="tooleval">ToolEval ↑</th>
+     <th class="num" data-sort="humaneval_plus">HumanEval+ ↑</th>
+     <th class="num" data-sort="hermes20">Hermes20 ↑</th>
+     <th class="num" data-sort="aa_omniscience">AA-Omni ↑</th>
+     <th class="num" data-sort="aa_lcr">AA-LCR ↑</th>
+     <th class="num" data-sort="tb21_s01">TB2.1 S1 ↑</th>
+     <th class="num" data-sort="agentperf">AgentPerf ↑</th>
+   </tr>`;
+   bindSortHeaders();
+ }
+
+ const sorted = [...rows].sort((a, b) => {
+   const va = valOf(a, sortKey), vb = valOf(b, sortKey);
+   if (va === null && vb === null) return 0;
+   if (va === null) return 1;
+   if (vb === null) return -1;
+   if (typeof va === 'string') return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
+   return sortAsc ? va - vb : vb - va;
+ });
+
+ if (curTableMode === 'delta') {
+   const base = rows.find(r => r.run_id === baselineRunId) || rows[0];
+   if (hint) hint.textContent = `Head-to-Head Delta vs ${labelOf(base)} · green = higher score / less memory / faster wall time`;
+   const deltaCell = (r, m, suf='') => {
+     const obj = r.scores?.[m];
+     if (!obj || obj.score == null) return '<td class="num">—</td>';
+     const bObj = base.scores?.[m];
+     const isBase = r.run_id === base.run_id;
+     if (isBase || !bObj || bObj.score == null) {
+       return `<td class="num">${obj.score}${suf}<span class="subval">${isBase ? 'baseline' : 'no base'}</span></td>`;
+     }
+     const dHtml = fmtDelta(obj.score - bObj.score, suf, false);
+     let speedNote = '';
+     if (obj.wall_s && bObj.wall_s) {
+       const ratio = bObj.wall_s / obj.wall_s;
+       speedNote = ratio >= 1 ? ` · ${ratio.toFixed(1)}× faster` : ` · ${(1/ratio).toFixed(1)}× slower`;
+     }
+     return `<td class="num">${dHtml}<span class="subval">${obj.score}${suf}${esc(speedNote)}</span></td>`;
+   };
+   tbody.innerHTML = sorted.map(r => {
+     const isBase = r.run_id === base.run_id;
+     const memHtml = r.memory_gib == null ? '—' : (isBase || base.memory_gib == null
+       ? `${esc(fmtMem(r.memory_gib))}${isBase ? '<span class="subval">baseline</span>' : ''}`
+       : `${fmtDelta(r.memory_gib - base.memory_gib, ' GiB', true)}<span class="subval">${esc(fmtMem(r.memory_gib))}</span>`);
+     return `<tr class="${isBase ? 'baseline-row' : ''}" data-run="${esc(r.run_id)}" onclick="selectRun('${esc(r.run_id)}')">
+       <td><strong><span class="dot ${r.accelerator_class}" style="background:${colorOf(r)}"></span>${esc(r.model_name)}</strong>${isBase ? '<span class="base-tag">BASE</span>' : ''}<span class="subval">${esc(r.quantization)}</span></td>
+       <td>${esc(r.engine)}<span class="subval">${esc(r.date)} · ${esc(r.status)}</span></td>
+       <td><span class="badge ${r.accelerator_class}">${r.accelerator_class.toUpperCase()}</span></td>
+       <td>${esc(r.concurrency_mode)}</td>
+       <td class="num">${memHtml}</td>
+       ${deltaCell(r,'tooleval')}
+       ${deltaCell(r,'humaneval_plus','%')}
+       ${deltaCell(r,'hermes20')}
+       ${deltaCell(r,'aa_omniscience')}
+       ${deltaCell(r,'aa_lcr','%')}
+       ${deltaCell(r,'tb21_s01','%')}
+       ${deltaCell(r,'agentperf',' t/s')}
+     </tr>`;
+   }).join('');
+   return;
+ }
+
+ if (hint) hint.textContent = 'Click any column header to sort · gold = highest displayed score, not matched-condition winner · click a row to inspect';
+ const cell = (r, m, suf='') => {
+   const obj = r.scores?.[m];
+   if (!obj || obj.score == null) return '<td class="num">—</td>';
+   const isBest = best[m] !== undefined && obj.score === best[m] && rows.length > 1;
+   const sub = obj.raw ? obj.raw : (obj.wall_s ? `${(obj.wall_s/60).toFixed(1)}m` : '');
+   const wall = (obj.raw && obj.wall_s) ? ` · ${(obj.wall_s/60).toFixed(1)}m` : '';
+   const pct = m === 'aa_omniscience' ? Math.max(0, Math.min(100, (obj.score + 100) / 2)) : Math.max(0, Math.min(100, obj.score));
+   return `<td class="num heat-cell ${isBest ? 'best' : ''}">${obj.score}${suf}${sub ? `<span class="subval">${esc(sub)}${esc(wall)}</span>` : ''}<span class="heat-bar"><span class="heat-fill" style="width:${pct.toFixed(1)}%;background:${colorOf(r)}"></span></span></td>`;
+ };
+
+ tbody.innerHTML = sorted.map(r => `
+   <tr data-run="${esc(r.run_id)}" onclick="selectRun('${esc(r.run_id)}')">
+     <td><strong><span class="dot ${r.accelerator_class}" style="background:${colorOf(r)}"></span>${esc(r.model_name)}</strong><span class="subval">${esc(r.quantization)}${r.memory_gib != null ? ' · ' + esc(fmtMem(r.memory_gib)) : ''}</span></td>
+     <td>${esc(r.engine)}<span class="subval">${esc(r.date)} · ${esc(r.status)}</span></td>
+     <td><span class="badge ${r.accelerator_class}">${r.accelerator_class.toUpperCase()}</span></td>
+     <td>${esc(r.concurrency_mode)}</td>
+     <td class="num">${esc(fmtMem(r.memory_gib))}</td>
+     ${cell(r,'tooleval')}
+     ${cell(r,'humaneval_plus','%')}
+     ${cell(r,'hermes20')}
+     ${cell(r,'aa_omniscience')}
+     ${cell(r,'aa_lcr','%')}
+     ${cell(r,'tb21_s01','%')}
+     ${cell(r,'agentperf',' t/s')}
+   </tr>
+ `).join('');
 }
 """

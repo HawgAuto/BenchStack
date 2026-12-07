@@ -68,7 +68,7 @@ def build_readme(runs: list[dict], hw: dict) -> str:
 
     for r in sorted(runs, key=sort_key):
         sc = r.get("scores") or {}
-        ram = f"{r['memory_gib']:.0f} GiB" if r.get("memory_gib") else "—"
+        ram = f"{r['memory_gib']:g} GiB" if r.get("memory_gib") is not None else "—"
         te = fmt_score(sc, "tooleval") + fmt_wall(sc, "tooleval")
         he = fmt_score(sc, "humaneval_plus", "%") + fmt_wall(sc, "humaneval_plus")
         h20 = fmt_score(sc, "hermes20") + fmt_wall(sc, "hermes20")
@@ -96,7 +96,7 @@ def build_readme(runs: list[dict], hw: dict) -> str:
     ]
     for r in [x for x in runs if x.get("model_family") == "Qwen4-35B-A3B"]:
         sc = r.get("scores") or {}
-        ram = f"{r['memory_gib']:.0f} GiB" if r.get("memory_gib") else "—"
+        ram = f"{r['memory_gib']:g} GiB" if r.get("memory_gib") is not None else "—"
         tb = fmt_score(sc, "tb21_s01", "%")
         if "tb21_s01" in sc and sc["tb21_s01"].get("raw"):
             tb += f" ({sc['tb21_s01']['raw']})"
@@ -199,22 +199,7 @@ def build_html(runs: list[dict], hw: dict) -> str:
 {SECTION}
   <div class="table-wrap">
     <table id="lbTable">
-      <thead>
-        <tr>
-          <th data-sort="model_name">Model + Quant</th>
-          <th data-sort="engine">Engine</th>
-          <th data-sort="accelerator_class">Accel</th>
-          <th data-sort="concurrency_mode">Mode</th>
-          <th class="num" data-sort="memory_gib">RAM</th>
-          <th class="num" data-sort="tooleval">ToolEval ↑</th>
-          <th class="num" data-sort="humaneval_plus">HumanEval+ ↑</th>
-          <th class="num" data-sort="hermes20">Hermes20 ↑</th>
-          <th class="num" data-sort="aa_omniscience">AA-Omni ↑</th>
-          <th class="num" data-sort="aa_lcr">AA-LCR ↑</th>
-          <th class="num" data-sort="tb21_s01">TB2.1 S1 ↑</th>
-          <th class="num" data-sort="agentperf">AgentPerf ↑</th>
-        </tr>
-      </thead>
+      <thead></thead>
       <tbody></tbody>
     </table>
   </div>
@@ -237,6 +222,14 @@ function valOf(r, k) {{
   return r[k] ?? null;
 }}
 
+function bindSortHeaders() {{
+  document.querySelectorAll('th[data-sort]').forEach(th => th.onclick = () => {{
+    const k = th.dataset.sort;
+    if (sortKey === k) sortAsc = !sortAsc; else {{ sortKey = k; sortAsc = false; }}
+    render();
+  }});
+}}
+
 function render() {{
   const q = document.getElementById('searchBox').value.trim().toLowerCase();
   let rows = DATA.runs.filter(r => {{
@@ -249,68 +242,30 @@ function render() {{
   }});
 
   renderCharts(rows);
-  const best = {{}};
-  for (const m of METRICS) {{
-    const vals = rows.map(r => valOf(r, m)).filter(v => v !== null);
-    if (vals.length) best[m] = Math.max(...vals);
-  }}
+  renderInteractiveTable(rows);
 
-  rows.sort((a, b) => {{
-    const va = valOf(a, sortKey), vb = valOf(b, sortKey);
-    if (va === null && vb === null) return 0;
-    if (va === null) return 1;
-    if (vb === null) return -1;
-    if (typeof va === 'string') return sortAsc ? va.localeCompare(vb) : vb.localeCompare(va);
-    return sortAsc ? va - vb : vb - va;
-  }});
-
-  const cell = (r, m, suf='') => {{
-    const obj = r.scores?.[m];
-    if (!obj || obj.score == null) return '<td class="num">—</td>';
-    const isBest = best[m] !== undefined && obj.score === best[m] && rows.length > 1;
-    const sub = obj.raw ? obj.raw : (obj.wall_s ? `${{(obj.wall_s/60).toFixed(1)}}m` : '');
-    const wall = (obj.raw && obj.wall_s) ? ` · ${{(obj.wall_s/60).toFixed(1)}}m` : '';
-    return `<td class="num ${{isBest ? 'best' : ''}}">${{obj.score}}${{suf}}${{sub ? `<span class="subval">${{esc(sub)}}${{esc(wall)}}</span>` : ''}}</td>`;
-  }};
-
-  document.querySelector('#lbTable tbody').innerHTML = rows.map(r => `
-    <tr>
-      <td><strong>${{esc(r.model_name)}}</strong><span class="subval">${{esc(r.quantization)}}</span></td>
-      <td>${{esc(r.engine)}}<span class="subval">${{esc(r.date)}} · ${{esc(r.status)}}</span></td>
-      <td><span class="badge ${{r.accelerator_class}}">${{r.accelerator_class.toUpperCase()}}</span></td>
-      <td>${{esc(r.concurrency_mode)}}</td>
-      <td class="num">${{r.memory_gib ? r.memory_gib.toFixed(0)+' GiB' : '—'}}</td>
-      ${{cell(r,'tooleval')}}
-      ${{cell(r,'humaneval_plus','%')}}
-      ${{cell(r,'hermes20')}}
-      ${{cell(r,'aa_omniscience')}}
-      ${{cell(r,'aa_lcr','%')}}
-      ${{cell(r,'tb21_s01','%')}}
-      ${{cell(r,'agentperf',' t/s')}}
-    </tr>
-  `).join('');
-
-  document.getElementById('notesGrid').innerHTML = rows.map(r => `
-    <div class="note-card">
-      <h3>${{esc(r.model_name)}} — ${{esc(r.engine)}}</h3>
-      <div class="note-meta">${{esc(r.run_id)}} · ${{esc(r.sampling)}}</div>
-      <div>${{esc(r.notes || '')}}</div>
-    </div>
-  `).join('');
+  document.getElementById('notesGrid').innerHTML = rows.map(r => {{
+    const corr = r.scores?.tb21_s01?.correction;
+    const corrTag = corr ? `<div class="correction-box" style="margin-top:8px"><strong>TB2.1 Correction (${{esc(corr.date)}}):</strong> ${{esc(corr.recorded_raw)}} → ${{esc(r.scores.tb21_s01.raw)}} on <code>${{esc(corr.task)}}</code> · evidence: <code>${{esc(corr.evidence)}}</code></div>` : '';
+    return `
+      <div class="note-card">
+        <h3>${{esc(labelOf(r))}} — ${{esc(r.engine)}}</h3>
+        <div class="note-meta">${{esc(r.run_id)}} · ${{esc(r.sampling)}}</div>
+        <div>${{esc(r.notes || '')}}</div>
+        ${{corrTag}}
+      </div>
+    `;
+  }}).join('');
 }}
 
 document.querySelectorAll('.controls button').forEach(btn => btn.onclick = () => {{
-  document.querySelectorAll('.controls button').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
+  document.querySelectorAll('.controls button').forEach(b => b.classList && b.classList.remove('active'));
+  if (btn.classList) btn.classList.add('active');
   curFilter = btn.dataset.filter;
   render();
 }});
 document.getElementById('searchBox').oninput = render;
-document.querySelectorAll('th[data-sort]').forEach(th => th.onclick = () => {{
-  const k = th.dataset.sort;
-  if (sortKey === k) sortAsc = !sortAsc; else {{ sortKey = k; sortAsc = false; }}
-  render();
-}});
+bindSortHeaders();
 render();
 </script>
 </body>

@@ -108,10 +108,10 @@ for (const filter of ['all','Qwen4-35B-A3B','npu','gpu','b1']) {
   const expected=DATA.runs.filter(r => filter==='all' || (filter==='b1' ? r.concurrency_mode.includes('B=1 Solo') : filter==='Qwen4-35B-A3B' ? r.model_family===filter : r.accelerator_class===filter));
   const expectedScores=expected.filter(r=>r.scores?.[metric]?.score != null);
   const html=node('scoreChart').innerHTML;
-  assert((html.match(/class="chart-row"/g)||[]).length===expectedScores.length,'score row count');
+  assert((html.match(/class="chart-row/g)||[]).length===expectedScores.length,'score row count');
   for(const r of expectedScores) assert(html.includes('data-run="'+r.run_id+'" data-value="'+r.scores[metric].score+'"'),'score identity/value');
   const timed=expected.filter(r=>r.scores?.[metric]?.wall_s != null);
-  assert((node('wallChart').innerHTML.match(/class="chart-row"/g)||[]).length===timed.length,'wall count');
+  assert((node('wallChart').innerHTML.match(/class="chart-row/g)||[]).length===timed.length,'wall count');
   for(const r of timed) assert(node('wallChart').innerHTML.includes('data-value="'+Number((r.scores[metric].wall_s/60).toFixed(2))+'"'),'wall conversion');
   assert(!html.includes('NaN') && !html.includes('undefined'),'invalid score');
  }
@@ -122,6 +122,66 @@ node('searchBox').value='does-not-exist';render();
 assert(node('scoreChart').innerHTML.includes('No recorded values'),'empty state');
 assert(!node('#lbTable tbody').innerHTML.trim(),'empty ledger');
 console.log('All metric/filter combinations, values, wall conversions and empty states passed.');
+"""
+        result = subprocess.run(['node', '-e', prelude + script + checks], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_tradeoff_explorer_pareto_and_table_modes(self):
+        match = re.search(r'<script>(.*?)</script>', build.build_html(self.runs, self.hw), re.S)
+        assert match is not None
+        script = match[1]
+        prelude = """
+const nodes = new Map();
+function node(k) { if (!nodes.has(k)) nodes.set(k,{innerHTML:'',textContent:'',value:'',onclick:null}); return nodes.get(k); }
+const document = { getElementById:node, querySelector:node, querySelectorAll:()=>[] };
+function assert(ok,msg) { if(!ok) throw Error(msg); }
+"""
+        checks = """
+// 1. Test all 3 tradeoff plot modes x linear/logX x suites
+for (const plot of ['size_quality', 'speed_quality', 'speed_size']) {
+  for (const useLog of [false, true]) {
+    curPlot = plot; logX = useLog; showPareto = true; curFilter = 'all';
+    for (const metric of ['tooleval', 'humaneval_plus', 'hermes20', 'aa_omniscience', 'aa_lcr', 'tb21_s01']) {
+      chartSelect.value = metric; render();
+      const svg = node('tradeoffPlot').innerHTML;
+      assert(svg.includes('<svg'), 'missing svg for ' + plot + '/' + metric);
+      assert(!svg.includes('NaN') && !svg.includes('Infinity') && !svg.includes('undefined'), 'bad coords in ' + plot + '/' + metric);
+    }
+  }
+}
+
+// 2. Verify exact Pareto frontier on Size vs Quality for AA-LCR:
+//    HTR-SO4 (30.3G, 69%) and ERNIE-5.5 (96G, 84%) are Pareto-optimal;
+//    Halogen HT4 (42G, 65%) and CiruHaloUltra (105G, 73%) are dominated.
+curPlot = 'size_quality'; logX = false; showPareto = true; curFilter = 'all'; chartSelect.value = 'aa_lcr'; render();
+const lcrSvg = node('tradeoffPlot').innerHTML;
+assert(lcrSvg.includes('data-run="qwen4-35b-npu-htr-so4-w74-batched" data-x="30.3" data-y="69" data-pareto="1"'), 'SO4 should be Pareto on AA-LCR');
+assert(lcrSvg.includes('data-run="ernie55-flash-htr-v3" data-x="96" data-y="84" data-pareto="1"'), 'ERNIE should be Pareto on AA-LCR');
+assert(lcrSvg.includes('data-run="qwen4-35b-gpu-halogen-ht4-batched" data-x="42" data-y="65" data-pareto="0"'), 'Halogen should be dominated on AA-LCR');
+assert(lcrSvg.includes('data-run="qwen4-35b-gpu-ciruhaloultra-batched" data-x="105" data-y="73" data-pareto="0"'), 'CiruHalo should be dominated on AA-LCR');
+assert(lcrSvg.includes('class="pareto-line"'), 'Pareto frontier line missing');
+
+// 3. Verify inspector updates on selectRun and includes ERNIE TB2.1 correction note
+selectRun('ernie55-flash-htr-v3');
+const insp = node('tradeoffInspector').innerHTML;
+assert(insp.includes('ERNIE-5.5-Flash') && insp.includes('Audit Correction') && insp.includes('5/8'), 'ERNIE inspector missing correction');
+
+// 4. Verify Head-to-Head Delta mode against HTR-SO4 baseline
+curTableMode = 'delta'; baselineRunId = 'qwen4-35b-npu-htr-so4-w74-batched'; chartSelect.value = 'hermes20'; render();
+const deltaBody = node('#lbTable tbody').innerHTML;
+assert(deltaBody.includes('BASE'), 'baseline badge missing');
+assert(deltaBody.includes('+65.7 GiB'), 'ERNIE memory delta vs SO4 missing');
+assert(deltaBody.includes('+6.75'), 'ERNIE Hermes20 score delta vs SO4 missing');
+assert(!deltaBody.includes('NaN') && !deltaBody.includes('undefined'), 'bad values in delta table');
+
+// 5. Verify Efficiency & Ranks mode (and signed AA-Omniscience omits Score/10 GiB)
+curTableMode = 'efficiency'; chartSelect.value = 'hermes20'; render();
+const effBody = node('#lbTable tbody').innerHTML;
+assert(effBody.includes('#1') && !effBody.includes('NaN') && !effBody.includes('undefined'), 'bad values in efficiency table');
+chartSelect.value = 'aa_omniscience'; render();
+assert(!node('#lbTable tbody').innerHTML.includes('NaN'), 'NaN in signed-suite efficiency table');
+
+console.log('Tradeoff explorer, Pareto math, inspector, delta and efficiency table modes passed.');
 """
         result = subprocess.run(['node', '-e', prelude + script + checks], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)

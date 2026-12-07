@@ -23,10 +23,10 @@ Each benchmark lists the highest score first, with the model and configuration b
 | Model + Quant | Engine | Accel | Mode | RAM | ToolEval ↑ | HumanEval+ ↑ | Hermes20 ↑ | AA-Omni ↑ | AA-LCR ↑ | TB2.1 S1 ↑ | AgentPerf ↑ |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **ERNIE-5.5-Flash (HTR v3)** | vLLM-HTR v0.3.0 / v0.3.1 | 🔴 GPU | B=1 Solo | 96 GiB | **94** (21.3m) | **96.95%** (58.4m) | **95.50** (13.6m) | **18.50** | **84.0%** | **62.50%** (5/8) | — |
-| **LFM3-1.7B (HTR-SO4 v2 K5)** | HTR-xdna-server (Zero-GPU NPU) | 🟢 NPU | B=1 Solo | 2 GiB | — | — | — | — | — | — | — |
-| **Qwen3.8-Flash-Next (HTR v0.2.5)** | vLLM-HTR v0.2.0 / v0.2.5 | 🔴 GPU | B=1 Solo | 86 GiB | **92** (26.1m) | **98.17%** (100.1m) | **100.0** (14.7m) | — | — | **50.00%** (4/8) | — |
+| **LFM3-1.7B (HTR-SO4 v2 K5)** | HTR-xdna-server (Zero-GPU NPU) | 🟢 NPU | B=1 Solo | 2.2 GiB | — | — | — | — | — | — | — |
+| **Qwen3.8-Flash-Next (HTR v0.2.5)** | vLLM-HTR v0.2.0 / v0.2.5 | 🔴 GPU | B=1 Solo | 86.3 GiB | **92** (26.1m) | **98.17%** (100.1m) | **100.0** (14.7m) | — | — | **50.00%** (4/8) | — |
 | **Qwen4-35B-A3B (CiruHaloUltra Q8_0)** | hrx-loom 0.3.0 (fixed pool) | 🔴 GPU | Batched (B=8/B=4 solo) + B=1 TB2.1 | 105 GiB | **87** (5.8m) | **89.63%** (52.6m) | **79.50** (19.7m) | **-31.17** | **73.0%** | **50.00%** (4/8) | — |
-| **Qwen4-35B-A3B (HTR-SO4)** | HTR-xdna-server (Zero-GPU NPU) | 🟢 NPU | Batched (B=8/B=4) + B=1 TB2.1 | 30 GiB | **87** (4.5m) | **92.07%** (15.5m) | **88.75** (9.7m) | **-37.50** | **69.0%** | **62.50%** (5/8) | — |
+| **Qwen4-35B-A3B (HTR-SO4)** | HTR-xdna-server (Zero-GPU NPU) | 🟢 NPU | Batched (B=8/B=4) + B=1 TB2.1 | 30.3 GiB | **87** (4.5m) | **92.07%** (15.5m) | **88.75** (9.7m) | **-37.50** | **69.0%** | **62.50%** (5/8) | — |
 | **Qwen4-35B-A3B (Halogen HT4)** | halogen-flash-server 0.22.2 | 🔴 GPU | Batched (B=8/B=4 co-gen) + B=1 TB2.1 | 42 GiB | **90** (3.3m) | **93.29%** (8.5m) | **91.75** (4.4m) | **-39.50** | **65.0%** | **57.14%** (4/7 scored (4/8)) | — |
 
 ---
@@ -39,7 +39,7 @@ Exact same base model (`Qwen/Qwen4-35B-A3B`) evaluated with official Thinking Mo
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
 | `qwen4-35b-gpu-ciruhaloultra-batched` | hrx-loom 0.3.0 (fixed pool) · Q8_0 weights & PLE + BF16 mHC + MTP-3 | GPU | 105 GiB | **87** | **89.63%** | **79.50** | **-31.17** | **73.0%** | **50.00%** (4/8) | 105 GiB fixed GTT pool (solo). Strongest Qwen4 long-context (AA-LCR 73.0%) and calibration (AA-Omni -31.17). T… |
 | `qwen4-35b-gpu-halogen-ht4-batched` | halogen-flash-server 0.22.2 · HT4 (4-bit) | GPU | 42 GiB | **90** | **93.29%** | **91.75** | **-39.50** | **65.0%** | **57.14%** (4/7 scored (4/8)) | Benchmarks 1-5 ran co-resident alongside NPU SO4 (~177 tok/s E2E on AA-Omni B=8 while co-generating!). TB2.1 r… |
-| `qwen4-35b-npu-htr-so4-w74-batched` | HTR-xdna-server (Zero-GPU NPU) · SO4-K5.0 backbone + SO4-K3.0 MoE + NVM | NPU | 30 GiB | **87** | **92.07%** | **88.75** | **-37.50** | **69.0%** | **62.50%** (5/8) | 100% Zero-GPU XDNA2 NPU serving! Beat GPU Halogen HT4 on AA-LCR (+4.0%), AA-Omniscience (+2.0 idx), and solo T… |
+| `qwen4-35b-npu-htr-so4-w74-batched` | HTR-xdna-server (Zero-GPU NPU) · SO4-K5.0 backbone + SO4-K3.0 MoE + NVM | NPU | 30.3 GiB | **87** | **92.07%** | **88.75** | **-37.50** | **69.0%** | **62.50%** (5/8) | 100% Zero-GPU XDNA2 NPU serving! Beat GPU Halogen HT4 on AA-LCR (+4.0%), AA-Omniscience (+2.0 idx), and solo T… |
 
 ---
 
