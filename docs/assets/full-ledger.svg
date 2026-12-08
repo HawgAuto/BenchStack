@@ -7,7 +7,7 @@
 <text x="28" y="38" font-size="12" font-weight="700" fill="#49dfbd" letter-spacing="2.8">HAWGAUTO / LOCAL AI OBSERVATORY</text>
 <text x="28" y="84" font-size="38" font-weight="800">BenchStack — Full Ledger</text>
 <text x="28" y="112" font-size="14" fill="#9fb0ca">All verified local model + engine + accelerator runs on AMD Strix Halo (gfx1151 GPU + XDNA2 Zero-GPU NPU) · gold = highest displayed score</text>
-<text x="1452" y="76" text-anchor="end" font-size="15" fill="#9fb0ca">7 configurations · latest 2026-12-07</text>
+<text x="1452" y="76" text-anchor="end" font-size="15" fill="#9fb0ca">7 configurations · latest 2026-12-08</text>
 <rect x="16" y="136" width="1448" height="516" rx="14" fill="#0f1728" stroke="#25344f"/>
 <path d="M16 176 H1464" stroke="#25344f"/>
 <text x="28" y="161" font-size="11.5" font-weight="700" fill="#8fa3c0" letter-spacing="0.8">MODEL + QUANT</text>
@@ -234,20 +234,32 @@
 <path d="M16 584 H1464" stroke="#1c2940"/>
 <circle cx="33" cy="609" r="5" fill="#a99bff"/>
 <text x="45" y="614" font-size="14" font-weight="700" fill="#eef3ff">LFM3-1.7B (HTR-SO4 v2 K5)</text>
-<text x="45" y="633" font-size="11.5" fill="#8fa3c0">SO4-K5.0 (5.00 BPW, v2 calibrated, 1.61 GB …</text>
+<text x="45" y="633" font-size="11.5" fill="#8fa3c0">SO4-K5.0 (5.00 BPW, v2 calibrated) + DSpark…</text>
 <text x="328" y="614" font-size="13" fill="#dbe6fa">HTR-xdna-server (Zero-GPU…</text>
-<text x="328" y="633" font-size="11.5" fill="#8fa3c0">2026-12-07 · queued</text>
+<text x="328" y="633" font-size="11.5" fill="#8fa3c0">2026-12-08 · partial</text>
 <rect x="516" y="604" width="48" height="22" rx="11" fill="#11332c" stroke="#2b7a68"/>
 <text x="540" y="619" text-anchor="middle" font-size="11" font-weight="700" fill="#49dfbd">NPU</text>
 <text x="584" y="619" font-size="12.5" fill="#c9d6eb">B=1 Solo</text>
-<text x="758" y="619" text-anchor="end" font-size="13" font-weight="600" fill="#dbe6fa">1.5 GiB</text>
-<text x="854" y="619" text-anchor="end" font-size="14" fill="#4f607d">—</text>
-<text x="956" y="619" text-anchor="end" font-size="14" fill="#4f607d">—</text>
-<text x="1054" y="619" text-anchor="end" font-size="14" fill="#4f607d">—</text>
+<text x="758" y="619" text-anchor="end" font-size="13" font-weight="600" fill="#dbe6fa">1.7 GiB</text>
+<text x="854" y="612" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">86</text>
+<text x="854" y="629" text-anchor="end" font-size="10.5" fill="#8fa3c0">117/138 · 34.5m</text>
+<rect x="776" y="637" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="776" y="637" width="67.1" height="4" rx="2" fill="#a99bff"/>
+<text x="956" y="612" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">93.29%</text>
+<text x="956" y="629" text-anchor="end" font-size="10.5" fill="#8fa3c0">153/164 · 174.1m</text>
+<rect x="878" y="637" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="878" y="637" width="72.8" height="4" rx="2" fill="#a99bff"/>
+<text x="1054" y="612" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">85.5</text>
+<text x="1054" y="629" text-anchor="end" font-size="10.5" fill="#8fa3c0">1710/2000 · 15.1m</text>
+<rect x="976" y="637" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="976" y="637" width="66.7" height="4" rx="2" fill="#a99bff"/>
 <text x="1152" y="619" text-anchor="end" font-size="14" fill="#4f607d">—</text>
 <text x="1244" y="619" text-anchor="end" font-size="14" fill="#4f607d">—</text>
 <text x="1344" y="619" text-anchor="end" font-size="14" fill="#4f607d">—</text>
-<text x="1456" y="619" text-anchor="end" font-size="14" fill="#4f607d">—</text>
+<text x="1456" y="612" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">16.33 t/s</text>
+<text x="1456" y="629" text-anchor="end" font-size="10.5" fill="#8fa3c0">E2E 15 · 23.1m</text>
+<rect x="1378" y="637" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="1378" y="637" width="16.1" height="4" rx="2" fill="#a99bff"/>
 <text x="28" y="686" font-size="12.5" fill="#8fa3c0">Source: data/runs/*.json · Missing results omitted (—), not zero · Click interactive dashboard for Pareto Tradeoff Explorer &amp; Head-to-Head Deltas</text>
 <text x="1452" y="686" text-anchor="end" font-size="12.5" fill="#49dfbd">hawgauto.github.io/BenchStack</text>
 </g></svg>
