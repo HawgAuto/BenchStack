@@ -8,11 +8,25 @@
       "concurrency": 1
     },
     "humaneval_plus": {
-      "score": 93.29,
-      "raw": "153/164",
+      "score": 95.12,
+      "raw": "156/164",
       "out_tokens": 79428,
       "wall_s": 1873.13,
-      "concurrency": 1
+      "concurrency": 1,
+      "correction": {
+        "recorded_score": 93.29,
+        "recorded_raw": "153/164",
+        "recovered_count": 3,
+        "tasks": [
+          "humaneval-plus:HumanEval/136",
+          "humaneval-plus:HumanEval/111",
+          "humaneval-plus:HumanEval/154"
+        ],
+        "cause": "lmx markdown code extractor left line 1 '```python' inside solution.py (SyntaxError) when the model omitted the closing '```' fence at EOS",
+        "reverified": "all 3/3 pass the exact sandbox/programs.jsonl test harnesses once the leading '```python' fence line is stripped",
+        "evidence": "clean-b1-5way-20261207/03-radixark-nvfp4-atlas/humaneval_plus/CORRECTION-unclosed-fence.md",
+        "date": "2026-12-08"
+      }
     },
     "hermes20": {
       "score": 83.5,
@@ -232,7 +246,7 @@
   "context_len": 131072,
   "sampling": "Qwen4 Thinking Official: temp=1.0, top_p=0.95, top_k=20, effort=high",
   "status": "partial",
-  "notes": "Clean-box B=1 Solo on Atlas-Inf/atlas (RadixArk/Qwen4-35B-A3B-NVFP4, default ultra-quality recipe: BF16 lm_head + FP8 GDN + INT8 mHC + MTP K=2, 48.5 GB pre-KV + 44.5 GB BF16 KV pool = 92.5 GiB GTT). AA-Omniscience & AA-LCR queued for Phase 2.",
+  "notes": "Clean-box B=1 Solo on Atlas-Inf/atlas (RadixArk/Qwen4-35B-A3B-NVFP4, default ultra-quality recipe: BF16 lm_head + FP8 GDN + INT8 mHC + MTP K=2, 48.5 GB pre-KV + 44.5 GB BF16 KV pool = 92.5 GiB GTT). AA-Omniscience & AA-LCR queued for Phase 2. HumanEval+ rescored 156/164 (95.12%, originally 153/164) after stripping 3 unclosed leading '```python' fence lines left by lmx.",
   "date": "2026-12-07",
   "co_resident": false,
   "weight_size_gb": 37.5

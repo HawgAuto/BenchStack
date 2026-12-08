@@ -8,11 +8,32 @@
       "concurrency": 1
     },
     "humaneval_plus": {
-      "score": 83.54,
-      "raw": "137/164",
+      "score": 89.63,
+      "raw": "147/164",
       "out_tokens": 101528,
       "wall_s": 996.83,
-      "concurrency": 1
+      "concurrency": 1,
+      "correction": {
+        "recorded_score": 83.54,
+        "recorded_raw": "137/164",
+        "recovered_count": 10,
+        "tasks": [
+          "humaneval-plus:HumanEval/114",
+          "humaneval-plus:HumanEval/0",
+          "humaneval-plus:HumanEval/72",
+          "humaneval-plus:HumanEval/112",
+          "humaneval-plus:HumanEval/19",
+          "humaneval-plus:HumanEval/25",
+          "humaneval-plus:HumanEval/157",
+          "humaneval-plus:HumanEval/10",
+          "humaneval-plus:HumanEval/150",
+          "humaneval-plus:HumanEval/156"
+        ],
+        "cause": "lmx markdown code extractor left line 1 '```python' inside solution.py (SyntaxError) when the model omitted the closing '```' fence at EOS",
+        "reverified": "all 10/10 pass the exact sandbox/programs.jsonl test harnesses once the leading '```python' fence line is stripped",
+        "evidence": "clean-b1-5way-20261207/06-ciru-masterclass-v52/humaneval_plus/CORRECTION-unclosed-fence.md",
+        "date": "2026-12-08"
+      }
     },
     "hermes20": {
       "score": 91.5,
@@ -270,7 +291,7 @@
   "context_len": 1048576,
   "sampling": "Qwen4 Thinking Official: temp=1.0, top_p=0.95, top_k=20, effort=high",
   "status": "partial",
-  "notes": "Clean-box B=1 Solo run using ciruai README preset (vision-mtp-1m-c8, elastic 110 GB pool, completion_spin_ns=4294967295). 39.7 GiB resident model + PLE + MTP + mmproj weights.",
+  "notes": "Clean-box B=1 Solo run using ciruai README preset (vision-mtp-1m-c8, elastic 110 GB pool, completion_spin_ns=4294967295). 39.7 GiB resident model + PLE + MTP + mmproj weights. HumanEval+ rescored 147/164 (89.63%, originally 137/164) after stripping 10 unclosed leading '```python' fence lines left by lmx.",
   "date": "2026-12-08",
   "co_resident": false
 }

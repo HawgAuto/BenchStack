@@ -8,11 +8,27 @@
       "concurrency": 1
     },
     "humaneval_plus": {
-      "score": 90.85,
-      "raw": "149/164",
+      "score": 93.9,
+      "raw": "154/164",
       "out_tokens": 128478,
       "wall_s": 2386.08,
-      "concurrency": 1
+      "concurrency": 1,
+      "correction": {
+        "recorded_score": 90.85,
+        "recorded_raw": "149/164",
+        "recovered_count": 5,
+        "tasks": [
+          "humaneval-plus:HumanEval/136",
+          "humaneval-plus:HumanEval/19",
+          "humaneval-plus:HumanEval/102",
+          "humaneval-plus:HumanEval/56",
+          "humaneval-plus:HumanEval/156"
+        ],
+        "cause": "lmx markdown code extractor left line 1 '```python' inside solution.py (SyntaxError) when the model omitted the closing '```' fence at EOS",
+        "reverified": "all 5/5 pass the exact sandbox/programs.jsonl test harnesses once the leading '```python' fence line is stripped",
+        "evidence": "clean-b1-5way-20261207/01-ciruhaloultra-q8/humaneval_plus/CORRECTION-unclosed-fence.md",
+        "date": "2026-12-08"
+      }
     },
     "hermes20": {
       "score": 86.75,
@@ -301,7 +317,7 @@
   "context_len": 262144,
   "sampling": "Qwen4 Thinking Official: temp=1.0, top_p=0.95, top_k=20, effort=high",
   "status": "complete",
-  "notes": "105 GiB fixed GTT pool (100% solo). ToolEval (92), HumanEval+ (90.85%), HermesAgent-20 (86.75), AA-AgentPerf (24.07 tok/s), and TB2.1 Shard 1 (4/8 = 50.0%) all run clean B=1 Solo with 600s cap removed; AA-Omniscience (-31.17, 600Q) and AA-LCR (73.0%, 100Q) from solo fixed-pool run.",
+  "notes": "105 GiB fixed GTT pool (100% solo). ToolEval (92), HumanEval+ (90.85%), HermesAgent-20 (86.75), AA-AgentPerf (24.07 tok/s), and TB2.1 Shard 1 (4/8 = 50.0%) all run clean B=1 Solo with 600s cap removed; AA-Omniscience (-31.17, 600Q) and AA-LCR (73.0%, 100Q) from solo fixed-pool run. HumanEval+ rescored 154/164 (93.90%, originally 149/164) after stripping 5 unclosed leading '```python' fence lines left by lmx.",
   "date": "2026-12-07",
   "co_resident": false,
   "weight_size_gb": 58.0
