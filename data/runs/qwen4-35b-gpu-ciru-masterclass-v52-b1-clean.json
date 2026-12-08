@@ -278,6 +278,16 @@
         "version": 1,
         "wall_duration_ms": 780634.5079679741
       }
+    },
+    "aa_omniscience": {
+      "score": 8.33,
+      "accuracy_pct": 22.83,
+      "hallucination_pct": 18.79,
+      "abstained": 363,
+      "total": 600,
+      "wall_s": 5629.0,
+      "concurrency": 1,
+      "judge": "AGY-native"
     }
   },
   "model_name": "Qwen4-35B-A3B (Ciru MASTERCLASS v5.2)",

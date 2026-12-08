@@ -150,7 +150,10 @@
 <text x="1054" y="425" text-anchor="end" font-size="10.5" fill="#8fa3c0">1830/2000 · 7.3m</text>
 <rect x="976" y="433" width="78" height="4" rx="2" fill="#1c2a42"/>
 <rect x="976" y="433" width="71.4" height="4" rx="2" fill="#ffb86b"/>
-<text x="1152" y="415" text-anchor="end" font-size="14" fill="#4f607d">—</text>
+<text x="1152" y="408" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">8.33</text>
+<text x="1152" y="425" text-anchor="end" font-size="10.5" fill="#8fa3c0">22.83% / 18.79%</text>
+<rect x="1074" y="433" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="1074" y="433" width="42.2" height="4" rx="2" fill="#ffb86b"/>
 <text x="1244" y="415" text-anchor="end" font-size="14" fill="#4f607d">—</text>
 <text x="1344" y="415" text-anchor="end" font-size="14" fill="#4f607d">—</text>
 <text x="1456" y="408" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">19.55 t/s</text>

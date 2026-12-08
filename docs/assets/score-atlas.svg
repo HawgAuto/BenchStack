@@ -177,24 +177,29 @@
 <text class="score" x="532" y="105.5" text-anchor="end" font-size="15">18.5</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="151.5" font-size="15"><tspan x="18" dy="0">LFM3-1.7B</tspan><tspan x="18" dy="17"> (HTR-SO4 v2 K5 · 1.7</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
-<rect x="348.0" y="157.5" width="1.8449999999999704" height="12" rx="3" fill="#49dfbd"/>
-<text class="score" x="532" y="168.5" text-anchor="end" font-size="15">1.5</text>
+<text class="model-name" x="18" y="151.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (Ciru MASTERCLASS v5.2 ·</tspan><tspan x="18" dy="17"> 39.7 GiB)</tspan></text>
+<rect x="348.0" y="157.5" width="10.245900000000006" height="12" rx="3" fill="#ffb86b"/>
+<text class="score" x="532" y="168.5" text-anchor="end" font-size="15">8.33</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="214.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (CiruHaloUltra Q8_0 · 58</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
-<rect x="309.66089999999997" y="220.5" width="38.33910000000003" height="12" rx="3" fill="#f582ae"/>
-<text class="score" x="532" y="231.5" text-anchor="end" font-size="15">-31.17</text>
+<text class="model-name" x="18" y="214.5" font-size="15"><tspan x="18" dy="0">LFM3-1.7B</tspan><tspan x="18" dy="17"> (HTR-SO4 v2 K5 · 1.7</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
+<rect x="348.0" y="220.5" width="1.8449999999999704" height="12" rx="3" fill="#49dfbd"/>
+<text class="score" x="532" y="231.5" text-anchor="end" font-size="15">1.5</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="277.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 · 1207 MTP ·</tspan><tspan x="18" dy="17"> 14.9 GiB)</tspan></text>
-<rect x="301.875" y="283.5" width="46.125" height="12" rx="3" fill="#49dfbd"/>
-<text class="score" x="532" y="294.5" text-anchor="end" font-size="15">-37.5</text>
+<text class="model-name" x="18" y="277.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (CiruHaloUltra Q8_0 · 58</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
+<rect x="309.66089999999997" y="283.5" width="38.33910000000003" height="12" rx="3" fill="#f582ae"/>
+<text class="score" x="532" y="294.5" text-anchor="end" font-size="15">-31.17</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="340.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (Halogen 0.22.3 HT4 · 18</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
-<rect x="299.41499999999996" y="346.5" width="48.585000000000036" height="12" rx="3" fill="#d7dd80"/>
-<text class="score" x="532" y="357.5" text-anchor="end" font-size="15">-39.5</text>
+<text class="model-name" x="18" y="340.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 · 1207 MTP ·</tspan><tspan x="18" dy="17"> 14.9 GiB)</tspan></text>
+<rect x="301.875" y="346.5" width="46.125" height="12" rx="3" fill="#49dfbd"/>
+<text class="score" x="532" y="357.5" text-anchor="end" font-size="15">-37.5</text>
+</g>
+<g class="chart-row">
+<text class="model-name" x="18" y="403.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (Halogen 0.22.3 HT4 · 18</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
+<rect x="299.41499999999996" y="409.5" width="48.585000000000036" height="12" rx="3" fill="#d7dd80"/>
+<text class="score" x="532" y="420.5" text-anchor="end" font-size="15">-39.5</text>
 </g>
 </g>
 <g data-metric="aa_lcr" transform="translate(40 1420)">
