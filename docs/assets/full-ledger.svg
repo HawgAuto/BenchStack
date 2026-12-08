@@ -133,7 +133,7 @@
 <text x="45" y="410" font-size="14" font-weight="700" fill="#eef3ff">Qwen4-35B-A3B (Ciru MASTERCLASS v…</text>
 <text x="45" y="429" font-size="11.5" fill="#8fa3c0">G4/G3-vperm-Tier + Q8_0 PLE + MTP-foundry-g4</text>
 <text x="328" y="410" font-size="13" fill="#dbe6fa">hrx-loom 0.3.0 (elastic p…</text>
-<text x="328" y="429" font-size="11.5" fill="#8fa3c0">2026-12-08 · partial</text>
+<text x="328" y="429" font-size="11.5" fill="#8fa3c0">2026-12-08 · complete</text>
 <rect x="516" y="400" width="48" height="22" rx="11" fill="#351929" stroke="#7d3457"/>
 <text x="540" y="415" text-anchor="middle" font-size="11" font-weight="700" fill="#ff8fb3">GPU</text>
 <text x="584" y="415" font-size="12.5" fill="#c9d6eb">B=1 Solo</text>
@@ -158,7 +158,10 @@
 <text x="1244" y="425" text-anchor="end" font-size="10.5" fill="#8fa3c0">75/100 · 69.7m</text>
 <rect x="1166" y="433" width="78" height="4" rx="2" fill="#1c2a42"/>
 <rect x="1166" y="433" width="58.5" height="4" rx="2" fill="#ffb86b"/>
-<text x="1344" y="415" text-anchor="end" font-size="14" fill="#4f607d">—</text>
+<text x="1344" y="408" text-anchor="end" font-size="14.5" font-weight="700" fill="#ffd166">62.5%</text>
+<text x="1344" y="425" text-anchor="end" font-size="10.5" fill="#8fa3c0">5/8 · 170.7m</text>
+<rect x="1266" y="433" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="1266" y="433" width="48.8" height="4" rx="2" fill="#ffb86b"/>
 <text x="1456" y="408" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">19.55 t/s</text>
 <text x="1456" y="425" text-anchor="end" font-size="10.5" fill="#8fa3c0">E2E 19 · 13.0m</text>
 <rect x="1378" y="433" width="78" height="4" rx="2" fill="#1c2a42"/>

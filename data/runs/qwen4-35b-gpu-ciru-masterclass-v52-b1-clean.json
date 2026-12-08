@@ -295,6 +295,21 @@
       "wall_s": 4182.9,
       "concurrency": 1,
       "judge": "AGY-native"
+    },
+    "tb21_s01": {
+      "score": 62.5,
+      "raw": "5/8",
+      "scored": 8,
+      "wall_s": 10240.3,
+      "concurrency": 1
+    },
+    "humaneval_plus_nothink": {
+      "score": 89.02,
+      "raw": "146/164",
+      "out_tokens": 34352,
+      "wall_s": 354.9,
+      "concurrency": 1,
+      "sampling": "thinking=OFF, temp=0.7, top_p=0.8, top_k=20, presence_penalty=1.5"
     }
   },
   "model_name": "Qwen4-35B-A3B (Ciru MASTERCLASS v5.2)",
@@ -307,7 +322,7 @@
   "memory_gib": 39.7,
   "context_len": 1048576,
   "sampling": "Qwen4 Thinking Official: temp=1.0, top_p=0.95, top_k=20, effort=high",
-  "status": "partial",
+  "status": "complete",
   "notes": "Clean-box B=1 Solo run using ciruai README preset (vision-mtp-1m-c8, elastic 110 GB pool, completion_spin_ns=4294967295). 39.7 GiB resident model + PLE + MTP + mmproj weights. HumanEval+ rescored 147/164 (89.63%, originally 137/164) after stripping 10 unclosed leading '```python' fence lines left by lmx.",
   "date": "2026-12-08",
   "co_resident": false
