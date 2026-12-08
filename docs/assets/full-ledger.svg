@@ -55,7 +55,10 @@
 <text x="1344" y="221" text-anchor="end" font-size="10.5" fill="#8fa3c0">5/8 · 105.0m</text>
 <rect x="1266" y="229" width="78" height="4" rx="2" fill="#1c2a42"/>
 <rect x="1266" y="229" width="48.8" height="4" rx="2" fill="#a99bff"/>
-<text x="1456" y="211" text-anchor="end" font-size="14" fill="#4f607d">—</text>
+<text x="1456" y="204" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">38.75 t/s</text>
+<text x="1456" y="221" text-anchor="end" font-size="10.5" fill="#8fa3c0">E2E 16.58 · 15.0m</text>
+<rect x="1378" y="229" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="1378" y="229" width="38.2" height="4" rx="2" fill="#a99bff"/>
 <path d="M16 244 H1464" stroke="#1c2940"/>
 <rect x="17" y="245" width="1446" height="66" fill="#121d33" opacity="0.55"/>
 <circle cx="33" cy="269" r="5" fill="#49dfbd"/>

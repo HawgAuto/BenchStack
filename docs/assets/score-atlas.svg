@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2260" viewBox="0 0 1200 2260" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="2323" viewBox="0 0 1200 2323" role="img" aria-labelledby="title desc">
 <title id="title">BenchStack benchmark score atlas</title>
 <desc id="desc">Independent benchmark charts, ranked highest score first. Each bar shows its model, configuration and score. Missing results are omitted, not zero.</desc>
 <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#121a30"/><stop offset="1" stop-color="#090e1b"/></linearGradient></defs>
-<rect width="1200" height="2260" rx="24" fill="url(#bg)"/>
+<rect width="1200" height="2323" rx="24" fill="url(#bg)"/>
 <g font-family="system-ui,Segoe UI,sans-serif" fill="#eef3ff">
 <text x="40" y="48" font-size="13" fill="#49dfbd" letter-spacing="3">HAWGAUTO / LOCAL AI OBSERVATORY</text>
 <text x="40" y="104" font-size="48" font-weight="800">BenchStack</text>
@@ -250,46 +250,51 @@
 </g>
 </g>
 <g data-metric="agentperf" transform="translate(40 1735)">
-<rect width="1120" height="423" rx="14" fill="#141e32" stroke="#2b3853"/>
+<rect width="1120" height="486" rx="14" fill="#141e32" stroke="#2b3853"/>
 <text x="18" y="32" font-size="20" font-weight="700">AA-AgentPerf-Local (B=1 Multi-Turn Agentic Serving)</text>
 <text x="18" y="53" font-size="14" fill="#b0bdd4">output tok/s (recorded policy, 168 turns up to ~58K ctx) · higher is better</text>
-<path d="M280.0 69V393" stroke="#33405a"/>
-<text x="280.0" y="411" text-anchor="middle" font-size="12" fill="#b0bdd4">0</text>
-<path d="M410.0 69V393" stroke="#33405a"/>
-<text x="410.0" y="411" text-anchor="middle" font-size="12" fill="#b0bdd4">25</text>
-<path d="M540.0 69V393" stroke="#33405a"/>
-<text x="540.0" y="411" text-anchor="middle" font-size="12" fill="#b0bdd4">50</text>
-<path d="M670.0 69V393" stroke="#33405a"/>
-<text x="670.0" y="411" text-anchor="middle" font-size="12" fill="#b0bdd4">75</text>
-<path d="M800.0 69V393" stroke="#33405a"/>
-<text x="800.0" y="411" text-anchor="middle" font-size="12" fill="#b0bdd4">100</text>
+<path d="M280.0 69V456" stroke="#33405a"/>
+<text x="280.0" y="474" text-anchor="middle" font-size="12" fill="#b0bdd4">0</text>
+<path d="M410.0 69V456" stroke="#33405a"/>
+<text x="410.0" y="474" text-anchor="middle" font-size="12" fill="#b0bdd4">25</text>
+<path d="M540.0 69V456" stroke="#33405a"/>
+<text x="540.0" y="474" text-anchor="middle" font-size="12" fill="#b0bdd4">50</text>
+<path d="M670.0 69V456" stroke="#33405a"/>
+<text x="670.0" y="474" text-anchor="middle" font-size="12" fill="#b0bdd4">75</text>
+<path d="M800.0 69V456" stroke="#33405a"/>
+<text x="800.0" y="474" text-anchor="middle" font-size="12" fill="#b0bdd4">100</text>
 <g class="chart-row">
 <text class="model-name" x="18" y="88.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (Halogen 0.22.3 HT4 · 18</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
 <rect x="280.0" y="94.5" width="411.528" height="12" rx="3" fill="#f582ae"/>
 <text class="score" x="1102" y="105.5" text-anchor="end" font-size="14">79.14 t/s · E2E 56.59 · TTFT 332ms</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="151.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (RadixArk NVFP4 · Atlas</tspan><tspan x="18" dy="17"> · 37.5 GiB)</tspan></text>
-<rect x="280.0" y="157.5" width="200.30400000000003" height="12" rx="3" fill="#d7dd80"/>
-<text class="score" x="1102" y="168.5" text-anchor="end" font-size="14">38.52 t/s · E2E 10.41 · TTFT 6147ms</text>
+<text class="model-name" x="18" y="160.0" font-size="15"><tspan x="18" dy="0">ERNIE-5.5-Flash</tspan><tspan x="18" dy="17"> (HTR v3 · 107 GiB)</tspan></text>
+<rect x="280.0" y="157.5" width="201.5" height="12" rx="3" fill="#a99bff"/>
+<text class="score" x="1102" y="168.5" text-anchor="end" font-size="14">38.75 t/s · E2E 16.58 · TTFT 2368ms</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="214.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 · 1207 MTP ·</tspan><tspan x="18" dy="17"> 14.9 GiB)</tspan></text>
-<rect x="280.0" y="220.5" width="183.92399999999998" height="12" rx="3" fill="#a99bff"/>
-<text class="score" x="1102" y="231.5" text-anchor="end" font-size="14">35.37 t/s · E2E 24.59 · TTFT 838ms</text>
+<text class="model-name" x="18" y="214.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (RadixArk NVFP4 · Atlas</tspan><tspan x="18" dy="17"> · 37.5 GiB)</tspan></text>
+<rect x="280.0" y="220.5" width="200.30400000000003" height="12" rx="3" fill="#d7dd80"/>
+<text class="score" x="1102" y="231.5" text-anchor="end" font-size="14">38.52 t/s · E2E 10.41 · TTFT 6147ms</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="277.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (CiruHaloUltra Q8_0 · 58</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
-<rect x="280.0" y="283.5" width="125.16399999999999" height="12" rx="3" fill="#ffb86b"/>
-<text class="score" x="1102" y="294.5" text-anchor="end" font-size="14">24.07 t/s · E2E 19.21 · TTFT 10ms</text>
+<text class="model-name" x="18" y="277.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 · 1207 MTP ·</tspan><tspan x="18" dy="17"> 14.9 GiB)</tspan></text>
+<rect x="280.0" y="283.5" width="183.92399999999998" height="12" rx="3" fill="#a99bff"/>
+<text class="score" x="1102" y="294.5" text-anchor="end" font-size="14">35.37 t/s · E2E 24.59 · TTFT 838ms</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="340.5" font-size="15"><tspan x="18" dy="0">LFM3-1.7B</tspan><tspan x="18" dy="17"> (HTR-SO4 v2 K5 · 1.7</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
-<rect x="280.0" y="346.5" width="84.916" height="12" rx="3" fill="#49dfbd"/>
-<text class="score" x="1102" y="357.5" text-anchor="end" font-size="14">16.33 t/s · E2E 15 · TTFT 806ms</text>
+<text class="model-name" x="18" y="340.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (CiruHaloUltra Q8_0 · 58</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
+<rect x="280.0" y="346.5" width="125.16399999999999" height="12" rx="3" fill="#ffb86b"/>
+<text class="score" x="1102" y="357.5" text-anchor="end" font-size="14">24.07 t/s · E2E 19.21 · TTFT 10ms</text>
+</g>
+<g class="chart-row">
+<text class="model-name" x="18" y="403.5" font-size="15"><tspan x="18" dy="0">LFM3-1.7B</tspan><tspan x="18" dy="17"> (HTR-SO4 v2 K5 · 1.7</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
+<rect x="280.0" y="409.5" width="84.916" height="12" rx="3" fill="#49dfbd"/>
+<text class="score" x="1102" y="420.5" text-anchor="end" font-size="14">16.33 t/s · E2E 15 · TTFT 806ms</text>
 </g>
 </g>
-<text x="40" y="2198" font-size="14" fill="#b0bdd4">Source: data/runs/*.json · No composite ranking. Missing scores are omitted, not zero.</text>
-<text x="40" y="2221" font-size="14" fill="#b0bdd4">Concurrency, co-residency and judges differ. All TB2.1 Shard 1 runs are 8/8 scored.</text>
-<text x="40" y="2244" font-size="14" fill="#b0bdd4">See the dashboard and source tables for full run conditions, raw denominators and timings.</text>
+<text x="40" y="2261" font-size="14" fill="#b0bdd4">Source: data/runs/*.json · No composite ranking. Missing scores are omitted, not zero.</text>
+<text x="40" y="2284" font-size="14" fill="#b0bdd4">Concurrency, co-residency and judges differ. All TB2.1 Shard 1 runs are 8/8 scored.</text>
+<text x="40" y="2307" font-size="14" fill="#b0bdd4">See the dashboard and source tables for full run conditions, raw denominators and timings.</text>
 </g></svg>
