@@ -249,5 +249,15 @@
   "notes": "Clean-box B=1 Solo on Atlas-Inf/atlas (RadixArk/Qwen4-35B-A3B-NVFP4, default ultra-quality recipe: BF16 lm_head + FP8 GDN + INT8 mHC + MTP K=2, 48.5 GB pre-KV + 44.5 GB BF16 KV pool = 92.5 GiB GTT). AA-Omniscience & AA-LCR queued for Phase 2. HumanEval+ rescored 156/164 (95.12%, originally 153/164) after stripping 3 unclosed leading '```python' fence lines left by lmx.",
   "date": "2026-12-07",
   "co_resident": false,
-  "weight_size_gb": 37.5
+  "weight_size_gb": 37.5,
+  "ablations": {
+    "humaneval_plus_nothink": {
+      "score": 87.8,
+      "raw": "144/164",
+      "out_tokens": 29585,
+      "wall_s": 708.5,
+      "concurrency": 1,
+      "sampling": "thinking=OFF, temp=0.7, top_p=0.8, top_k=20, presence_penalty=1.5"
+    }
+  }
 }

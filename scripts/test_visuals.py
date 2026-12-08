@@ -7,7 +7,7 @@ import unittest
 import xml.etree.ElementTree as ET
 
 import build_leaderboards as build
-from visuals import overview_svg
+from visuals import nothink_he_svg, overview_svg
 
 
 class VisualTests(unittest.TestCase):
@@ -126,6 +126,17 @@ console.log('All metric/filter combinations, values, wall conversions and empty 
         result = subprocess.run(['node', '-e', prelude + script + checks], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
 
+    def test_nothink_he_svg_valid_xml(self):
+        svg = nothink_he_svg(self.runs)
+        self.assertTrue(svg)
+        root = ET.fromstring(svg)
+        text = ''.join(root.itertext())
+        self.assertIn('Thinking-OFF Parity', text)
+        for r in self.runs:
+            nt = (r.get('ablations') or {}).get('humaneval_plus_nothink')
+            if nt and nt.get('score') is not None:
+                self.assertIn(f"{nt['score']:.2f}%", text)
+
     def test_tradeoff_explorer_pareto_and_table_modes(self):
         match = re.search(r'<script>(.*?)</script>', build.build_html(self.runs, self.hw), re.S)
         assert match is not None
@@ -151,14 +162,15 @@ for (const plot of ['size_quality', 'speed_quality', 'speed_size']) {
 }
 
 // 2. Verify exact Pareto frontier on Size vs Quality for AA-LCR:
-//    HTR-SO4 (30.3G, 69%) and ERNIE-5.5 (96G, 84%) are Pareto-optimal;
-//    Halogen HT4 (42G, 65%) and CiruHaloUltra (105G, 73%) are dominated.
+//    HTR-SO4 (14.9G, 69%), Ciru MASTERCLASS (39.7G, 75%), and ERNIE-5.5 (107G, 84%) are Pareto-optimal;
+//    Halogen HT4 (18G, 65%) and CiruHaloUltra (58G, 73%) are dominated.
 curPlot = 'size_quality'; logX = false; showPareto = true; curFilter = 'all'; chartSelect.value = 'aa_lcr'; render();
 const lcrSvg = node('tradeoffPlot').innerHTML;
-assert(lcrSvg.includes('data-run="qwen4-35b-npu-htr-so4-w74-batched" data-x="30.3" data-y="69" data-pareto="1"'), 'SO4 should be Pareto on AA-LCR');
-assert(lcrSvg.includes('data-run="ernie55-flash-htr-v3" data-x="96" data-y="84" data-pareto="1"'), 'ERNIE should be Pareto on AA-LCR');
-assert(lcrSvg.includes('data-run="qwen4-35b-gpu-halogen-ht4-batched" data-x="42" data-y="65" data-pareto="0"'), 'Halogen should be dominated on AA-LCR');
-assert(lcrSvg.includes('data-run="qwen4-35b-gpu-ciruhaloultra-batched" data-x="105" data-y="73" data-pareto="0"'), 'CiruHalo should be dominated on AA-LCR');
+assert(lcrSvg.includes('data-run="qwen4-35b-npu-htr-so4-1207mtp-b1-clean" data-x="14.9" data-y="69" data-pareto="1"'), 'SO4 should be Pareto on AA-LCR');
+assert(lcrSvg.includes('data-run="qwen4-35b-gpu-ciru-masterclass-v52-b1-clean" data-x="39.7" data-y="75" data-pareto="1"'), 'MASTERCLASS should be Pareto on AA-LCR');
+assert(lcrSvg.includes('data-run="ernie55-flash-htr-v3" data-x="107" data-y="84" data-pareto="1"'), 'ERNIE should be Pareto on AA-LCR');
+assert(lcrSvg.includes('data-run="qwen4-35b-gpu-halogen-0223-b1-clean" data-x="18" data-y="65" data-pareto="0"'), 'Halogen should be dominated on AA-LCR');
+assert(lcrSvg.includes('data-run="qwen4-35b-gpu-ciruhaloultra-b1-clean" data-x="58" data-y="73" data-pareto="0"'), 'CiruHalo should be dominated on AA-LCR');
 assert(lcrSvg.includes('class="pareto-line"'), 'Pareto frontier line missing');
 
 // 2b. Verify ERNIE appears on ALL 3 tradeoff plots & both bar charts for AA-Omniscience & AA-LCR, and suite pills switch suites cleanly
@@ -180,12 +192,15 @@ const insp = node('tradeoffInspector').innerHTML;
 assert(insp.includes('ERNIE-5.5-Flash') && insp.includes('Audit Correction') && insp.includes('5/8'), 'ERNIE inspector missing correction');
 
 // 4. Verify Head-to-Head Delta mode against HTR-SO4 baseline
-curTableMode = 'delta'; baselineRunId = 'qwen4-35b-npu-htr-so4-w74-batched'; chartSelect.value = 'hermes20'; render();
+curTableMode = 'delta'; baselineRunId = 'qwen4-35b-npu-htr-so4-1207mtp-b1-clean'; chartSelect.value = 'hermes20'; render();
 const deltaBody = node('#lbTable tbody').innerHTML;
 assert(deltaBody.includes('BASE'), 'baseline badge missing');
-assert(deltaBody.includes('+65.7 GiB'), 'ERNIE memory delta vs SO4 missing');
-assert(deltaBody.includes('+6.75'), 'ERNIE Hermes20 score delta vs SO4 missing');
+assert(deltaBody.includes('+92.1 GiB'), 'ERNIE memory delta vs SO4 missing');
+assert(deltaBody.includes('+5.25'), 'ERNIE Hermes20 score delta vs SO4 missing');
 assert(!deltaBody.includes('NaN') && !deltaBody.includes('undefined'), 'bad values in delta table');
+
+// 4b. Verify Thinking-OFF HumanEval+ parity table populates cleanly
+assert(node('#nothinkTable tbody').innerHTML.includes('89.63%'), 'Thinking-OFF table missing scores');
 
 // 5. Verify Efficiency & Ranks mode (and signed AA-Omniscience omits Score/10 GiB)
 curTableMode = 'efficiency'; chartSelect.value = 'hermes20'; render();
@@ -198,6 +213,17 @@ console.log('Tradeoff explorer, Pareto math, inspector, delta and efficiency tab
 """
         result = subprocess.run(['node', '-e', prelude + script + checks], capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_nothink_he_svg_valid_xml(self):
+        svg = nothink_he_svg(self.runs)
+        self.assertTrue(svg)
+        root = ET.fromstring(svg)
+        text = ''.join(root.itertext())
+        self.assertIn('Thinking-OFF Parity', text)
+        for r in self.runs:
+            nt = (r.get('ablations') or {}).get('humaneval_plus_nothink')
+            if nt and nt.get('score') is not None:
+                self.assertIn(f"{nt['score']:.2f}%", text)
 
 
 if __name__ == '__main__':

@@ -2,7 +2,7 @@
 """Generate README.md and interactive docs/index.html leaderboards from data/runs/*.json."""
 import hashlib
 import json
-from visuals import CSS, SECTION, JS, ledger_svg, model_size_rank, overview_svg
+from visuals import CSS, SECTION, JS, ledger_svg, model_size_rank, nothink_he_svg, overview_svg
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -34,7 +34,7 @@ def load_runs() -> list[dict]:
     return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(RUNS_DIR.glob("*.json"))]
 
 
-def build_readme(runs: list[dict], hw: dict, svg_hash: str = "", ledger_hash: str = "") -> str:
+def build_readme(runs: list[dict], hw: dict, svg_hash: str = "", ledger_hash: str = "", nothink_hash: str = "") -> str:
     now = max((r.get("date", "") for r in runs), default="unknown")
     lines = [
         "# BenchStack — HawgAuto Local AI Inference Leaderboards",
@@ -141,6 +141,42 @@ def build_readme(runs: list[dict], hw: dict, svg_hash: str = "", ledger_hash: st
             f"{fmt_score(sc, 'aa_omniscience')} | {fmt_score(sc, 'aa_lcr', '%')} | {tb} | {ap} | {note_short} |"
         )
 
+    nt_runs = [r for r in runs if (r.get("ablations") or {}).get("humaneval_plus_nothink", {}).get("score") is not None]
+    if nt_runs:
+        nt_runs.sort(key=lambda r: (
+            -float(r["ablations"]["humaneval_plus_nothink"]["score"]),
+            float(r["ablations"]["humaneval_plus_nothink"].get("wall_s") or 1e9),
+            r["model_name"],
+        ))
+        nt_img = f"![HumanEval+ 164 Thinking-OFF Parity](docs/assets/nothink-humaneval.svg?v={nothink_hash})" if nothink_hash else "![HumanEval+ 164 Thinking-OFF Parity](docs/assets/nothink-humaneval.svg)"
+        lines += [
+            "",
+            "---",
+            "",
+            "## Thinking-OFF vs. Thinking-ON `HumanEval+ 164` Parity (`temp=0.7, top_p=0.8, top_k=20, pp=1.5`)",
+            "",
+            "Matched non-thinking Qwen4 Instruct sampling (`thinking=OFF, temp=0.7, top_p=0.8, top_k=20, presence_penalty=1.5`, Clean `B=1` Solo) tracked separately from the official Thinking-ON ledger above:",
+            "",
+            nt_img,
+            "",
+            "| Model + Engine | Accel | Model Mem | Thinking-OFF ↑ | Off Time | Out Tok | Thinking-ON | On Time | Δ Score | Speedup |",
+            "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+        ]
+        for r in nt_runs:
+            nt = r["ablations"]["humaneval_plus_nothink"]
+            on = (r.get("scores") or {}).get("humaneval_plus") or {}
+            ram = f"{r['memory_gib']:g} GiB" if r.get("memory_gib") is not None else "—"
+            nt_m = f"{nt['wall_s']/60.0:.1f}m" if nt.get("wall_s") else "—"
+            on_m = f"{on['wall_s']/60.0:.1f}m" if on.get("wall_s") else "—"
+            on_str = f"{on['score']:.2f}% ({on.get('raw', '')})" if on.get("score") is not None else "—"
+            d_str = f"{nt['score'] - on['score']:+.2f}%" if on.get("score") is not None else "—"
+            sp_str = f"**{on['wall_s']/nt['wall_s']:.1f}×**" if (nt.get("wall_s") and on.get("wall_s")) else "—"
+            lines.append(
+                f"| **{r['model_name']}**<br><sub>{r['engine']}</sub> | {r['accelerator_class'].upper()} | {ram} | "
+                f"**{nt['score']:.2f}%** ({nt.get('raw', '')}) | {nt_m} | {nt.get('out_tokens', 0):,} | "
+                f"{on_str} | {on_m} | {d_str} | {sp_str} |"
+            )
+
     lines += [
         "",
         "---",
@@ -238,6 +274,34 @@ def build_html(runs: list[dict], hw: dict) -> str:
     </table>
   </div>
 
+  <div id="nothinkSection" style="display:none; margin-top:28px;">
+    <div class="section-head" style="margin-top:0">
+      <div>
+        <h2>Thinking-OFF vs. Thinking-ON HumanEval+ 164 Parity</h2>
+        <div class="chart-copy" style="margin-bottom:0">Matched non-thinking Qwen4 Instruct profile (<code>thinking=OFF, temp=0.7, top_p=0.8, top_k=20, presence_penalty=1.5</code>, Clean B=1 Solo) — tracked separately from the official Thinking-ON Full Ledger.</div>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table id="nothinkTable">
+        <thead>
+          <tr>
+            <th>Model + Engine</th>
+            <th>Accel</th>
+            <th class="num">Model Mem</th>
+            <th class="num">Thinking-OFF ↑</th>
+            <th class="num">Off Wall ↓</th>
+            <th class="num">Out Tokens</th>
+            <th class="num">Thinking-ON</th>
+            <th class="num">On Wall</th>
+            <th class="num">Δ Score</th>
+            <th class="num">Speedup ↑</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
   <div class="notes-grid" id="notesGrid"></div>
 </div>
 <script>
@@ -278,15 +342,50 @@ function render() {{
   renderCharts(rows);
   renderInteractiveTable(rows);
 
+  const ntSec = document.getElementById('nothinkSection');
+  const ntBody = document.querySelector('#nothinkTable tbody');
+  const ntRows = rows.filter(r => r.ablations?.humaneval_plus_nothink?.score != null)
+    .sort((a, b) => (b.ablations.humaneval_plus_nothink.score - a.ablations.humaneval_plus_nothink.score)
+      || ((a.ablations.humaneval_plus_nothink.wall_s || 1e9) - (b.ablations.humaneval_plus_nothink.wall_s || 1e9)));
+  if (ntSec && ntBody) {{
+    if (ntRows.length) {{
+      const bestNt = Math.max(...ntRows.map(r => r.ablations.humaneval_plus_nothink.score));
+      if (ntSec.style) ntSec.style.display = 'block';
+      ntBody.innerHTML = ntRows.map(r => {{
+        const nt = r.ablations.humaneval_plus_nothink;
+        const on = r.scores?.humaneval_plus;
+        const isBest = nt.score === bestNt && ntRows.length > 1;
+        const delta = on?.score != null ? (nt.score - on.score) : null;
+        const speedup = (nt.wall_s && on?.wall_s) ? (on.wall_s / nt.wall_s) : null;
+        return `<tr>
+          <td><strong>${{esc(r.model_name)}}</strong><span class="subval">${{esc(r.engine)}}</span></td>
+          <td><span class="badge ${{r.accelerator_class}}">${{r.accelerator_class.toUpperCase()}}</span></td>
+          <td class="num">${{esc(fmtMem(r.memory_gib))}}</td>
+          <td class="num ${{isBest ? 'best' : ''}}">${{nt.score.toFixed(2)}}%<span class="subval">${{esc(nt.raw || '')}}</span></td>
+          <td class="num">${{nt.wall_s ? (nt.wall_s/60).toFixed(1) + 'm' : '—'}}</td>
+          <td class="num">${{nt.out_tokens != null ? nt.out_tokens.toLocaleString() : '—'}}</td>
+          <td class="num">${{on?.score != null ? on.score.toFixed(2) + '%' : '—'}}<span class="subval">${{esc(on?.raw || '')}}</span></td>
+          <td class="num">${{on?.wall_s ? (on.wall_s/60).toFixed(1) + 'm' : '—'}}</td>
+          <td class="num">${{delta != null ? (delta >= 0 ? '+' : '') + delta.toFixed(2) + '%' : '—'}}</td>
+          <td class="num" style="color:var(--npu);font-weight:700">${{speedup != null ? speedup.toFixed(1) + '×' : '—'}}</td>
+        </tr>`;
+      }}).join('');
+    }} else {{
+      if (ntSec.style) ntSec.style.display = 'none';
+    }}
+  }}
+
   document.getElementById('notesGrid').innerHTML = rows.map(r => {{
     const corr = r.scores?.tb21_s01?.correction;
     const corrTag = corr ? `<div class="correction-box" style="margin-top:8px"><strong>TB2.1 Correction (${{esc(corr.date)}}):</strong> ${{esc(corr.recorded_raw)}} → ${{esc(r.scores.tb21_s01.raw)}} on <code>${{esc(corr.task)}}</code> · evidence: <code>${{esc(corr.evidence)}}</code></div>` : '';
+    const heCorr = r.scores?.humaneval_plus?.correction;
+    const heCorrTag = heCorr ? `<div class="correction-box" style="margin-top:8px"><strong>HumanEval+ Correction (${{esc(heCorr.date)}}):</strong> ${{esc(heCorr.recorded_raw)}} → ${{esc(r.scores.humaneval_plus.raw)}} (+${{esc(heCorr.recovered_count)}} unclosed-fence SyntaxError recoveries) · evidence: <code>${{esc(heCorr.evidence)}}</code></div>` : '';
     return `
       <div class="note-card">
         <h3>${{esc(labelOf(r))}} — ${{esc(r.engine)}}</h3>
         <div class="note-meta">${{esc(r.run_id)}} · ${{esc(r.sampling)}}</div>
         <div>${{esc(r.notes || '')}}</div>
-        ${{corrTag}}
+        ${{corrTag}}${{heCorrTag}}
       </div>
     `;
   }}).join('');
@@ -318,7 +417,11 @@ def main():
     ledger_text = ledger_svg(runs)
     ledger_hash = hashlib.sha256(ledger_text.encode("utf-8")).hexdigest()[:8]
     (assets / "full-ledger.svg").write_text(ledger_text, encoding="utf-8")
-    (ROOT / "README.md").write_text(build_readme(runs, hw, svg_hash, ledger_hash), encoding="utf-8")
+    nt_text = nothink_he_svg(runs)
+    nt_hash = hashlib.sha256(nt_text.encode("utf-8")).hexdigest()[:8] if nt_text else ""
+    if nt_text:
+        (assets / "nothink-humaneval.svg").write_text(nt_text, encoding="utf-8")
+    (ROOT / "README.md").write_text(build_readme(runs, hw, svg_hash, ledger_hash, nt_hash), encoding="utf-8")
     (ROOT / "docs" / "index.html").write_text(build_html(runs, hw), encoding="utf-8")
     print(f"Built README.md and docs/index.html from {len(runs)} runs cleanly.")
 

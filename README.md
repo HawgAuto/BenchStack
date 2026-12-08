@@ -58,6 +58,21 @@ Exact same base model (`Qwen/Qwen4-35B-A3B`) evaluated with official Thinking Mo
 
 ---
 
+## Thinking-OFF vs. Thinking-ON `HumanEval+ 164` Parity (`temp=0.7, top_p=0.8, top_k=20, pp=1.5`)
+
+Matched non-thinking Qwen4 Instruct sampling (`thinking=OFF, temp=0.7, top_p=0.8, top_k=20, presence_penalty=1.5`, Clean `B=1` Solo) tracked separately from the official Thinking-ON ledger above:
+
+![HumanEval+ 164 Thinking-OFF Parity](docs/assets/nothink-humaneval.svg?v=a3f9b4f0)
+
+| Model + Engine | Accel | Model Mem | Thinking-OFF ↑ | Off Time | Out Tok | Thinking-ON | On Time | Δ Score | Speedup |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Qwen4-35B-A3B (Halogen 0.22.3 HT4)**<br><sub>halogen-flash-server 0.22.3</sub> | GPU | 18 GiB | **89.63%** (147/164) | 5.1m | 33,738 | 92.68% (152/164) | 13.3m | -3.05% | **2.6×** |
+| **Qwen4-35B-A3B (CiruHaloUltra Q8_0)**<br><sub>hrx-loom 0.3.0 (fixed pool)</sub> | GPU | 58 GiB | **89.63%** (147/164) | 8.8m | 34,242 | 93.90% (154/164) | 39.8m | -4.27% | **4.5×** |
+| **Qwen4-35B-A3B (Ciru MASTERCLASS v5.2)**<br><sub>hrx-loom 0.3.0 (elastic pool)</sub> | GPU | 39.7 GiB | **89.02%** (146/164) | 5.9m | 34,352 | 89.63% (147/164) | 16.6m | -0.61% | **2.8×** |
+| **Qwen4-35B-A3B (RadixArk NVFP4 · Atlas)**<br><sub>Atlas-Inf/atlas (strix-hip)</sub> | GPU | 37.5 GiB | **87.80%** (144/164) | 11.8m | 29,585 | 95.12% (156/164) | 31.2m | -7.32% | **2.6×** |
+
+---
+
 ## Benchmark Suite Definitions
 
 | Benchmark | Metric | Description |

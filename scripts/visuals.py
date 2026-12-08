@@ -317,6 +317,128 @@ def ledger_svg(runs):
     ]
     return '\n'.join(out)
 
+
+def nothink_he_svg(runs):
+    """Dark-theme Thinking-OFF vs Thinking-ON HumanEval+ 164 parity comparison SVG."""
+    items = [r for r in runs if (r.get('ablations') or {}).get('humaneval_plus_nothink', {}).get('score') is not None]
+    if not items:
+        return ''
+    items.sort(key=lambda r: (
+        -float(r['ablations']['humaneval_plus_nothink']['score']),
+        float(r['ablations']['humaneval_plus_nothink'].get('wall_s') or 1e9),
+        r['model_name'],
+    ))
+    best_nt = max(float(r['ablations']['humaneval_plus_nothink']['score']) for r in items)
+
+    W = 1200
+    header_h = 136
+    legend_h = 34
+    row_h = 74
+    footer_h = 52
+    H = header_h + legend_h + row_h * len(items) + footer_h
+
+    x_label = 28
+    x_bar = 385
+    bar_w = 510
+    x_val = 910
+    x_delta = W - 28
+
+    def pos_x(score):
+        # Zoom axis 70%..100% for clear visual resolution while showing true numbers
+        clamped = max(70.0, min(100.0, float(score)))
+        return x_bar + ((clamped - 70.0) / 30.0) * bar_w
+
+    out = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="nttitle ntdesc">',
+        '<title id="nttitle">BenchStack Thinking-OFF vs Thinking-ON HumanEval+ 164 Parity</title>',
+        '<desc id="ntdesc">Paired comparison of Qwen4 non-thinking Instruct sampling (thinking=OFF, temp=0.7, top_p=0.8, top_k=20, presence_penalty=1.5) against official Thinking-ON sampling (temp=1.0, effort=high) on HumanEval+ 164.</desc>',
+        '<defs><linearGradient id="ntbg" x2="1" y2="1"><stop stop-color="#121a30"/><stop offset="1" stop-color="#090e1b"/></linearGradient></defs>',
+        f'<rect width="{W}" height="{H}" rx="20" fill="url(#ntbg)"/>',
+        '<g font-family="system-ui,-apple-system,Segoe UI,sans-serif" fill="#eef3ff">',
+        '<text x="28" y="38" font-size="12" font-weight="700" fill="#49dfbd" letter-spacing="2.8">HAWGAUTO / SAMPLING PARITY ABLATION</text>',
+        '<text x="28" y="82" font-size="34" font-weight="800">HumanEval+ 164 \u2014 Thinking-OFF Parity</text>',
+        '<text x="28" y="109" font-size="14" fill="#9fb0ca">Non-Thinking Instruct (thinking=OFF, temp=0.7, top_p=0.8, top_k=20, presence_penalty=1.5) vs. Official Thinking-ON (temp=1.0, effort=high)</text>',
+        f'<text x="{W-28}" y="76" text-anchor="end" font-size="15" fill="#9fb0ca">{len(items)} configurations \u00b7 Clean B=1 Solo</text>',
+        # Legend & axis header
+        f'<rect x="16" y="{header_h}" width="{W-32}" height="{legend_h + row_h * len(items)}" rx="14" fill="#0f1728" stroke="#25344f"/>',
+        f'<rect x="28" y="{header_h+11}" width="12" height="12" rx="3" fill="#49dfbd"/>',
+        f'<text x="46" y="{header_h+21}" font-size="12" fill="#cbd5e1">Thinking-OFF (0.7 / 0.8 / pp 1.5)</text>',
+        f'<rect x="242" y="{header_h+11}" width="12" height="12" rx="3" fill="#a99bff"/>',
+        f'<text x="260" y="{header_h+21}" font-size="12" fill="#cbd5e1">Thinking-ON (1.0 / high)</text>',
+        f'<text x="{x_delta}" y="{header_h+21}" text-anchor="end" font-size="11.5" font-weight="700" fill="#8fa3c0" letter-spacing="0.6">DELTA &amp; SPEEDUP</text>',
+        f'<path d="M16 {header_h + legend_h} H{W-16}" stroke="#25344f"/>',
+    ]
+
+    # Gridlines 70, 80, 90, 100
+    top_y = header_h + legend_h
+    bot_y = top_y + row_h * len(items)
+    for tick in (70, 80, 90, 100):
+        tx = pos_x(tick)
+        out.append(f'<path d="M{tx:.1f} {top_y} V{bot_y}" stroke="#1d2b44" stroke-dasharray="3 4"/>')
+        out.append(f'<text x="{tx:.1f}" y="{header_h+21}" text-anchor="middle" font-size="11" fill="#7c90af">{tick}%</text>')
+
+    for idx, r in enumerate(items):
+        ry = top_y + idx * row_h
+        if idx > 0:
+            out.append(f'<path d="M16 {ry} H{W-16}" stroke="#1c2940"/>')
+        if idx % 2 == 1:
+            out.append(f'<rect x="17" y="{ry+1}" width="{W-34}" height="{row_h-2}" fill="#121d33" opacity="0.5"/>')
+
+        nt = r['ablations']['humaneval_plus_nothink']
+        on = (r.get('scores') or {}).get('humaneval_plus') or {}
+        nt_s = float(nt['score'])
+        on_s = float(on['score']) if on.get('score') is not None else None
+        is_best = nt_s == best_nt and len(items) > 1
+
+        mem_txt = f"{r['memory_gib']:g} GiB" if r.get('memory_gib') is not None else ''
+        accel_col = '#3fb950' if r.get('accelerator_class') == 'npu' else '#f78166'
+        out += [
+            f'<circle cx="{x_label+5}" cy="{ry+27}" r="4.5" fill="{accel_col}"/>',
+            f'<text x="{x_label+16}" y="{ry+32}" font-size="14.5" font-weight="700" fill="#eef3ff">{escape(r["model_name"])}</text>',
+            f'<text x="{x_label+16}" y="{ry+51}" font-size="11.5" fill="#8fa3c0">{escape(r["engine"])} \u00b7 {escape(mem_txt)}</text>',
+        ]
+
+        # Thinking-OFF bar (upper)
+        nt_w = max(4.0, pos_x(nt_s) - x_bar)
+        nt_fill = '#ffd166' if is_best else '#49dfbd'
+        nt_wall = f"{nt['wall_s']/60:.1f}m" if nt.get('wall_s') else ''
+        out += [
+            f'<rect x="{x_bar}" y="{ry+16}" width="{bar_w}" height="14" rx="4" fill="#18243a"/>',
+            f'<rect x="{x_bar}" y="{ry+16}" width="{nt_w:.1f}" height="14" rx="4" fill="{nt_fill}"/>',
+            f'<text x="{x_val}" y="{ry+28}" font-size="13.5" font-weight="700" fill="{nt_fill}">{nt_s:.2f}%</text>',
+            f'<text x="{x_val+64}" y="{ry+28}" font-size="11.5" fill="#9fb0ca">{escape(nt.get("raw",""))} \u00b7 {nt_wall}</text>',
+        ]
+
+        # Thinking-ON bar (lower)
+        if on_s is not None:
+            on_w = max(4.0, pos_x(on_s) - x_bar)
+            on_wall = f"{on['wall_s']/60:.1f}m" if on.get('wall_s') else ''
+            out += [
+                f'<rect x="{x_bar}" y="{ry+40}" width="{bar_w}" height="14" rx="4" fill="#18243a"/>',
+                f'<rect x="{x_bar}" y="{ry+40}" width="{on_w:.1f}" height="14" rx="4" fill="#a99bff"/>',
+                f'<text x="{x_val}" y="{ry+52}" font-size="13" font-weight="600" fill="#c7c0ff">{on_s:.2f}%</text>',
+                f'<text x="{x_val+64}" y="{ry+52}" font-size="11.5" fill="#8fa3c0">{escape(on.get("raw",""))} \u00b7 {on_wall}</text>',
+            ]
+            d_score = nt_s - on_s
+            d_txt = f"{d_score:+.2f}%"
+            d_col = '#3fb950' if d_score >= -0.75 else '#ffb86b'
+            sp_txt = ''
+            if nt.get('wall_s') and on.get('wall_s'):
+                sp = float(on['wall_s']) / float(nt['wall_s'])
+                sp_txt = f"{sp:.1f}\u00d7 faster"
+            out += [
+                f'<text x="{x_delta}" y="{ry+31}" text-anchor="end" font-size="14" font-weight="700" fill="{d_col}">{d_txt}</text>',
+                f'<text x="{x_delta}" y="{ry+50}" text-anchor="end" font-size="11.5" fill="#49dfbd">{escape(sp_txt)}</text>',
+            ]
+
+    fy = H - 19
+    out += [
+        f'<text x="28" y="{fy}" font-size="12" fill="#8fa3c0">Axis zoomed 70%\u2013100% for clarity \u00b7 Ranked by Thinking-OFF pass@1 then wall time \u00b7 Separate from official Thinking-ON Full Ledger</text>',
+        f'<text x="{W-28}" y="{fy}" text-anchor="end" font-size="12" fill="#49dfbd">hawgauto.github.io/BenchStack</text>',
+        '</g></svg>',
+    ]
+    return '\n'.join(out)
+
 CSS = """
 body { background: radial-gradient(ellipse at 15% 0%, #1a2543 0, transparent 45%), #090e19; }
 .wrap { max-width: 1560px; padding-top: 48px; }

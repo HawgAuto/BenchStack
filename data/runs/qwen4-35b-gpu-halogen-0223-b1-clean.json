@@ -322,5 +322,15 @@
   "notes": "Clean-box B=1 Solo on halogen-flash-server:0.22.3 (21.9 GiB measured GTT, no co-gen, no 600s cap): ToolEval 93, HumanEval+ 92.68%, HermesAgent-20 86.75, AA-AgentPerf 79.14 tok/s output (56.59 E2E, 168/168 turns, 0 fails). TB2.1 completed 8/8 scored at 62.5% (5/8) after cancel-async-tasks passed on solo 0.22.3 retry; AA-Omniscience (-39.50) & AA-LCR (65.0%) carried from Halogen HT4.",
   "date": "2026-12-07",
   "co_resident": false,
-  "weight_size_gb": 18.0
+  "weight_size_gb": 18.0,
+  "ablations": {
+    "humaneval_plus_nothink": {
+      "score": 89.63,
+      "raw": "147/164",
+      "out_tokens": 33738,
+      "wall_s": 308.4,
+      "concurrency": 1,
+      "sampling": "thinking=OFF, temp=0.7, top_p=0.8, top_k=20, presence_penalty=1.5"
+    }
+  }
 }

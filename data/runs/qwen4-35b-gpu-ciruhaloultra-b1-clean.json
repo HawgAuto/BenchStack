@@ -320,5 +320,15 @@
   "notes": "105 GiB fixed GTT pool (100% solo). ToolEval (92), HumanEval+ (90.85%), HermesAgent-20 (86.75), AA-AgentPerf (24.07 tok/s), and TB2.1 Shard 1 (4/8 = 50.0%) all run clean B=1 Solo with 600s cap removed; AA-Omniscience (-31.17, 600Q) and AA-LCR (73.0%, 100Q) from solo fixed-pool run. HumanEval+ rescored 154/164 (93.90%, originally 149/164) after stripping 5 unclosed leading '```python' fence lines left by lmx.",
   "date": "2026-12-07",
   "co_resident": false,
-  "weight_size_gb": 58.0
+  "weight_size_gb": 58.0,
+  "ablations": {
+    "humaneval_plus_nothink": {
+      "score": 89.63,
+      "raw": "147/164",
+      "out_tokens": 34242,
+      "wall_s": 530.4,
+      "concurrency": 1,
+      "sampling": "thinking=OFF, temp=0.7, top_p=0.8, top_k=20, presence_penalty=1.5"
+    }
+  }
 }

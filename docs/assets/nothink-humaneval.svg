@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="518" viewBox="0 0 1200 518" role="img" aria-labelledby="nttitle ntdesc">
+<title id="nttitle">BenchStack Thinking-OFF vs Thinking-ON HumanEval+ 164 Parity</title>
+<desc id="ntdesc">Paired comparison of Qwen4 non-thinking Instruct sampling (thinking=OFF, temp=0.7, top_p=0.8, top_k=20, presence_penalty=1.5) against official Thinking-ON sampling (temp=1.0, effort=high) on HumanEval+ 164.</desc>
+<defs><linearGradient id="ntbg" x2="1" y2="1"><stop stop-color="#121a30"/><stop offset="1" stop-color="#090e1b"/></linearGradient></defs>
+<rect width="1200" height="518" rx="20" fill="url(#ntbg)"/>
+<g font-family="system-ui,-apple-system,Segoe UI,sans-serif" fill="#eef3ff">
+<text x="28" y="38" font-size="12" font-weight="700" fill="#49dfbd" letter-spacing="2.8">HAWGAUTO / SAMPLING PARITY ABLATION</text>
+<text x="28" y="82" font-size="34" font-weight="800">HumanEval+ 164 — Thinking-OFF Parity</text>
+<text x="28" y="109" font-size="14" fill="#9fb0ca">Non-Thinking Instruct (thinking=OFF, temp=0.7, top_p=0.8, top_k=20, presence_penalty=1.5) vs. Official Thinking-ON (temp=1.0, effort=high)</text>
+<text x="1172" y="76" text-anchor="end" font-size="15" fill="#9fb0ca">4 configurations · Clean B=1 Solo</text>
+<rect x="16" y="136" width="1168" height="330" rx="14" fill="#0f1728" stroke="#25344f"/>
+<rect x="28" y="147" width="12" height="12" rx="3" fill="#49dfbd"/>
+<text x="46" y="157" font-size="12" fill="#cbd5e1">Thinking-OFF (0.7 / 0.8 / pp 1.5)</text>
+<rect x="242" y="147" width="12" height="12" rx="3" fill="#a99bff"/>
+<text x="260" y="157" font-size="12" fill="#cbd5e1">Thinking-ON (1.0 / high)</text>
+<text x="1172" y="157" text-anchor="end" font-size="11.5" font-weight="700" fill="#8fa3c0" letter-spacing="0.6">DELTA &amp; SPEEDUP</text>
+<path d="M16 170 H1184" stroke="#25344f"/>
+<path d="M385.0 170 V466" stroke="#1d2b44" stroke-dasharray="3 4"/>
+<text x="385.0" y="157" text-anchor="middle" font-size="11" fill="#7c90af">70%</text>
+<path d="M555.0 170 V466" stroke="#1d2b44" stroke-dasharray="3 4"/>
+<text x="555.0" y="157" text-anchor="middle" font-size="11" fill="#7c90af">80%</text>
+<path d="M725.0 170 V466" stroke="#1d2b44" stroke-dasharray="3 4"/>
+<text x="725.0" y="157" text-anchor="middle" font-size="11" fill="#7c90af">90%</text>
+<path d="M895.0 170 V466" stroke="#1d2b44" stroke-dasharray="3 4"/>
+<text x="895.0" y="157" text-anchor="middle" font-size="11" fill="#7c90af">100%</text>
+<circle cx="33" cy="197" r="4.5" fill="#f78166"/>
+<text x="44" y="202" font-size="14.5" font-weight="700" fill="#eef3ff">Qwen4-35B-A3B (Halogen 0.22.3 HT4)</text>
+<text x="44" y="221" font-size="11.5" fill="#8fa3c0">halogen-flash-server 0.22.3 · 18 GiB</text>
+<rect x="385" y="186" width="510" height="14" rx="4" fill="#18243a"/>
+<rect x="385" y="186" width="333.7" height="14" rx="4" fill="#ffd166"/>
+<text x="910" y="198" font-size="13.5" font-weight="700" fill="#ffd166">89.63%</text>
+<text x="974" y="198" font-size="11.5" fill="#9fb0ca">147/164 · 5.1m</text>
+<rect x="385" y="210" width="510" height="14" rx="4" fill="#18243a"/>
+<rect x="385" y="210" width="385.6" height="14" rx="4" fill="#a99bff"/>
+<text x="910" y="222" font-size="13" font-weight="600" fill="#c7c0ff">92.68%</text>
+<text x="974" y="222" font-size="11.5" fill="#8fa3c0">152/164 · 13.3m</text>
+<text x="1172" y="201" text-anchor="end" font-size="14" font-weight="700" fill="#ffb86b">-3.05%</text>
+<text x="1172" y="220" text-anchor="end" font-size="11.5" fill="#49dfbd">2.6× faster</text>
+<path d="M16 244 H1184" stroke="#1c2940"/>
+<rect x="17" y="245" width="1166" height="72" fill="#121d33" opacity="0.5"/>
+<circle cx="33" cy="271" r="4.5" fill="#f78166"/>
+<text x="44" y="276" font-size="14.5" font-weight="700" fill="#eef3ff">Qwen4-35B-A3B (CiruHaloUltra Q8_0)</text>
+<text x="44" y="295" font-size="11.5" fill="#8fa3c0">hrx-loom 0.3.0 (fixed pool) · 58 GiB</text>
+<rect x="385" y="260" width="510" height="14" rx="4" fill="#18243a"/>
+<rect x="385" y="260" width="333.7" height="14" rx="4" fill="#ffd166"/>
+<text x="910" y="272" font-size="13.5" font-weight="700" fill="#ffd166">89.63%</text>
+<text x="974" y="272" font-size="11.5" fill="#9fb0ca">147/164 · 8.8m</text>
+<rect x="385" y="284" width="510" height="14" rx="4" fill="#18243a"/>
+<rect x="385" y="284" width="406.3" height="14" rx="4" fill="#a99bff"/>
+<text x="910" y="296" font-size="13" font-weight="600" fill="#c7c0ff">93.90%</text>
+<text x="974" y="296" font-size="11.5" fill="#8fa3c0">154/164 · 39.8m</text>
+<text x="1172" y="275" text-anchor="end" font-size="14" font-weight="700" fill="#ffb86b">-4.27%</text>
+<text x="1172" y="294" text-anchor="end" font-size="11.5" fill="#49dfbd">4.5× faster</text>
+<path d="M16 318 H1184" stroke="#1c2940"/>
+<circle cx="33" cy="345" r="4.5" fill="#f78166"/>
+<text x="44" y="350" font-size="14.5" font-weight="700" fill="#eef3ff">Qwen4-35B-A3B (Ciru MASTERCLASS v5.2)</text>
+<text x="44" y="369" font-size="11.5" fill="#8fa3c0">hrx-loom 0.3.0 (elastic pool) · 39.7 GiB</text>
+<rect x="385" y="334" width="510" height="14" rx="4" fill="#18243a"/>
+<rect x="385" y="334" width="323.3" height="14" rx="4" fill="#49dfbd"/>
+<text x="910" y="346" font-size="13.5" font-weight="700" fill="#49dfbd">89.02%</text>
+<text x="974" y="346" font-size="11.5" fill="#9fb0ca">146/164 · 5.9m</text>
+<rect x="385" y="358" width="510" height="14" rx="4" fill="#18243a"/>
+<rect x="385" y="358" width="333.7" height="14" rx="4" fill="#a99bff"/>
+<text x="910" y="370" font-size="13" font-weight="600" fill="#c7c0ff">89.63%</text>
+<text x="974" y="370" font-size="11.5" fill="#8fa3c0">147/164 · 16.6m</text>
+<text x="1172" y="349" text-anchor="end" font-size="14" font-weight="700" fill="#3fb950">-0.61%</text>
+<text x="1172" y="368" text-anchor="end" font-size="11.5" fill="#49dfbd">2.8× faster</text>
+<path d="M16 392 H1184" stroke="#1c2940"/>
+<rect x="17" y="393" width="1166" height="72" fill="#121d33" opacity="0.5"/>
+<circle cx="33" cy="419" r="4.5" fill="#f78166"/>
+<text x="44" y="424" font-size="14.5" font-weight="700" fill="#eef3ff">Qwen4-35B-A3B (RadixArk NVFP4 · Atlas)</text>
+<text x="44" y="443" font-size="11.5" fill="#8fa3c0">Atlas-Inf/atlas (strix-hip) · 37.5 GiB</text>
+<rect x="385" y="408" width="510" height="14" rx="4" fill="#18243a"/>
+<rect x="385" y="408" width="302.6" height="14" rx="4" fill="#49dfbd"/>
+<text x="910" y="420" font-size="13.5" font-weight="700" fill="#49dfbd">87.80%</text>
+<text x="974" y="420" font-size="11.5" fill="#9fb0ca">144/164 · 11.8m</text>
+<rect x="385" y="432" width="510" height="14" rx="4" fill="#18243a"/>
+<rect x="385" y="432" width="427.0" height="14" rx="4" fill="#a99bff"/>
+<text x="910" y="444" font-size="13" font-weight="600" fill="#c7c0ff">95.12%</text>
+<text x="974" y="444" font-size="11.5" fill="#8fa3c0">156/164 · 31.2m</text>
+<text x="1172" y="423" text-anchor="end" font-size="14" font-weight="700" fill="#ffb86b">-7.32%</text>
+<text x="1172" y="442" text-anchor="end" font-size="11.5" fill="#49dfbd">2.6× faster</text>
+<text x="28" y="499" font-size="12" fill="#8fa3c0">Axis zoomed 70%–100% for clarity · Ranked by Thinking-OFF pass@1 then wall time · Separate from official Thinking-ON Full Ledger</text>
+<text x="1172" y="499" text-anchor="end" font-size="12" fill="#49dfbd">hawgauto.github.io/BenchStack</text>
+</g></svg>
