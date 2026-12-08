@@ -156,26 +156,26 @@
 <rect x="1378" y="433" width="38.0" height="4" rx="2" fill="#ffb86b"/>
 <path d="M16 448 H1464" stroke="#1c2940"/>
 <circle cx="33" cy="473" r="5" fill="#f582ae"/>
-<text x="45" y="478" font-size="14" font-weight="700" fill="#eef3ff">Qwen4-35B-A3B (HTR-SO4)</text>
+<text x="45" y="478" font-size="14" font-weight="700" fill="#eef3ff">Qwen4-35B-A3B (HTR-SO4 · 1207 MTP)</text>
 <text x="45" y="497" font-size="11.5" fill="#8fa3c0">SO4-K5.0 backbone + SO4-K3.0 MoE + NVMe PLE…</text>
 <text x="328" y="478" font-size="13" fill="#dbe6fa">HTR-xdna-server (Zero-GPU…</text>
-<text x="328" y="497" font-size="11.5" fill="#8fa3c0">2026-12-06 · complete</text>
+<text x="328" y="497" font-size="11.5" fill="#8fa3c0">2026-12-07 · complete</text>
 <rect x="516" y="468" width="48" height="22" rx="11" fill="#11332c" stroke="#2b7a68"/>
 <text x="540" y="483" text-anchor="middle" font-size="11" font-weight="700" fill="#49dfbd">NPU</text>
-<text x="584" y="483" font-size="12.5" fill="#c9d6eb">Batched (B=8/B=4) +…</text>
-<text x="758" y="483" text-anchor="end" font-size="13" font-weight="600" fill="#dbe6fa">30.3 GiB</text>
-<text x="854" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">87</text>
-<text x="854" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">118/138 · 4.5m</text>
+<text x="584" y="483" font-size="12.5" fill="#c9d6eb">B=1 Solo</text>
+<text x="758" y="483" text-anchor="end" font-size="13" font-weight="600" fill="#dbe6fa">29.2 GiB</text>
+<text x="854" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">90</text>
+<text x="854" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">122/138 · 10.7m</text>
 <rect x="776" y="501" width="78" height="4" rx="2" fill="#1c2a42"/>
-<rect x="776" y="501" width="67.9" height="4" rx="2" fill="#f582ae"/>
-<text x="956" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">92.07%</text>
-<text x="956" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">151/164 · 15.5m</text>
+<rect x="776" y="501" width="70.2" height="4" rx="2" fill="#f582ae"/>
+<text x="956" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">92.68%</text>
+<text x="956" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">152/164 · 30.2m</text>
 <rect x="878" y="501" width="78" height="4" rx="2" fill="#1c2a42"/>
-<rect x="878" y="501" width="71.8" height="4" rx="2" fill="#f582ae"/>
-<text x="1054" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">88.75</text>
-<text x="1054" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">1775/2000 · 9.7m</text>
+<rect x="878" y="501" width="72.3" height="4" rx="2" fill="#f582ae"/>
+<text x="1054" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">90.25</text>
+<text x="1054" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">1805/2000 · 10.4m</text>
 <rect x="976" y="501" width="78" height="4" rx="2" fill="#1c2a42"/>
-<rect x="976" y="501" width="69.2" height="4" rx="2" fill="#f582ae"/>
+<rect x="976" y="501" width="70.4" height="4" rx="2" fill="#f582ae"/>
 <text x="1152" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">-37.5</text>
 <text x="1152" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">4.83% / 44.48%</text>
 <rect x="1074" y="501" width="78" height="4" rx="2" fill="#1c2a42"/>
@@ -188,7 +188,10 @@
 <text x="1344" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">5/8 · 239.6m</text>
 <rect x="1266" y="501" width="78" height="4" rx="2" fill="#1c2a42"/>
 <rect x="1266" y="501" width="48.8" height="4" rx="2" fill="#f582ae"/>
-<text x="1456" y="483" text-anchor="end" font-size="14" fill="#4f607d">—</text>
+<text x="1456" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">35.37 t/s</text>
+<text x="1456" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">E2E 24.59 · 10.5m</text>
+<rect x="1378" y="501" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="1378" y="501" width="34.9" height="4" rx="2" fill="#f582ae"/>
 <path d="M16 516 H1464" stroke="#1c2940"/>
 <rect x="17" y="517" width="1446" height="66" fill="#121d33" opacity="0.55"/>
 <circle cx="33" cy="541" r="5" fill="#d7dd80"/>
