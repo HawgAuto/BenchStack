@@ -288,6 +288,13 @@
       "wall_s": 5629.0,
       "concurrency": 1,
       "judge": "AGY-native"
+    },
+    "aa_lcr": {
+      "score": 75.0,
+      "raw": "75/100",
+      "wall_s": 4182.9,
+      "concurrency": 1,
+      "judge": "AGY-native"
     }
   },
   "model_name": "Qwen4-35B-A3B (Ciru MASTERCLASS v5.2)",
