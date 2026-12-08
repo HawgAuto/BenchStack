@@ -3,7 +3,7 @@
 > **Reproducible local model + engine + accelerator benchmarks on AMD Strix Halo (`gfx1151` GPU + `XDNA2` Zero-GPU NPU) & CUDA workstations.**
 > *Auto-generated from [`data/runs/`](data/runs/) · Latest run `2026-12-08` · [Open the interactive dashboard](https://hawgauto.github.io/BenchStack/)*
 
-![BenchStack Full Ledger](docs/assets/full-ledger.svg?v=69c9e2b7)
+![BenchStack Full Ledger](docs/assets/full-ledger.svg?v=12ead674)
 
 ## Full Ledger — All Verified Local Model + Engine Combos
 
@@ -17,14 +17,14 @@ Matches the **Full Ledger** view on the [interactive dashboard](https://hawgauto
 | **Qwen4-35B-A3B (RadixArk NVFP4 · Atlas)**<br><sub>NVFP4 + BF16 lm_head + FP8 GDN + INT8 mHC + MTP K=2</sub> | Atlas-Inf/atlas (strix-hip)<br><sub>2026-12-07 · partial</sub> | 🔴 GPU | B=1 Solo | 37.5 GiB | **93**<br><sub>128/138 (92.75%) · 20.9m</sub> | **93.29%**<br><sub>153/164 · 31.2m</sub> | **83.5**<br><sub>1670/2000 · 14.1m</sub> | — | — | — | **38.52 t/s**<br><sub>E2E 10.41 t/s · TTFT p50 6147ms · 168/168 turns · recorded · 29.2m</sub> |
 | **Qwen4-35B-A3B (Halogen 0.22.3 HT4)**<br><sub>HT4 (4-bit, 512K KV pool)</sub> | halogen-flash-server 0.22.3<br><sub>2026-12-07 · complete</sub> | 🔴 GPU | B=1 Solo | 18 GiB | **93**<br><sub>129/138 (93.48%) · 6.5m</sub> | **92.68%**<br><sub>152/164 · 13.3m</sub> | **86.75**<br><sub>1735/2000 · 8.4m</sub> | **-39.5**<br><sub>7.5% acc / 50.81% hall · 59.1m</sub> | **65%**<br><sub>65/100 · 44.7m</sub> | ★ **62.5%**<br><sub>5/8 · 195.0m</sub> | ★ **79.14 t/s**<br><sub>E2E 56.59 t/s · TTFT p50 332ms · 168/168 turns · recorded · 4.3m</sub> |
 | **Qwen4-35B-A3B (HTR-SO4 · 1207 MTP)**<br><sub>SO4-K5.0 backbone + SO4-K3.0 MoE + NVMe PLE + 1207 Calibrated MTP</sub> | HTR-xdna-server (Zero-GPU NPU)<br><sub>2026-12-07 · complete</sub> | 🟢 NPU | B=1 Solo | 14.9 GiB | **90**<br><sub>122/138 (88.41%) · 10.7m</sub> | **92.68%**<br><sub>152/164 · 30.2m</sub> | **90.25**<br><sub>1805/2000 · 10.4m</sub> | **-37.5**<br><sub>4.83% acc / 44.48% hall · 94.8m</sub> | **69%**<br><sub>69/100 · 144.0m</sub> | ★ **62.5%**<br><sub>5/8 · 239.6m</sub> | **35.37 t/s**<br><sub>E2E 24.59 t/s · TTFT p50 838ms · 168/168 turns · recorded · 10.5m</sub> |
-| **LFM3-1.7B (HTR-SO4 v2 K5)**<br><sub>SO4-K5.0 (5.00 BPW, v2 calibrated) + DSpark-SO4-K5 + M=8 N-gram</sub> | HTR-xdna-server (Zero-GPU NPU)<br><sub>2026-12-08 · partial</sub> | 🟢 NPU | B=1 Solo | 1.7 GiB | **86**<br><sub>117/138 (84.78%) · 34.5m</sub> | **93.29%**<br><sub>153/164 · 174.1m</sub> | **85.5**<br><sub>1710/2000 · 15.1m</sub> | — | — | — | **16.33 t/s**<br><sub>E2E 15.00 t/s · TTFT p50 806ms · 168/168 turns · recorded · 23.1m</sub> |
+| **LFM3-1.7B (HTR-SO4 v2 K5)**<br><sub>SO4-K5.0 (5.00 BPW, v2 calibrated) + DSpark-SO4-K5 + M=8 N-gram</sub> | HTR-xdna-server (Zero-GPU NPU)<br><sub>2026-12-08 · partial</sub> | 🟢 NPU | B=1 Solo | 1.7 GiB | **86**<br><sub>117/138 (84.78%) · 34.5m</sub> | **93.29%**<br><sub>153/164 · 174.1m</sub> | **85.5**<br><sub>1710/2000 · 15.1m</sub> | **1.5**<br><sub>4.83% acc / 3.5% hall · 288.2m</sub> | — | — | **16.33 t/s**<br><sub>E2E 15.00 t/s · TTFT p50 806ms · 168/168 turns · recorded · 23.1m</sub> |
 
 ---
 
 <details>
 <summary><strong>View Ranked Bar-Chart Score Atlas (per-suite charts)</strong></summary>
 
-![BenchStack benchmark score atlas](docs/assets/score-atlas.svg?v=f5641d20)
+![BenchStack benchmark score atlas](docs/assets/score-atlas.svg?v=01864449)
 
 Each benchmark lists the highest score first, with the model and configuration beside each bar. No blended overall score. Missing results are omitted, not zero; concurrency, judges and scoring denominators differ.
 

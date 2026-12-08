@@ -14,7 +14,7 @@
   "context_len": 262144,
   "sampling": "LFM3 Official: temp=0.1, top_k=50, rep_penalty=1.1",
   "status": "partial",
-  "notes": "100% Zero-GPU XDNA2 NPU Clean B=1 Solo at 262K context (1.50 GiB target + 0.24 GiB DSpark-SO4-K5 = 1.74 GiB model mem; target KL 0.03391, DSpark KL 0.003152 / 96.71% Top-1 vs BF16, 5.5ms Zen 5 6x4 VNNI drafter stacked with >=4-gram lossless stochastic M=8 spec decode). Phase 1 Fast 4 complete; Phase 2 AA-Omniscience & AA-LCR running next.",
+  "notes": "100% Zero-GPU XDNA2 NPU Clean B=1 Solo at 262K context (1.50 GiB target + 0.24 GiB DSpark-SO4-K5 = 1.74 GiB model mem; target KL 0.03391, DSpark KL 0.003152 / 96.71% Top-1 vs BF16, Zen 5 6x4 VNNI drafter + >=4-gram lossless stochastic M=8 spec decode). AA-Omniscience +1.50 (#1 positive OI, 3.5% hallucination rate, graded via native AGY subagents); AA-LCR paused at 13/100 to resume later.",
   "quant_metrics": {
     "six_domain_kl": 0.03391,
     "six_domain_top1_pct": 93.27,
@@ -268,6 +268,15 @@
         "version": 1,
         "wall_duration_ms": 1383794.3482620176
       }
+    },
+    "aa_omniscience": {
+      "score": 1.5,
+      "accuracy_pct": 4.83,
+      "hallucination_pct": 3.5,
+      "abstained": 550,
+      "total": 600,
+      "wall_s": 17291.16,
+      "judge": "antigravity-native (blinded flash, 20x30 official OMNISCIENCE_GRADER_TEMPLATE)"
     }
   },
   "weight_size_gb": 1.5
