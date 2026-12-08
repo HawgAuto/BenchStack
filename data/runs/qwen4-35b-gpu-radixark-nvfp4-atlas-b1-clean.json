@@ -228,11 +228,12 @@
   "accelerator": "GPU (Radeon 8060S)",
   "accelerator_class": "gpu",
   "concurrency_mode": "B=1 Solo",
-  "memory_gib": 92.5,
+  "memory_gib": 37.5,
   "context_len": 131072,
   "sampling": "Qwen4 Thinking Official: temp=1.0, top_p=0.95, top_k=20, effort=high",
   "status": "partial",
   "notes": "Clean-box B=1 Solo on Atlas-Inf/atlas (RadixArk/Qwen4-35B-A3B-NVFP4, default ultra-quality recipe: BF16 lm_head + FP8 GDN + INT8 mHC + MTP K=2, 48.5 GB pre-KV + 44.5 GB BF16 KV pool = 92.5 GiB GTT). AA-Omniscience & AA-LCR queued for Phase 2.",
   "date": "2026-12-07",
-  "co_resident": false
+  "co_resident": false,
+  "weight_size_gb": 37.5
 }

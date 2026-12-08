@@ -19,17 +19,17 @@
 <path d="M471.0 69V456" stroke="#33405a"/>
 <text x="471.0" y="474" text-anchor="middle" font-size="12" fill="#b0bdd4">100</text>
 <g class="chart-row">
-<text class="model-name" x="18" y="97.0" font-size="15"><tspan x="18" dy="0">ERNIE-5.5-Flash</tspan><tspan x="18" dy="17"> (HTR v3 · 96 GiB)</tspan></text>
+<text class="model-name" x="18" y="97.0" font-size="15"><tspan x="18" dy="0">ERNIE-5.5-Flash</tspan><tspan x="18" dy="17"> (HTR v3 · 107 GiB)</tspan></text>
 <rect x="225.0" y="94.5" width="231.24" height="12" rx="3" fill="#a99bff"/>
 <text class="score" x="532" y="105.5" text-anchor="end" font-size="15">94</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="151.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (Halogen 0.22.3 HT4 ·</tspan><tspan x="18" dy="17"> 21.9 GiB)</tspan></text>
+<text class="model-name" x="18" y="151.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (Halogen 0.22.3 HT4 · 18</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
 <rect x="225.0" y="157.5" width="228.77999999999997" height="12" rx="3" fill="#f582ae"/>
 <text class="score" x="532" y="168.5" text-anchor="end" font-size="15">93</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="214.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (RadixArk NVFP4 · Atlas</tspan><tspan x="18" dy="17"> · 92.5 GiB)</tspan></text>
+<text class="model-name" x="18" y="214.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (RadixArk NVFP4 · Atlas</tspan><tspan x="18" dy="17"> · 37.5 GiB)</tspan></text>
 <rect x="225.0" y="220.5" width="228.77999999999997" height="12" rx="3" fill="#d7dd80"/>
 <text class="score" x="532" y="231.5" text-anchor="end" font-size="15">93</text>
 </g>
@@ -39,12 +39,12 @@
 <text class="score" x="532" y="294.5" text-anchor="end" font-size="15">92</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="340.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (CiruHaloUltra Q8_0 ·</tspan><tspan x="18" dy="17"> 105 GiB)</tspan></text>
+<text class="model-name" x="18" y="340.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (CiruHaloUltra Q8_0 · 58</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
 <rect x="225.0" y="346.5" width="226.32000000000005" height="12" rx="3" fill="#ffb86b"/>
 <text class="score" x="532" y="357.5" text-anchor="end" font-size="15">92</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="403.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 · 1207 MTP ·</tspan><tspan x="18" dy="17"> 29.2 GiB)</tspan></text>
+<text class="model-name" x="18" y="403.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 · 1207 MTP ·</tspan><tspan x="18" dy="17"> 14.9 GiB)</tspan></text>
 <rect x="225.0" y="409.5" width="221.39999999999998" height="12" rx="3" fill="#a99bff"/>
 <text class="score" x="532" y="420.5" text-anchor="end" font-size="15">90</text>
 </g>
@@ -65,27 +65,27 @@
 <text class="score" x="532" y="105.5" text-anchor="end" font-size="15">98.17</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="160.0" font-size="15"><tspan x="18" dy="0">ERNIE-5.5-Flash</tspan><tspan x="18" dy="17"> (HTR v3 · 96 GiB)</tspan></text>
+<text class="model-name" x="18" y="160.0" font-size="15"><tspan x="18" dy="0">ERNIE-5.5-Flash</tspan><tspan x="18" dy="17"> (HTR v3 · 107 GiB)</tspan></text>
 <rect x="225.0" y="157.5" width="238.497" height="12" rx="3" fill="#a99bff"/>
 <text class="score" x="532" y="168.5" text-anchor="end" font-size="15">96.95</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="214.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (RadixArk NVFP4 · Atlas</tspan><tspan x="18" dy="17"> · 92.5 GiB)</tspan></text>
+<text class="model-name" x="18" y="214.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (RadixArk NVFP4 · Atlas</tspan><tspan x="18" dy="17"> · 37.5 GiB)</tspan></text>
 <rect x="225.0" y="220.5" width="229.4934" height="12" rx="3" fill="#d7dd80"/>
 <text class="score" x="532" y="231.5" text-anchor="end" font-size="15">93.29</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="277.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (Halogen 0.22.3 HT4 ·</tspan><tspan x="18" dy="17"> 21.9 GiB)</tspan></text>
+<text class="model-name" x="18" y="277.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (Halogen 0.22.3 HT4 · 18</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
 <rect x="225.0" y="283.5" width="227.9928" height="12" rx="3" fill="#f582ae"/>
 <text class="score" x="532" y="294.5" text-anchor="end" font-size="15">92.68</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="340.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 · 1207 MTP ·</tspan><tspan x="18" dy="17"> 29.2 GiB)</tspan></text>
+<text class="model-name" x="18" y="340.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 · 1207 MTP ·</tspan><tspan x="18" dy="17"> 14.9 GiB)</tspan></text>
 <rect x="225.0" y="346.5" width="227.9928" height="12" rx="3" fill="#a99bff"/>
 <text class="score" x="532" y="357.5" text-anchor="end" font-size="15">92.68</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="403.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (CiruHaloUltra Q8_0 ·</tspan><tspan x="18" dy="17"> 105 GiB)</tspan></text>
+<text class="model-name" x="18" y="403.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (CiruHaloUltra Q8_0 · 58</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
 <rect x="225.0" y="409.5" width="223.49099999999999" height="12" rx="3" fill="#ffb86b"/>
 <text class="score" x="532" y="420.5" text-anchor="end" font-size="15">90.85</text>
 </g>
@@ -106,27 +106,27 @@
 <text class="score" x="532" y="105.5" text-anchor="end" font-size="15">100</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="160.0" font-size="15"><tspan x="18" dy="0">ERNIE-5.5-Flash</tspan><tspan x="18" dy="17"> (HTR v3 · 96 GiB)</tspan></text>
+<text class="model-name" x="18" y="160.0" font-size="15"><tspan x="18" dy="0">ERNIE-5.5-Flash</tspan><tspan x="18" dy="17"> (HTR v3 · 107 GiB)</tspan></text>
 <rect x="225.0" y="157.5" width="234.92999999999995" height="12" rx="3" fill="#a99bff"/>
 <text class="score" x="532" y="168.5" text-anchor="end" font-size="15">95.5</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="214.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 · 1207 MTP ·</tspan><tspan x="18" dy="17"> 29.2 GiB)</tspan></text>
+<text class="model-name" x="18" y="214.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 · 1207 MTP ·</tspan><tspan x="18" dy="17"> 14.9 GiB)</tspan></text>
 <rect x="225.0" y="220.5" width="222.015" height="12" rx="3" fill="#a99bff"/>
 <text class="score" x="532" y="231.5" text-anchor="end" font-size="15">90.25</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="277.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (CiruHaloUltra Q8_0 ·</tspan><tspan x="18" dy="17"> 105 GiB)</tspan></text>
+<text class="model-name" x="18" y="277.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (CiruHaloUltra Q8_0 · 58</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
 <rect x="225.0" y="283.5" width="213.40499999999997" height="12" rx="3" fill="#ffb86b"/>
 <text class="score" x="532" y="294.5" text-anchor="end" font-size="15">86.75</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="340.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (Halogen 0.22.3 HT4 ·</tspan><tspan x="18" dy="17"> 21.9 GiB)</tspan></text>
+<text class="model-name" x="18" y="340.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (Halogen 0.22.3 HT4 · 18</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
 <rect x="225.0" y="346.5" width="213.40499999999997" height="12" rx="3" fill="#f582ae"/>
 <text class="score" x="532" y="357.5" text-anchor="end" font-size="15">86.75</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="403.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (RadixArk NVFP4 · Atlas</tspan><tspan x="18" dy="17"> · 92.5 GiB)</tspan></text>
+<text class="model-name" x="18" y="403.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (RadixArk NVFP4 · Atlas</tspan><tspan x="18" dy="17"> · 37.5 GiB)</tspan></text>
 <rect x="225.0" y="409.5" width="205.40999999999997" height="12" rx="3" fill="#d7dd80"/>
 <text class="score" x="532" y="420.5" text-anchor="end" font-size="15">83.5</text>
 </g>
@@ -142,22 +142,22 @@
 <path d="M471.0 69V456" stroke="#33405a"/>
 <text x="471.0" y="474" text-anchor="middle" font-size="12" fill="#b0bdd4">100</text>
 <g class="chart-row">
-<text class="model-name" x="18" y="97.0" font-size="15"><tspan x="18" dy="0">ERNIE-5.5-Flash</tspan><tspan x="18" dy="17"> (HTR v3 · 96 GiB)</tspan></text>
+<text class="model-name" x="18" y="97.0" font-size="15"><tspan x="18" dy="0">ERNIE-5.5-Flash</tspan><tspan x="18" dy="17"> (HTR v3 · 107 GiB)</tspan></text>
 <rect x="348.0" y="94.5" width="22.754999999999995" height="12" rx="3" fill="#a99bff"/>
 <text class="score" x="532" y="105.5" text-anchor="end" font-size="15">18.5</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="151.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (CiruHaloUltra Q8_0 ·</tspan><tspan x="18" dy="17"> 105 GiB)</tspan></text>
+<text class="model-name" x="18" y="151.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (CiruHaloUltra Q8_0 · 58</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
 <rect x="309.66089999999997" y="157.5" width="38.33910000000003" height="12" rx="3" fill="#ffb86b"/>
 <text class="score" x="532" y="168.5" text-anchor="end" font-size="15">-31.17</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="214.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 · 1207 MTP ·</tspan><tspan x="18" dy="17"> 29.2 GiB)</tspan></text>
+<text class="model-name" x="18" y="214.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 · 1207 MTP ·</tspan><tspan x="18" dy="17"> 14.9 GiB)</tspan></text>
 <rect x="301.875" y="220.5" width="46.125" height="12" rx="3" fill="#a99bff"/>
 <text class="score" x="532" y="231.5" text-anchor="end" font-size="15">-37.5</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="277.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (Halogen 0.22.3 HT4 ·</tspan><tspan x="18" dy="17"> 21.9 GiB)</tspan></text>
+<text class="model-name" x="18" y="277.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (Halogen 0.22.3 HT4 · 18</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
 <rect x="299.41499999999996" y="283.5" width="48.585000000000036" height="12" rx="3" fill="#f582ae"/>
 <text class="score" x="532" y="294.5" text-anchor="end" font-size="15">-39.5</text>
 </g>
@@ -173,22 +173,22 @@
 <path d="M471.0 69V393" stroke="#33405a"/>
 <text x="471.0" y="411" text-anchor="middle" font-size="12" fill="#b0bdd4">100</text>
 <g class="chart-row">
-<text class="model-name" x="18" y="97.0" font-size="15"><tspan x="18" dy="0">ERNIE-5.5-Flash</tspan><tspan x="18" dy="17"> (HTR v3 · 96 GiB)</tspan></text>
+<text class="model-name" x="18" y="97.0" font-size="15"><tspan x="18" dy="0">ERNIE-5.5-Flash</tspan><tspan x="18" dy="17"> (HTR v3 · 107 GiB)</tspan></text>
 <rect x="225.0" y="94.5" width="206.64" height="12" rx="3" fill="#a99bff"/>
 <text class="score" x="532" y="105.5" text-anchor="end" font-size="15">84</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="151.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (CiruHaloUltra Q8_0 ·</tspan><tspan x="18" dy="17"> 105 GiB)</tspan></text>
+<text class="model-name" x="18" y="151.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (CiruHaloUltra Q8_0 · 58</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
 <rect x="225.0" y="157.5" width="179.57999999999998" height="12" rx="3" fill="#ffb86b"/>
 <text class="score" x="532" y="168.5" text-anchor="end" font-size="15">73</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="214.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 · 1207 MTP ·</tspan><tspan x="18" dy="17"> 29.2 GiB)</tspan></text>
+<text class="model-name" x="18" y="214.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 · 1207 MTP ·</tspan><tspan x="18" dy="17"> 14.9 GiB)</tspan></text>
 <rect x="225.0" y="220.5" width="169.74" height="12" rx="3" fill="#a99bff"/>
 <text class="score" x="532" y="231.5" text-anchor="end" font-size="15">69</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="277.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (Halogen 0.22.3 HT4 ·</tspan><tspan x="18" dy="17"> 21.9 GiB)</tspan></text>
+<text class="model-name" x="18" y="277.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (Halogen 0.22.3 HT4 · 18</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
 <rect x="225.0" y="283.5" width="159.89999999999998" height="12" rx="3" fill="#f582ae"/>
 <text class="score" x="532" y="294.5" text-anchor="end" font-size="15">65</text>
 </g>
@@ -204,17 +204,17 @@
 <path d="M471.0 69V393" stroke="#33405a"/>
 <text x="471.0" y="411" text-anchor="middle" font-size="12" fill="#b0bdd4">100</text>
 <g class="chart-row">
-<text class="model-name" x="18" y="97.0" font-size="15"><tspan x="18" dy="0">ERNIE-5.5-Flash</tspan><tspan x="18" dy="17"> (HTR v3 · 96 GiB)</tspan></text>
+<text class="model-name" x="18" y="97.0" font-size="15"><tspan x="18" dy="0">ERNIE-5.5-Flash</tspan><tspan x="18" dy="17"> (HTR v3 · 107 GiB)</tspan></text>
 <rect x="225.0" y="94.5" width="153.75" height="12" rx="3" fill="#a99bff"/>
 <text class="score" x="532" y="105.5" text-anchor="end" font-size="15">62.5</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="151.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (Halogen 0.22.3 HT4 ·</tspan><tspan x="18" dy="17"> 21.9 GiB)</tspan></text>
+<text class="model-name" x="18" y="151.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (Halogen 0.22.3 HT4 · 18</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
 <rect x="225.0" y="157.5" width="153.75" height="12" rx="3" fill="#f582ae"/>
 <text class="score" x="532" y="168.5" text-anchor="end" font-size="15">62.5</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="214.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 · 1207 MTP ·</tspan><tspan x="18" dy="17"> 29.2 GiB)</tspan></text>
+<text class="model-name" x="18" y="214.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 · 1207 MTP ·</tspan><tspan x="18" dy="17"> 14.9 GiB)</tspan></text>
 <rect x="225.0" y="220.5" width="153.75" height="12" rx="3" fill="#a99bff"/>
 <text class="score" x="532" y="231.5" text-anchor="end" font-size="15">62.5</text>
 </g>
@@ -224,7 +224,7 @@
 <text class="score" x="532" y="294.5" text-anchor="end" font-size="15">50</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="340.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (CiruHaloUltra Q8_0 ·</tspan><tspan x="18" dy="17"> 105 GiB)</tspan></text>
+<text class="model-name" x="18" y="340.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (CiruHaloUltra Q8_0 · 58</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
 <rect x="225.0" y="346.5" width="123.0" height="12" rx="3" fill="#ffb86b"/>
 <text class="score" x="532" y="357.5" text-anchor="end" font-size="15">50</text>
 </g>
@@ -244,22 +244,22 @@
 <path d="M800.0 69V330" stroke="#33405a"/>
 <text x="800.0" y="348" text-anchor="middle" font-size="12" fill="#b0bdd4">100</text>
 <g class="chart-row">
-<text class="model-name" x="18" y="88.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (Halogen 0.22.3 HT4 ·</tspan><tspan x="18" dy="17"> 21.9 GiB)</tspan></text>
+<text class="model-name" x="18" y="88.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (Halogen 0.22.3 HT4 · 18</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
 <rect x="280.0" y="94.5" width="411.528" height="12" rx="3" fill="#f582ae"/>
 <text class="score" x="1102" y="105.5" text-anchor="end" font-size="14">79.14 t/s · E2E 56.59 · TTFT 332ms</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="151.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (RadixArk NVFP4 · Atlas</tspan><tspan x="18" dy="17"> · 92.5 GiB)</tspan></text>
+<text class="model-name" x="18" y="151.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (RadixArk NVFP4 · Atlas</tspan><tspan x="18" dy="17"> · 37.5 GiB)</tspan></text>
 <rect x="280.0" y="157.5" width="200.30400000000003" height="12" rx="3" fill="#d7dd80"/>
 <text class="score" x="1102" y="168.5" text-anchor="end" font-size="14">38.52 t/s · E2E 10.41 · TTFT 6147ms</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="214.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 · 1207 MTP ·</tspan><tspan x="18" dy="17"> 29.2 GiB)</tspan></text>
+<text class="model-name" x="18" y="214.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (HTR-SO4 · 1207 MTP ·</tspan><tspan x="18" dy="17"> 14.9 GiB)</tspan></text>
 <rect x="280.0" y="220.5" width="183.92399999999998" height="12" rx="3" fill="#a99bff"/>
 <text class="score" x="1102" y="231.5" text-anchor="end" font-size="14">35.37 t/s · E2E 24.59 · TTFT 838ms</text>
 </g>
 <g class="chart-row">
-<text class="model-name" x="18" y="277.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (CiruHaloUltra Q8_0 ·</tspan><tspan x="18" dy="17"> 105 GiB)</tspan></text>
+<text class="model-name" x="18" y="277.5" font-size="15"><tspan x="18" dy="0">Qwen4-35B-A3B</tspan><tspan x="18" dy="17"> (CiruHaloUltra Q8_0 · 58</tspan><tspan x="18" dy="17"> GiB)</tspan></text>
 <rect x="280.0" y="283.5" width="125.16399999999999" height="12" rx="3" fill="#ffb86b"/>
 <text class="score" x="1102" y="294.5" text-anchor="end" font-size="14">24.07 t/s · E2E 19.21 · TTFT 10ms</text>
 </g>

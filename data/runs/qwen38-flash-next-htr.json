@@ -45,5 +45,6 @@
       "wall_s": 6007.5,
       "concurrency": 1
     }
-  }
+  },
+  "weight_size_gb": 86.3
 }

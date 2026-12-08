@@ -10,7 +10,7 @@
   "accelerator_class": "gpu",
   "concurrency_mode": "B=1 Solo",
   "co_resident": false,
-  "memory_gib": 96.0,
+  "memory_gib": 107.0,
   "context_len": 1048576,
   "sampling": "temp=1.0, top_p=0.95, top_k=40, pp=0.35, rp=1.05",
   "status": "complete",
@@ -71,5 +71,6 @@
         "date": "2026-12-07"
       }
     }
-  }
+  },
+  "weight_size_gb": 107.0
 }

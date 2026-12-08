@@ -46,9 +46,9 @@ def build_readme(runs: list[dict], hw: dict, svg_hash: str = "", ledger_hash: st
         "",
         "## Full Ledger — All Verified Local Model + Engine Combos",
         "",
-        "Matches the **Full Ledger** view on the [interactive dashboard](https://hawgauto.github.io/BenchStack/) — `★` marks the highest displayed score in each column (not a matched-condition winner; check Mode & Active Mem).",
+        "Matches the **Full Ledger** view on the [interactive dashboard](https://hawgauto.github.io/BenchStack/) — `★` marks the highest displayed score in each column (not a matched-condition winner; Model Mem = model + resident PLE weights only, excluding KV & PLE caches).",
         "",
-        "| Model + Quant | Engine | Accel | Mode | Active Mem | ToolEval ↑ | HumanEval+ ↑ | Hermes20 ↑ | AA-Omni ↑ | AA-LCR ↑ | TB2.1 S1 ↑ | AgentPerf ↑ |",
+        "| Model + Quant | Engine | Accel | Mode | Model Mem | ToolEval ↑ | HumanEval+ ↑ | Hermes20 ↑ | AA-Omni ↑ | AA-LCR ↑ | TB2.1 S1 ↑ | AgentPerf ↑ |",
         "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
 
@@ -124,7 +124,7 @@ def build_readme(runs: list[dict], hw: dict, svg_hash: str = "", ledger_hash: st
         "",
         "Exact same base model (`Qwen/Qwen4-35B-A3B`) evaluated with official Thinking Mode sampling (`temp=1.0, top_p=0.95, top_k=20, reasoning_effort=\"high\"`) across competing local Strix Halo engines:",
         "",
-        "| Run ID | Engine & Quant | Accel | Active Mem | ToolEval | HumanEval+ | Hermes20 | AA-Omni (600Q) | AA-LCR (100K) | TB2.1 S1 (B=1) | AgentPerf (B=1) | Notes |",
+        "| Run ID | Engine & Quant | Accel | Model Mem | ToolEval | HumanEval+ | Hermes20 | AA-Omni (600Q) | AA-LCR (100K) | TB2.1 S1 (B=1) | AgentPerf (B=1) | Notes |",
         "|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
     for r in [x for x in sorted(runs, key=sort_key) if x.get("model_family") == "Qwen4-35B-A3B"]:

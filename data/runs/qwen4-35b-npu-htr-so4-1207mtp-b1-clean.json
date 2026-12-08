@@ -297,12 +297,12 @@
   "accelerator": "NPU (XDNA2 + Zen 5, 0% GPU)",
   "accelerator_class": "npu",
   "concurrency_mode": "B=1 Solo",
-  "memory_gib": 29.2,
+  "memory_gib": 14.9,
   "context_len": 131072,
   "sampling": "Qwen4 Thinking Official: temp=1.0, top_p=0.95, top_k=20, effort=high",
   "status": "complete",
   "notes": "100% Zero-GPU XDNA2 NPU Clean B=1 Solo with brand-new 1207 calibrated MTP head (68.98% native MTP accept, 2.88 tok/step across 603 reqs) + true-SSE streaming (f46c67b): #1 Qwen4-35B HermesAgent-20 (90.25), HumanEval+ 92.68% (ties GPU Halogen 0.22.3, beats GPU CiruHaloUltra Q8_0), ToolEval 90 (+3), AA-AgentPerf 35.37 t/s out / 24.59 E2E t/s / 838ms TTFT p50 (10.5m, faster E2E than GPU CiruHaloUltra & GPU Atlas!). TB2.1 62.5% (5/8) carried from solo NPU run; AA-Omni (-37.50) & AA-LCR (69.0%) carried pending fresh Phase 2 B=1 reruns with 1207 MTP.",
   "date": "2026-12-07",
   "co_resident": false,
-  "weight_size_gb": 25.0
+  "weight_size_gb": 14.9
 }

@@ -10,7 +10,7 @@
   "accelerator_class": "npu",
   "concurrency_mode": "B=1 Solo",
   "co_resident": false,
-  "memory_gib": 2.2,
+  "memory_gib": 1.5,
   "context_len": 262144,
   "sampling": "LFM3 Official: temp=0.1, top_k=50, rep_penalty=1.1",
   "status": "queued",
@@ -22,5 +22,6 @@
     "bf16_ppl": 11.6069,
     "wikitext2_ppl": 19.6468
   },
-  "scores": {}
+  "scores": {},
+  "weight_size_gb": 1.5
 }

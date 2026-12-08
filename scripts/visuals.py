@@ -141,33 +141,11 @@ def overview_svg(runs):
 
 
 def model_size_rank(run):
-    """Descending sort key by model+PLE weight size (not runtime KV pool carve-out)."""
-    if run.get('weight_size_gb') is not None:
-        return (-float(run['weight_size_gb']), run['model_name'], run['run_id'])
-    name = (run.get('model_name') or '').lower()
-    fam = (run.get('model_family') or '').lower()
-    quant = (run.get('quantization') or '').lower()
-    # Explicit approximate weight+PLE size in GB (largest -> smallest)
-    if 'ernie-5.5' in fam or 'ernie-5.5' in name:
-        gb = 85.0
-    elif 'qwen3.8-flash-next' in fam or 'flash-next' in name:
-        gb = 72.0
-    elif 'qwen4-35b' in fam or 'qwen4-35b' in name:
-        if 'ciruhalo' in name or 'q8_0' in quant:
-            gb = 48.0
-        elif 'radixark' in name or 'atlas' in name or 'nvfp4' in quant:
-            gb = 44.0
-        elif 'so4' in name or 'so4' in quant:
-            gb = 25.0
-        elif 'halogen' in name or 'ht4' in quant:
-            gb = 20.5
-        else:
-            gb = 30.0
-    elif 'lfm3-1.7b' in fam or 'lfm3-1.7b' in name:
-        gb = 1.61
-    else:
-        gb = float(run.get('memory_gib') or 0.0)
-    return (-gb, run['model_name'], run['run_id'])
+    """Descending sort key by model + resident PLE weight footprint (memory_gib)."""
+    val = run.get('memory_gib')
+    if val is None:
+        val = run.get('weight_size_gb')
+    return (-(float(val) if val is not None else -1.0), run['model_name'], run['run_id'])
 
 def ledger_svg(runs):
     """Dark-theme Full Ledger SVG card matching the interactive dashboard's Full Ledger mode."""
@@ -267,7 +245,7 @@ def ledger_svg(runs):
         f'<text x="{c_engine}" y="{hy}" font-size="11.5" font-weight="700" fill="#8fa3c0" letter-spacing="0.8">ENGINE</text>',
         f'<text x="{c_accel}" y="{hy}" font-size="11.5" font-weight="700" fill="#8fa3c0" letter-spacing="0.8">ACCEL</text>',
         f'<text x="{c_mode}" y="{hy}" font-size="11.5" font-weight="700" fill="#8fa3c0" letter-spacing="0.8">MODE</text>',
-        f'<text x="{c_mem}" y="{hy}" text-anchor="end" font-size="11.5" font-weight="700" fill="#8fa3c0" letter-spacing="0.8">ACTIVE MEM</text>',
+        f'<text x="{c_mem}" y="{hy}" text-anchor="end" font-size="11.5" font-weight="700" fill="#8fa3c0" letter-spacing="0.8">MODEL MEM</text>',
     ]
     for (key, label, _), sx in zip(metrics, score_xs):
         out.append(f'<text x="{sx}" y="{hy}" text-anchor="end" font-size="11.5" font-weight="700" fill="#8fa3c0" letter-spacing="0.6">{label} \u2191</text>')
@@ -621,9 +599,9 @@ function renderTradeoff(rows, key, meta) {
  let cfg;
  if (curPlot === 'size_quality') {
    cfg = {
-     title: `Active Memory vs ${meta.name}`,
+     title: `Model + PLE Mem vs ${meta.name}`,
      copy: `Size vs Quality for ${meta.name}: upper-left is better (higher score in less active memory).`,
-     xLabel: 'Active Memory (GiB) · smaller ←',
+     xLabel: 'Model + PLE Mem (GiB) · smaller ←',
      yLabel: `${meta.name} (${scoreUnit}) · higher ↑`,
      xUnit: 'GiB', yUnit: scoreUnit,
      xLower: true, yHigher: true,
@@ -645,9 +623,9 @@ function renderTradeoff(rows, key, meta) {
    };
  } else {
    cfg = {
-     title: `Active Memory vs ${meta.name} Wall Time`,
+     title: `Model + PLE Mem vs ${meta.name} Wall Time`,
      copy: `Speed vs Size for ${meta.name}: lower-left is better (smaller footprint and faster suite completion).`,
-     xLabel: 'Active Memory (GiB) · smaller ←',
+     xLabel: 'Model + PLE Mem (GiB) · smaller ←',
      yLabel: 'Suite Wall Time (min) · faster ↓',
      xUnit: 'GiB', yUnit: 'min',
      xLower: true, yHigher: false,
@@ -821,7 +799,7 @@ function renderTradeoff(rows, key, meta) {
        <span class="pareto-pill ${onFront ? 'on' : 'off'}">${onFront ? '★ Pareto Optimal' : 'Dominated'}</span>
      </div>
      <div class="kv-grid">
-       <div class="kv-box"><span>Active Memory</span><strong>${esc(fmtMem(r.memory_gib))}</strong></div>
+       <div class="kv-box"><span>Model + PLE Mem</span><strong>${esc(fmtMem(r.memory_gib))}</strong></div>
        <div class="kv-box"><span>${esc(meta.name)}</span><strong>${r.scores?.[key]?.score != null ? esc(r.scores[key].score) + (meta.unit === '%' ? '%' : '') : '—'}</strong></div>
        <div class="kv-box"><span>Suite Wall Time</span><strong>${esc(fmtMin(r.scores?.[key]?.wall_s))}</strong></div>
        <div class="kv-box"><span>Mode · Context</span><strong>${esc(r.accelerator_class.toUpperCase())} · ${esc(fmtCtx(r.context_len))}</strong></div>
@@ -935,7 +913,7 @@ function renderInteractiveTable(rows) {
      thead.innerHTML = `<tr>
        <th data-sort="model_name">Model + Quant</th>
        <th data-sort="accelerator_class">Accel &amp; Mode</th>
-       <th class="num" data-sort="memory_gib">Active Mem</th>
+       <th class="num" data-sort="memory_gib">Model Mem</th>
        <th class="num" data-sort="context_len">Context</th>
        <th class="num" data-sort="_cov">Suites</th>
        <th class="num" data-sort="${esc(key)}">${esc(meta.name)} ↑</th>
@@ -990,7 +968,7 @@ function renderInteractiveTable(rows) {
      <th data-sort="engine">Engine</th>
      <th data-sort="accelerator_class">Accel</th>
      <th data-sort="concurrency_mode">Mode</th>
-     <th class="num" data-sort="memory_gib">Active Mem</th>
+     <th class="num" data-sort="memory_gib">Model Mem</th>
      <th class="num" data-sort="tooleval">ToolEval ↑</th>
      <th class="num" data-sort="humaneval_plus">HumanEval+ ↑</th>
      <th class="num" data-sort="hermes20">Hermes20 ↑</th>
