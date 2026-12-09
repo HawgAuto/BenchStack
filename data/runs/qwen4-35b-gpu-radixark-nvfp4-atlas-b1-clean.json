@@ -243,6 +243,13 @@
       "wall_s": 14623.9,
       "concurrency": 1,
       "judge": "AGY-native"
+    },
+    "aa_lcr": {
+      "score": 83.0,
+      "raw": "83/100",
+      "wall_s": 9707.3,
+      "concurrency": 1,
+      "judge": "AGY-native"
     }
   },
   "model_name": "Qwen4-35B-A3B (RadixArk NVFP4 \u00b7 Atlas)",
