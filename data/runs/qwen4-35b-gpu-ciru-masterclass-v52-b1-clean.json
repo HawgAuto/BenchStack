@@ -280,10 +280,10 @@
       }
     },
     "aa_omniscience": {
-      "score": 8.33,
-      "accuracy_pct": 22.83,
-      "hallucination_pct": 18.79,
-      "abstained": 363,
+      "score": 2.83,
+      "accuracy_pct": 19.83,
+      "hallucination_pct": 21.21,
+      "abstained": 369,
       "total": 600,
       "wall_s": 5629.0,
       "concurrency": 1,

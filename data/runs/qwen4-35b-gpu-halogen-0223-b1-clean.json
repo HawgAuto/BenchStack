@@ -283,21 +283,21 @@
       "raw": "E2E 56.59 t/s \u00b7 TTFT p50 332ms \u00b7 168/168 turns \u00b7 recorded"
     },
     "aa_omniscience": {
-      "score": -39.5,
-      "accuracy_pct": 7.5,
-      "hallucination_pct": 50.81,
-      "abstained": 273,
+      "score": 2.0,
+      "accuracy_pct": 22.67,
+      "hallucination_pct": 26.72,
+      "abstained": 327,
       "total": 600,
       "wall_s": 3547.4,
       "concurrency": 8,
-      "judge": "gemini-4-hydrogen"
+      "judge": "AGY-native"
     },
     "aa_lcr": {
-      "score": 65.0,
-      "raw": "65/100",
+      "score": 73.0,
+      "raw": "73/100",
       "wall_s": 2682.4,
       "concurrency": 4,
-      "judge": "gemini-4-hydrogen"
+      "judge": "AGY-native"
     },
     "tb21_s01": {
       "score": 62.5,

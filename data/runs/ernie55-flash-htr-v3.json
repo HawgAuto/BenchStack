@@ -38,15 +38,15 @@
       "concurrency": 1
     },
     "aa_omniscience": {
-      "score": 18.5,
-      "accuracy_pct": 41.17,
-      "hallucination_pct": 38.53,
-      "abstained": 184,
+      "score": 16.17,
+      "accuracy_pct": 43.67,
+      "hallucination_pct": 48.82,
+      "abstained": 167,
       "total": 600,
-      "judge": "gpt-4.1-mini",
-      "v11_300q_idx": -0.67,
       "wall_s": 5744.4,
-      "concurrency": 1
+      "concurrency": 1,
+      "judge": "AGY-native",
+      "v11_300q_idx": -0.67
     },
     "aa_lcr": {
       "score": 84.0,
