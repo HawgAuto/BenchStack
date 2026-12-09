@@ -233,6 +233,16 @@
         "version": 1,
         "wall_duration_ms": 1753474.899414985
       }
+    },
+    "aa_omniscience": {
+      "score": 3.83,
+      "accuracy_pct": 19.83,
+      "hallucination_pct": 19.96,
+      "abstained": 381,
+      "total": 600,
+      "wall_s": 14623.9,
+      "concurrency": 1,
+      "judge": "AGY-native"
     }
   },
   "model_name": "Qwen4-35B-A3B (RadixArk NVFP4 \u00b7 Atlas)",
