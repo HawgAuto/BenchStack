@@ -162,15 +162,15 @@ for (const plot of ['size_quality', 'speed_quality', 'speed_size']) {
 }
 
 // 2. Verify exact Pareto frontier on Size vs Quality for AA-LCR:
-//    HTR-SO4 (14.9G, 81%) and CiruHaloUltra (58G, 84%) are Pareto-optimal;
-//    Halogen HT4 (18G, 73%), Ciru MASTERCLASS (39.7G, 75%), and ERNIE-5.5 (107G, 84%) are dominated.
+//    HTR-SO4 (14.9G, 81%), CiruHaloUltra (58G, 84%), and ERNIE-5.5 (107G, 85%) are Pareto-optimal;
+//    Halogen HT4 (18G, 73%) and Ciru MASTERCLASS (39.7G, 75%) are dominated.
 curPlot = 'size_quality'; logX = false; showPareto = true; curFilter = 'all'; chartSelect.value = 'aa_lcr'; render();
 const lcrSvg = node('tradeoffPlot').innerHTML;
 assert(lcrSvg.includes('data-run="qwen4-35b-npu-htr-so4-1207mtp-b1-clean" data-x="14.9" data-y="81" data-pareto="1"'), 'SO4 should be Pareto on AA-LCR');
 assert(lcrSvg.includes('data-run="qwen4-35b-gpu-ciruhaloultra-b1-clean" data-x="58" data-y="84" data-pareto="1"'), 'CiruHaloUltra should be Pareto on AA-LCR');
+assert(lcrSvg.includes('data-run="ernie55-flash-htr-v3" data-x="107" data-y="85" data-pareto="1"'), 'ERNIE should be Pareto on AA-LCR');
 assert(lcrSvg.includes('data-run="qwen4-35b-gpu-halogen-0223-b1-clean" data-x="18" data-y="73" data-pareto="0"'), 'Halogen should be dominated on AA-LCR');
 assert(lcrSvg.includes('data-run="qwen4-35b-gpu-ciru-masterclass-v52-b1-clean" data-x="39.7" data-y="75" data-pareto="0"'), 'MASTERCLASS should be dominated on AA-LCR');
-assert(lcrSvg.includes('data-run="ernie55-flash-htr-v3" data-x="107" data-y="84" data-pareto="0"'), 'ERNIE should be dominated on AA-LCR by 58G CiruHaloUltra');
 assert(lcrSvg.includes('class="pareto-line"'), 'Pareto frontier line missing');
 
 // 2b. Verify ERNIE appears on ALL 3 tradeoff plots & both bar charts for AA-Omniscience & AA-LCR, and suite pills switch suites cleanly

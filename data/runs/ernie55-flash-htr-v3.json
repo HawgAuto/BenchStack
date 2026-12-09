@@ -49,11 +49,11 @@
       "v11_300q_idx": -0.67
     },
     "aa_lcr": {
-      "score": 84.0,
-      "raw": "84/100",
-      "judge": "AGY-native",
+      "score": 85.0,
+      "raw": "85/100",
+      "wall_s": 10881.1,
       "concurrency": 1,
-      "wall_s": 10881.1
+      "judge": "AGY-native"
     },
     "tb21_s01": {
       "score": 62.5,
