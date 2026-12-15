@@ -263,6 +263,16 @@
       "out_tokens": 174082,
       "wall_s": 2076.75,
       "concurrency": 1
+    },
+    "aa_omniscience": {
+      "score": -18.67,
+      "accuracy_pct": 33.83,
+      "hallucination_pct": 79.35,
+      "abstained": 71,
+      "total": 600,
+      "wall_s": 11835.69,
+      "concurrency": 8,
+      "judge": "AGY-native"
     }
   },
   "model_name": "DeepSeek-V4.1-Flash-1214 (Maya-XS)",
