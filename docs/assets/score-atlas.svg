@@ -218,8 +218,8 @@
 </g>
 <g class="chart-row">
 <text class="model-name" x="18" y="538.0" font-size="15"><tspan x="18" dy="0">DeepSeek-V4.1-Flash-1214</tspan><tspan x="18" dy="17"> (Maya-XS · 121.6 GiB)</tspan></text>
-<rect x="325.03589999999997" y="535.5" width="22.96410000000003" height="12" rx="3" fill="#a99bff"/>
-<text class="score" x="532" y="546.5" text-anchor="end" font-size="15">-18.67</text>
+<rect x="330.16499999999996" y="535.5" width="17.835000000000036" height="12" rx="3" fill="#a99bff"/>
+<text class="score" x="532" y="546.5" text-anchor="end" font-size="15">-14.5</text>
 </g>
 </g>
 <g data-metric="aa_lcr" transform="translate(40 1483)">
