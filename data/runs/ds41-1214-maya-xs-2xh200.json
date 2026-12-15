@@ -256,6 +256,13 @@
         "version": 1,
         "wall_duration_ms": 260063.50933294743
       }
+    },
+    "humaneval_plus": {
+      "score": 98.17,
+      "raw": "161/164",
+      "out_tokens": 174082,
+      "wall_s": 2076.75,
+      "concurrency": 1
     }
   },
   "model_name": "DeepSeek-V4.1-Flash-1214 (Maya-XS)",
