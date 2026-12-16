@@ -285,6 +285,13 @@
       "wall_s": 8355.4,
       "concurrency": 4,
       "judge": "AGY-native"
+    },
+    "tb21_s01": {
+      "score": 87.5,
+      "raw": "7/8",
+      "scored": 8,
+      "wall_s": 5539.5,
+      "concurrency": 1
     }
   },
   "model_name": "DeepSeek-V4.1-Flash-1214 (Maya-XS)",
@@ -297,8 +304,8 @@
   "memory_gib": 121.6,
   "context_len": 262144,
   "sampling": "temp=1.0, top_p=0.95",
-  "status": "in_progress",
-  "notes": "Cloud benchmark on RunPod 2x NVIDIA H200 SXM (282 GB VRAM, 262K ctx, DSpark drafter, temp=1.0 top_p=0.95). AA-Omni 600 (-14.50 OI, 33.83% acc, 101 abstained) & AA-LCR 100 (36.0%) graded via AGY-native; 35/100 AA-LCR 100K-ctx questions hit 1.6-bit thinking-loop degeneration (re-verified at 32K max_tokens). TB2.1 S1 in progress.",
+  "status": "complete",
+  "notes": "Complete 7/7 cloud benchmark on RunPod 2x NVIDIA H200 SXM (282 GB VRAM, 262K ctx, DSpark-2b drafter, temp=1.0 top_p=0.95). AgentPerf (54.22 t/s, E2E 59.55 t/s), ToolEval (91), HumanEval+ (98.17%), and TB2.1 S1 (7/8 = 87.5%, new BenchStack record) ran at B=1; Hermes20 (89.75), AA-Omni 600 (-14.50 OI, 33.83% acc, 101 abstained, audited verbatim Example-4 AGY-native), and AA-LCR 100 (36.0%, AGY-native; 35/100 100K-ctx questions hit 1.6-bit thinking-loop degeneration) ran batched on Maya --parallel 8.",
   "date": "2026-12-15",
   "co_resident": false
 }
