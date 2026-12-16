@@ -278,6 +278,13 @@
       "raw": "1795/2000",
       "wall_s": 333.43,
       "concurrency": 4
+    },
+    "aa_lcr": {
+      "score": 36.0,
+      "raw": "36/100",
+      "wall_s": 8355.4,
+      "concurrency": 4,
+      "judge": "AGY-native"
     }
   },
   "model_name": "DeepSeek-V4.1-Flash-1214 (Maya-XS)",
@@ -291,7 +298,7 @@
   "context_len": 262144,
   "sampling": "temp=1.0, top_p=0.95",
   "status": "in_progress",
-  "notes": "Cloud benchmark on RunPod 2x NVIDIA H200 SXM (282 GB VRAM, 262K ctx, DSpark drafter). Live in-progress run.",
+  "notes": "Cloud benchmark on RunPod 2x NVIDIA H200 SXM (282 GB VRAM, 262K ctx, DSpark drafter, temp=1.0 top_p=0.95). AA-Omni 600 (-14.50 OI, 33.83% acc, 101 abstained) & AA-LCR 100 (36.0%) graded via AGY-native; 35/100 AA-LCR 100K-ctx questions hit 1.6-bit thinking-loop degeneration (re-verified at 32K max_tokens). TB2.1 S1 in progress.",
   "date": "2026-12-15",
   "co_resident": false
 }
