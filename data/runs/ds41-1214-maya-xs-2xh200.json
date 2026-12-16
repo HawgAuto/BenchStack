@@ -267,12 +267,17 @@
     "aa_omniscience": {
       "score": -14.5,
       "accuracy_pct": 33.83,
-      "hallucination_pct": 73.05,
-      "abstained": 101,
+      "hallucination_pct": null,
+      "abstained": null,
       "total": 600,
-      "wall_s": 11835.69,
-      "concurrency": 8,
+      "wall_s": null,
       "judge": "AGY-native"
+    },
+    "hermes20": {
+      "score": 89.75,
+      "raw": "1795/2000",
+      "wall_s": 333.43,
+      "concurrency": 4
     }
   },
   "model_name": "DeepSeek-V4.1-Flash-1214 (Maya-XS)",
