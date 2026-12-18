@@ -35,6 +35,14 @@
       "total": 600,
       "wall_s": 5784.9,
       "judge": "AGY-native"
+    },
+    "aa_lcr": {
+      "score": 82.0,
+      "raw": "82/100",
+      "wall_s": 1932.4,
+      "concurrency": 8,
+      "judge": "AGY-native",
+      "loops": 1
     }
   },
   "ablations": {
@@ -47,5 +55,5 @@
       "sampling": "thinking=OFF, temp=1.0, top_p=0.95"
     }
   },
-  "notes": "Public hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1 v1 (1.55 bpw, mean KL 0.1574, median KL 0.00408, Top-1 90.73%) served natively packed on SGLang 1.0 (56.7 GB VRAM/GPU on 2x RTX PRO 6000 Blackwell + CPU-pinned lm4 Engram, 14.18M KV pool, up to 393 tok/s batched decode). Official DeepSeek-V4.1 sampling (temp=1.0, top_p=1.0, thinking=ON effort=high, uncapped): ToolEval 91 (125/138; non-thinking ablation 93 = 129/138), HumanEval+ 93.29% (153/164 on raw upstream evalplus/humanevalplus incl. broken HE/32 harness & EvalPlus edge traps; only 2/164 genuine model fails vs repaired164; non-thinking ablation 92.07% = 151/164), AA-Omniscience 600 -16.33 OI (36.17% acc = 217/600 beating Maya-XS 33.83%, 315 incorrect, 5 partial, 63 abstained, audited verbatim Example-4 AGY-native). AA-LCR 100 and TB2.1 Shard 1 (4/4 completed so far, 4 retries pending) in progress."
+  "notes": "Public hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1 v1 (1.55 bpw, mean KL 0.1574, median KL 0.00408, Top-1 90.73%) served natively packed on SGLang 1.0 (56.7 GB VRAM/GPU on 2x RTX PRO 6000 Blackwell + CPU-pinned lm4 Engram, 14.18M KV pool, up to 393 tok/s batched decode). Official DeepSeek-V4.1 sampling (temp=1.0, top_p=1.0, thinking=ON effort=high, uncapped): ToolEval 91 (125/138; non-thinking ablation 93 = 129/138), HumanEval+ 93.29% (153/164 on raw upstream evalplus/humanevalplus incl. broken HE/32 harness & EvalPlus edge traps; only 2/164 genuine model fails vs repaired164; non-thinking ablation 92.07% = 151/164), AA-Omniscience 600 -16.33 OI (36.17% acc = 217/600 beating Maya-XS 33.83%, 315 incorrect, 5 partial, 63 abstained, audited verbatim Example-4 AGY-native), AA-LCR 100 82.0% (82/100, only 1 loop vs Maya-XS 36/100 w/ 35 loops, 1932.4s across 30 ~100K-tok doc packs, AGY-native). TB2.1 Shard 1 (5/7 completed so far, 1 final container running) in progress."
 }
