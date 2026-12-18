@@ -44,7 +44,16 @@
       "wall_s": 5659.9,
       "concurrency": 4,
       "notes": "4/8 passed in wave 1 (bn-fit-modify, break-filter-js-from-html, build-pmars, build-pov-ray); 4 failed/timed-out tasks retried uncontested (--timeout-multiplier 2.0): build-cython-ext PASSED (1.0), cancel-async-tasks clean fail (0.0), adaptive-rejection-sampler & caffe-cifar-10 AgentTimeoutError (0.0; caffe-cifar-10 stalled on slow cs.toronto.edu CIFAR-10 download)."
+    },
+    "humaneval_plus": {
+      "score": 95.12,
+      "raw": "156/164",
+      "out_tokens": 99801,
+      "wall_s": 685.2,
+      "concurrency": 24,
+      "suite_version": "local-humaneval-plus-repaired164-v2",
+      "questions_sha256": "88b19a543ae5e499c85fdfc7b79ff2db960015c0465848266a797a40236e8524"
     }
   },
-  "notes": "Public hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1 v1 (1.55 bpw, mean KL 0.1574, median KL 0.00408, Top-1 90.73%) served natively packed on SGLang 1.0 (56.7 GB VRAM/GPU on 2x RTX PRO 6000 Blackwell + CPU-pinned lm4 Engram, 14.18M KV pool, up to 393 tok/s batched decode). Official DeepSeek-V4.1 sampling (temp=1.0, top_p=1.0, thinking=ON effort=high, uncapped). Completed 4 BenchStack-aligned suites: ToolEval 91 (125/138; non-thinking ablation 93 = 129/138), AA-Omniscience 600 -16.33 OI (36.17% acc = 217/600 beating Maya-XS 33.83%, 315 incorrect, 5 partial, 63 abstained, audited verbatim Example-4 AGY-native), AA-LCR 100 82.0% (82/100, only 1 loop vs Maya-XS 36/100 w/ 35 loops, 1932.4s across 30 ~100K-tok doc packs, AGY-native), TB2.1 Shard 1 62.5% (5/8: bn-fit-modify, break-filter-js-from-html, build-pmars, build-pov-ray, build-cython-ext). HumanEval+ repaired164 pending local harness restoration."
+  "notes": "Public hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1 v1 (1.55 bpw, mean KL 0.1574, median KL 0.00408, Top-1 90.73%) served natively packed on SGLang 1.0 (56.7 GB VRAM/GPU on 2x RTX PRO 6000 Blackwell + CPU-pinned lm4 Engram, 14.18M KV pool, up to 393 tok/s batched decode). Official DeepSeek-V4.1 sampling (temp=1.0, top_p=1.0, thinking=ON effort=high, uncapped). Completed 5 BenchStack-aligned suites: ToolEval 91 (125/138; non-thinking ablation 93 = 129/138), HumanEval+ 95.12% (156/164 on CPU-qualified local-humaneval-plus-repaired164-v2, sha256 88b19a54..., 685.2s, c=24; 4/5 repaired tasks pass, 6 genuine assertion fails + 2 wall-guard stalls on HE/32 & HE/145), AA-Omniscience 600 -16.33 OI (36.17% acc = 217/600 beating Maya-XS 33.83%, 315 incorrect, 5 partial, 63 abstained, audited verbatim Example-4 AGY-native), AA-LCR 100 82.0% (82/100, only 1 loop vs Maya-XS 36/100 w/ 35 loops, 1932.4s across 30 ~100K-tok doc packs, AGY-native), TB2.1 Shard 1 62.5% (5/8: bn-fit-modify, break-filter-js-from-html, build-pmars, build-pov-ray, build-cython-ext)."
 }
