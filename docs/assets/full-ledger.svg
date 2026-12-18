@@ -74,10 +74,7 @@
 <text x="854" y="289" text-anchor="end" font-size="10.5" fill="#8fa3c0">125/138 · 5.7m</text>
 <rect x="776" y="297" width="78" height="4" rx="2" fill="#1c2a42"/>
 <rect x="776" y="297" width="71.0" height="4" rx="2" fill="#49dfbd"/>
-<text x="956" y="272" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">93.29%</text>
-<text x="956" y="289" text-anchor="end" font-size="10.5" fill="#8fa3c0">153/164 · 21.6m</text>
-<rect x="878" y="297" width="78" height="4" rx="2" fill="#1c2a42"/>
-<rect x="878" y="297" width="72.8" height="4" rx="2" fill="#49dfbd"/>
+<text x="956" y="279" text-anchor="end" font-size="14" fill="#4f607d">—</text>
 <text x="1054" y="279" text-anchor="end" font-size="14" fill="#4f607d">—</text>
 <text x="1152" y="272" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">-16.33</text>
 <text x="1152" y="289" text-anchor="end" font-size="10.5" fill="#8fa3c0">36.17% / 82.25%</text>

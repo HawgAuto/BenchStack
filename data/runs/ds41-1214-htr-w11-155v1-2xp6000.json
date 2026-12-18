@@ -20,13 +20,6 @@
       "wall_s": 339.0,
       "concurrency": 16
     },
-    "humaneval_plus": {
-      "score": 93.29,
-      "raw": "153/164",
-      "out_tokens": 147474,
-      "wall_s": 1295.35,
-      "concurrency": 24
-    },
     "aa_omniscience": {
       "score": -16.33,
       "accuracy_pct": 36.17,
@@ -53,15 +46,5 @@
       "notes": "4/8 passed in wave 1 (bn-fit-modify, break-filter-js-from-html, build-pmars, build-pov-ray); 4 failed/timed-out tasks retried uncontested (--timeout-multiplier 2.0): build-cython-ext PASSED (1.0), cancel-async-tasks clean fail (0.0), adaptive-rejection-sampler & caffe-cifar-10 AgentTimeoutError (0.0; caffe-cifar-10 stalled on slow cs.toronto.edu CIFAR-10 download)."
     }
   },
-  "ablations": {
-    "humaneval_plus_nothink": {
-      "score": 92.07,
-      "raw": "151/164",
-      "out_tokens": 33840,
-      "wall_s": 172.67,
-      "concurrency": 24,
-      "sampling": "thinking=OFF, temp=1.0, top_p=0.95"
-    }
-  },
-  "notes": "Public hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1 v1 (1.55 bpw, mean KL 0.1574, median KL 0.00408, Top-1 90.73%) served natively packed on SGLang 1.0 (56.7 GB VRAM/GPU on 2x RTX PRO 6000 Blackwell + CPU-pinned lm4 Engram, 14.18M KV pool, up to 393 tok/s batched decode). Official DeepSeek-V4.1 sampling (temp=1.0, top_p=1.0, thinking=ON effort=high, uncapped). Completed 5 suites: ToolEval 91 (125/138; non-thinking ablation 93 = 129/138), HumanEval+ 93.29% (153/164 on raw upstream evalplus/humanevalplus incl. broken HE/32 harness & EvalPlus edge traps; only 2/164 genuine model fails vs repaired164; non-thinking ablation 92.07% = 151/164), AA-Omniscience 600 -16.33 OI (36.17% acc = 217/600 beating Maya-XS 33.83%, 315 incorrect, 5 partial, 63 abstained, audited verbatim Example-4 AGY-native), AA-LCR 100 82.0% (82/100, only 1 loop vs Maya-XS 36/100 w/ 35 loops, 1932.4s across 30 ~100K-tok doc packs, AGY-native), TB2.1 Shard 1 62.5% (5/8: bn-fit-modify, break-filter-js-from-html, build-pmars, build-pov-ray, build-cython-ext)."
+  "notes": "Public hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1 v1 (1.55 bpw, mean KL 0.1574, median KL 0.00408, Top-1 90.73%) served natively packed on SGLang 1.0 (56.7 GB VRAM/GPU on 2x RTX PRO 6000 Blackwell + CPU-pinned lm4 Engram, 14.18M KV pool, up to 393 tok/s batched decode). Official DeepSeek-V4.1 sampling (temp=1.0, top_p=1.0, thinking=ON effort=high, uncapped). Completed 4 BenchStack-aligned suites: ToolEval 91 (125/138; non-thinking ablation 93 = 129/138), AA-Omniscience 600 -16.33 OI (36.17% acc = 217/600 beating Maya-XS 33.83%, 315 incorrect, 5 partial, 63 abstained, audited verbatim Example-4 AGY-native), AA-LCR 100 82.0% (82/100, only 1 loop vs Maya-XS 36/100 w/ 35 loops, 1932.4s across 30 ~100K-tok doc packs, AGY-native), TB2.1 Shard 1 62.5% (5/8: bn-fit-modify, break-filter-js-from-html, build-pmars, build-pov-ray, build-cython-ext). HumanEval+ repaired164 pending local harness restoration."
 }
