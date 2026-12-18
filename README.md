@@ -3,7 +3,7 @@
 > **Reproducible local model + engine + accelerator benchmarks on AMD Strix Halo (`gfx1151` GPU + `XDNA2` Zero-GPU NPU) & CUDA workstations.**
 > *Auto-generated from [`data/runs/`](data/runs/) · Latest run `2026-12-18` · [Open the interactive dashboard](https://hawgauto.github.io/BenchStack/)*
 
-![BenchStack Full Ledger](docs/assets/full-ledger.svg?v=5f21982d)
+![BenchStack Full Ledger](docs/assets/full-ledger.svg?v=6eccfbb7)
 
 ## Full Ledger — All Verified Local Model + Engine Combos
 
@@ -12,7 +12,7 @@ Matches the **Full Ledger** view on the [interactive dashboard](https://hawgauto
 | Model + Quant | Engine | Accel | Mode | Model Mem | ToolEval ↑ | HumanEval+ ↑ | Hermes20 ↑ | AA-Omni ↑ | AA-LCR ↑ | TB2.1 S1 ↑ | AgentPerf ↑ |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | **DeepSeek-V4.1-Flash-1214 (Maya-XS)**<br><sub>Maya-XS (~1.6b experts, Q6_K Engram, DSpark-2b)</sub> | Project Maya v1.2.18 (maya-ds4)<br><sub>2026-12-15 · complete</sub> | 🔴 GPU | B=1 Solo | 121.6 GiB | **91**<br><sub>126/138 (91.3%) · 8.0m</sub> | ★ **98.17%**<br><sub>161/164 · 34.6m</sub> | **89.75**<br><sub>1795/2000 · 5.6m</sub> | **-14.5** | **36%**<br><sub>36/100 · 139.3m</sub> | ★ **87.5%**<br><sub>7/8 · 92.3m</sub> | **54.22 t/s**<br><sub>E2E 59.55 t/s · TTFT p50 21ms · 168/168 turns · recorded · 4.3m</sub> |
-| **DeepSeek-V4.1-Flash-1214 (HTR-W1.1 1.55bpw v1)**<br><sub>HTR-W1.1 rdna24 (~1.55 bpw routed MoE, K4/K5 dense/head, lm4 Engram)</sub> | SGLang 1.0 + HTR-W1.1 Native Packed CUDA MoE<br><sub>2026-12-18 · in_progress</sub> | 🔴 GPU | Batched (c=16-24) | 107.6 GiB | **91**<br><sub>125/138 (90.6%) · 5.7m</sub> | **93.29%**<br><sub>153/164 · 21.6m</sub> | — | **-16.33**<br><sub>36.17% acc / 82.25% hall · 96.4m</sub> | **82%**<br><sub>82/100 · 32.2m</sub> | — | — |
+| **DeepSeek-V4.1-Flash-1214 (HTR-W1.1 1.55bpw v1)**<br><sub>HTR-W1.1 rdna24 (~1.55 bpw routed MoE, K4/K5 dense/head, lm4 Engram)</sub> | SGLang 1.0 + HTR-W1.1 Native Packed CUDA MoE<br><sub>2026-12-18 · partial</sub> | 🔴 GPU | Batched (c=16-24) | 107.6 GiB | **91**<br><sub>125/138 (90.6%) · 5.7m</sub> | **93.29%**<br><sub>153/164 · 21.6m</sub> | — | **-16.33**<br><sub>36.17% acc / 82.25% hall · 96.4m</sub> | **82%**<br><sub>82/100 · 32.2m</sub> | **62.5%**<br><sub>5/8 · 94.3m</sub> | — |
 | **ERNIE-5.5-Flash (HTR v3)**<br><sub>HTR v3 + 1M NVFP4 KV + DSpark-5</sub> | vLLM-HTR v0.3.0 / v0.3.1<br><sub>2026-12-01 · complete</sub> | 🔴 GPU | B=1 Solo | 107 GiB | ★ **94**<br><sub>130/138 (94.20%) · 21.3m</sub> | **96.95%**<br><sub>159/164 · 58.4m</sub> | **95.5**<br><sub>1910/2000 · 13.6m</sub> | ★ **16.17**<br><sub>43.67% acc / 48.82% hall · 95.7m</sub> | ★ **85%**<br><sub>85/100 · 181.4m</sub> | **62.5%**<br><sub>5/8 · 105.0m</sub> | **38.75 t/s**<br><sub>E2E 16.58 t/s · TTFT p50 2368ms · 168/168 turns · recorded · 15.0m</sub> |
 | **Qwen3.8-Flash-Next (HTR v0.2.5)**<br><sub>HTR 5-Core + MTP-3</sub> | vLLM-HTR v0.2.0 / v0.2.5<br><sub>2026-11-24 · partial</sub> | 🔴 GPU | B=1 Solo | 86.3 GiB | **92**<br><sub>127/138 (92.03%) · 26.1m</sub> | ★ **98.17%**<br><sub>161/164 · 100.1m</sub> | ★ **100**<br><sub>2000/2000 · 14.7m</sub> | — | — | **50%**<br><sub>4/8 · 215.3m</sub> | — |
 | **Qwen4-35B-A3B (CiruHaloUltra Q8_0)**<br><sub>Q8_0 weights & PLE + BF16 mHC + MTP-3</sub> | hrx-loom 0.3.0 (fixed pool)<br><sub>2026-12-07 · complete</sub> | 🔴 GPU | B=1 Solo | 58 GiB | **92**<br><sub>125/138 (90.58%) · 10.8m</sub> | **93.9%**<br><sub>154/164 · 39.8m</sub> | **86.75**<br><sub>1735/2000 · 9.7m</sub> | **2.33**<br><sub>19.33% acc / 21.07% hall · 73.3m</sub> | **84%**<br><sub>84/100 · 110.8m</sub> | **50%**<br><sub>4/8 · 225.8m</sub> | **24.07 t/s**<br><sub>E2E 19.21 t/s · TTFT p50 10ms · 168/168 turns · recorded · 15.1m</sub> |
@@ -27,7 +27,7 @@ Matches the **Full Ledger** view on the [interactive dashboard](https://hawgauto
 <details>
 <summary><strong>View Ranked Bar-Chart Score Atlas (per-suite charts)</strong></summary>
 
-![BenchStack benchmark score atlas](docs/assets/score-atlas.svg?v=9446131a)
+![BenchStack benchmark score atlas](docs/assets/score-atlas.svg?v=f6c9fbb2)
 
 Each benchmark lists the highest score first, with the model and configuration beside each bar. No blended overall score. Missing results are omitted, not zero; concurrency, judges and scoring denominators differ.
 
