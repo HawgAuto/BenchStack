@@ -1,0 +1,42 @@
+{
+  "run_id": "ds41-1214-htr-w11-155v1-2xp6000",
+  "model_name": "DeepSeek-V4.1-Flash-1214 (HTR-W1.1 1.55bpw v1)",
+  "model_family": "DeepSeek-V4.1",
+  "engine": "SGLang 1.0 + HTR-W1.1 Native Packed CUDA MoE",
+  "quantization": "HTR-W1.1 rdna24 (~1.55 bpw routed MoE, K4/K5 dense/head, lm4 Engram)",
+  "accelerator": "2x RTX PRO 6000 Blackwell (RunPod)",
+  "accelerator_class": "cuda",
+  "concurrency_mode": "Batched (c=16-24)",
+  "memory_gib": 107.6,
+  "context_len": 262144,
+  "sampling": "temp=1.0, top_p=1.0, thinking=ON (effort=high), uncapped",
+  "status": "in_progress",
+  "date": "2026-12-18",
+  "co_resident": false,
+  "scores": {
+    "tooleval": {
+      "score": 91,
+      "raw": "125/138 (90.6%)",
+      "wall_s": 339.0,
+      "concurrency": 16
+    },
+    "humaneval_plus": {
+      "score": 93.29,
+      "raw": "153/164",
+      "out_tokens": 147474,
+      "wall_s": 1295.35,
+      "concurrency": 24
+    }
+  },
+  "ablations": {
+    "humaneval_plus_nothink": {
+      "score": 92.07,
+      "raw": "151/164",
+      "out_tokens": 33840,
+      "wall_s": 172.67,
+      "concurrency": 24,
+      "sampling": "thinking=OFF, temp=1.0, top_p=0.95"
+    }
+  },
+  "notes": "Public hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1 v1 (1.55 bpw, mean KL 0.1574, median KL 0.00408, Top-1 90.73%) served natively packed on SGLang 1.0 (56.7 GB VRAM/GPU on 2x RTX PRO 6000 Blackwell + CPU-pinned lm4 Engram, 14.18M KV pool, up to 393 tok/s batched decode). Official DeepSeek-V4.1 sampling (temp=1.0, top_p=1.0, thinking=ON effort=high, uncapped): ToolEval 91 (125/138; non-thinking ablation scored 93 = 129/138), HumanEval+ 93.29% (153/164; 1/164 hit a repetition loop past 23K tokens; non-thinking ablation 92.07% = 151/164). AA-Omniscience 600, AA-LCR 100, and TB2.1 Shard 1 currently in progress."
+}
