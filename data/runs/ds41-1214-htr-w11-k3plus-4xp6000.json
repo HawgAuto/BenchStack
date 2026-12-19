@@ -1,0 +1,60 @@
+{
+  "run_id": "ds41-1214-htr-w11-k3plus-4xp6000",
+  "model_name": "DeepSeek-V4.1-Flash-1214 (HTR-W1.1 K3Plus 3.125bpw)",
+  "model_family": "DeepSeek-V4.1",
+  "engine": "SGLang 1.0 + HTR-W1.1 Native Packed CUDA MoE (TP=4/EP=4)",
+  "quantization": "HTR-W1.1 rdna24 (K3 w13 / K3-K4 w2 routed MoE 3.125 bpw, K4/K5 dense/head, lm4 Engram)",
+  "accelerator": "4x RTX PRO 6000 Blackwell (RunPod)",
+  "accelerator_class": "cuda",
+  "concurrency_mode": "Batched (c=12-24)",
+  "memory_gib": 208.1,
+  "context_len": 262144,
+  "sampling": "temp=1.0, top_p=1.0, thinking=ON (effort=high), uncapped",
+  "status": "partial",
+  "date": "2026-12-19",
+  "co_resident": false,
+  "scores": {
+    "tooleval": {
+      "score": 93,
+      "raw": "129/138 (93.5%)",
+      "wall_s": 301.0,
+      "concurrency": 16
+    },
+    "humaneval_plus": {
+      "score": 95.73,
+      "raw": "157/164",
+      "out_tokens": 94173,
+      "wall_s": 461.5,
+      "concurrency": 24,
+      "suite_version": "local-humaneval-plus-repaired164-v2",
+      "questions_sha256": "88b19a543ae5e499c85fdfc7b79ff2db960015c0465848266a797a40236e8524"
+    },
+    "aa_omniscience": {
+      "score": 4.0,
+      "accuracy_pct": 49.83,
+      "hallucination_pct": 91.36,
+      "abstained": 26,
+      "total": 600,
+      "wall_s": 5067.9,
+      "concurrency": 12,
+      "judge": "AGY-native"
+    },
+    "aa_lcr": {
+      "score": 85.0,
+      "raw": "85/100",
+      "wall_s": 2239.0,
+      "concurrency": 8,
+      "judge": "AGY-native",
+      "loops": 0
+    },
+    "tb21_s01": {
+      "score": 50.0,
+      "raw": "4/8",
+      "scored": 8,
+      "wall_s": 4700.0,
+      "concurrency": 4,
+      "notes": "passed bn-fit-modify, break-filter-js-from-html, build-cython-ext, build-pmars; failed adaptive-rejection-sampler & caffe-cifar-10 (AgentTimeoutError), build-pov-ray, cancel-async-tasks; ran concurrently with Omniscience/LCR/Hermes20 load, single attempt (no retries)"
+    }
+  },
+  "notes": "Public hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1-K3Plus (3.125 bpw: w13=K3 on all 40 layers, w2=K4 on 15 Fisher-hot layers) served natively packed on SGLang 1.0 (TP=4/EP=4 on 4x RTX PRO 6000 Blackwell, CPU-pinned lm4 Engram). Official DeepSeek-V4.1 sampling (temp=1.0, top_p=1.0, thinking=ON effort=high, uncapped + loop guard). ToolEval 93 (129/138), HumanEval+ 95.73% (157/164 on CPU-qualified local-humaneval-plus-repaired164-v2), AA-Omniscience 600 +4.00 OI (49.83% acc = 299/600, 275 incorrect, 26 abstained; AGY-native Example-4), AA-LCR 100 85% (0 loops), TB2.1 Shard 1 50% (4/8). Hermes20 not on the leaderboard: the local-v3 harness was lost in the Dec-16 cleanup; an UPSTREAM-ORIGINAL stevibe/HermesAgent-20@57d7766 run (unrepaired; known-buggy HA-02/07/16/17/19) scored 1615/2000 (mean 80.75, 14/20 full) and is not comparable to local-v3 rows."
+}
