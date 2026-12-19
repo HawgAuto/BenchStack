@@ -28,6 +28,17 @@
       "wall_s": 323.0,
       "concurrency": 16
     },
+    "aa_omniscience": {
+      "score": -17.5,
+      "accuracy_pct": 37.0,
+      "hallucination_pct": 86.51,
+      "abstained": 48,
+      "partial": 3,
+      "total": 600,
+      "wall_s": 7770.2,
+      "concurrency": 12,
+      "judge": "claude-opus-5-5 (official AA grader prompt, default sampling; temperature not accepted by model)"
+    },
     "aa_lcr": {
       "score": 84.0,
       "raw": "84/100",
@@ -45,5 +56,5 @@
       "notes": "local-v3-repaired (5 verifier fixes applied to stevibe/HermesAgent-20@57d7766), same grader source as K3+ (core.mjs sha256 6583ed59…); non-pass: HA-07=70, HA-16=30, HA-17=50, HA-19=35"
     }
   },
-  "notes": "Public hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1-1.65bpw (mean KL 0.1404, median KL 0.00368, Top-1 91.27%, ΔPPL +0.157 vs official FP8/FP4) served natively packed on SGLang 1.0 (lmsysorg/sglang:v1.0.0, same build as the 1.55 v1 and K3+ runs; SGLANG_FP8_PAGED_MQA_LOGITS_TORCH=0 for SM120) on 2x RTX PRO 6000 Blackwell + CPU-pinned lm4 Engram. Official DeepSeek-V4.1 sampling, same suites/settings as K3+. ToolEval 91, HumanEval+ 95.73, Hermes-20 89.25, AA-LCR 84.0. Remaining suites pending."
+  "notes": "Public hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1-1.65bpw (mean KL 0.1404, median KL 0.00368, Top-1 91.27%, ΔPPL +0.157 vs official FP8/FP4) served natively packed on SGLang 1.0 (lmsysorg/sglang:v1.0.0, same build as the 1.55 v1 and K3+ runs; SGLANG_FP8_PAGED_MQA_LOGITS_TORCH=0 for SM120) on 2x RTX PRO 6000 Blackwell + CPU-pinned lm4 Engram. Official DeepSeek-V4.1 sampling, same suites/settings as K3+. ToolEval 91, HumanEval+ 95.73, Hermes-20 89.25, AA-Omni -17.5, AA-LCR 84.0. Remaining suites pending."
 }

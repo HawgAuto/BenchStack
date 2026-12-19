@@ -291,6 +291,11 @@
 <rect x="327.9141" y="661.5" width="20.08589999999998" height="12" rx="3" fill="#a99bff"/>
 <text class="score" x="532" y="672.5" text-anchor="end" font-size="15">-16.33</text>
 </g>
+<g class="chart-row">
+<text class="model-name" x="18" y="727.0" font-size="15"><tspan x="18" dy="0">DeepSeek-V4.1-Flash-1214</tspan><tspan x="18" dy="17"> (HTR-W1.1 1.65bpw)</tspan></text>
+<rect x="326.475" y="724.5" width="21.524999999999977" height="12" rx="3" fill="#64b5ff"/>
+<text class="score" x="532" y="735.5" text-anchor="end" font-size="15">-17.5</text>
+</g>
 </g>
 <g data-metric="aa_lcr" transform="translate(40 1987)">
 <rect width="550" height="738" rx="14" fill="#141e32" stroke="#2b3853"/>
