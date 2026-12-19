@@ -13,6 +13,15 @@
   "date": "2026-12-19",
   "co_resident": false,
   "scores": {
+    "humaneval_plus": {
+      "score": 94.51,
+      "raw": "155/164",
+      "out_tokens": 105419,
+      "wall_s": 685.48,
+      "concurrency": 24,
+      "suite_version": "local-humaneval-plus-repaired164-v2",
+      "questions_sha256": "88b19a543ae5e499c85fdfc7b79ff2db960015c0465848266a797a40236e8524"
+    },
     "hermes20": {
       "score": 92.5,
       "raw": "1850/2000",
@@ -30,5 +39,5 @@
       "notes": "Uncontested (--timeout-multiplier 2.0): passed bn-fit-modify, break-filter-js-from-html, build-cython-ext, build-pmars, build-pov-ray, cancel-async-tasks; AgentTimeoutError: adaptive-rejection-sampler, caffe-cifar-10"
     }
   },
-  "notes": "Public hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1-1.55v2 (mean KL 0.1809, median KL 0.00545, Top-1 89.94%, ΔPPL +0.240 vs official FP8/FP4) served natively packed on SGLang 1.0 (lmsysorg/sglang:v1.0.0, same build as the 1.55 v1 and K3+ runs; SGLANG_FP8_PAGED_MQA_LOGITS_TORCH=0 for SM120) on 2x RTX PRO 6000 Blackwell + CPU-pinned lm4 Engram. Official DeepSeek-V4.1 sampling, same suites/settings as K3+. Hermes-20 92.5, TB2.1 S1 75.0. Remaining suites pending."
+  "notes": "Public hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1-1.55v2 (mean KL 0.1809, median KL 0.00545, Top-1 89.94%, ΔPPL +0.240 vs official FP8/FP4) served natively packed on SGLang 1.0 (lmsysorg/sglang:v1.0.0, same build as the 1.55 v1 and K3+ runs; SGLANG_FP8_PAGED_MQA_LOGITS_TORCH=0 for SM120) on 2x RTX PRO 6000 Blackwell + CPU-pinned lm4 Engram. Official DeepSeek-V4.1 sampling, same suites/settings as K3+. HumanEval+ 94.51, Hermes-20 92.5, TB2.1 S1 75.0. Remaining suites pending."
 }
