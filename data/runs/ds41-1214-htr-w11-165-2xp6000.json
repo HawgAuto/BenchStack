@@ -1,0 +1,33 @@
+{
+  "run_id": "ds41-1214-htr-w11-165-2xp6000",
+  "model_name": "DeepSeek-V4.1-Flash-1214 (HTR-W1.1 1.65bpw)",
+  "model_family": "DeepSeek-V4.1",
+  "engine": "SGLang 1.0 + HTR-W1.1 Native Packed CUDA MoE (TP=2/EP=2)",
+  "quantization": "HTR-W1.1 rdna24 (1.645 bpw routed MoE: 14 Fisher-hot layers boosted, K4/K5 dense/head, lm4 Engram)",
+  "accelerator": "2x RTX PRO 6000 Blackwell (RunPod)",
+  "accelerator_class": "cuda",
+  "concurrency_mode": "Batched (c=12-24)",
+  "context_len": 262144,
+  "sampling": "temp=1.0, top_p=1.0, thinking=ON (effort=high), uncapped",
+  "status": "partial",
+  "date": "2026-12-19",
+  "co_resident": false,
+  "scores": {
+    "humaneval_plus": {
+      "score": 95.73,
+      "raw": "157/164",
+      "out_tokens": 89248,
+      "wall_s": 681.6,
+      "concurrency": 24,
+      "suite_version": "local-humaneval-plus-repaired164-v2",
+      "questions_sha256": "88b19a543ae5e499c85fdfc7b79ff2db960015c0465848266a797a40236e8524"
+    },
+    "tooleval": {
+      "score": 91,
+      "raw": "125/138 (90.6%)",
+      "wall_s": 323.0,
+      "concurrency": 16
+    }
+  },
+  "notes": "Public hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1-1.65bpw (mean KL 0.1404, median KL 0.00368, Top-1 91.27%, ΔPPL +0.157 vs official FP8/FP4) served natively packed on SGLang 1.0 (lmsysorg/sglang:v1.0.0, same build as the 1.55 v1 and K3+ runs; SGLANG_FP8_PAGED_MQA_LOGITS_TORCH=0 for SM120) on 2x RTX PRO 6000 Blackwell + CPU-pinned lm4 Engram. Official DeepSeek-V4.1 sampling, same suites/settings as K3+. ToolEval 91, HumanEval+ 95.73. Remaining suites pending."
+}
