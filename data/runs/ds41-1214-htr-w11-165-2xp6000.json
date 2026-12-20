@@ -14,6 +14,21 @@
   "date": "2026-12-19",
   "co_resident": false,
   "scores": {
+    "humaneval_plus": {
+      "score": 95.73,
+      "raw": "157/164",
+      "out_tokens": 89248,
+      "wall_s": 681.6,
+      "concurrency": 24,
+      "suite_version": "local-humaneval-plus-repaired164-v2",
+      "questions_sha256": "88b19a543ae5e499c85fdfc7b79ff2db960015c0465848266a797a40236e8524"
+    },
+    "tooleval": {
+      "score": 91,
+      "raw": "125/138 (90.6%)",
+      "wall_s": 323.0,
+      "concurrency": 16
+    },
     "aa_omniscience": {
       "score": -17.5,
       "accuracy_pct": 37.0,

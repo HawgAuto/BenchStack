@@ -105,8 +105,14 @@
 <text x="540" y="347" text-anchor="middle" font-size="11" font-weight="700" fill="#ff8fb3">CUDA</text>
 <text x="584" y="347" font-size="12.5" fill="#c9d6eb">Batched (c=12-24)</text>
 <text x="758" y="347" text-anchor="end" font-size="13" font-weight="600" fill="#dbe6fa">114.4 GiB</text>
-<text x="854" y="347" text-anchor="end" font-size="14" fill="#4f607d">—</text>
-<text x="956" y="347" text-anchor="end" font-size="14" fill="#4f607d">—</text>
+<text x="854" y="340" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">91</text>
+<text x="854" y="357" text-anchor="end" font-size="10.5" fill="#8fa3c0">125/138 · 5.4m</text>
+<rect x="776" y="365" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="776" y="365" width="71.0" height="4" rx="2" fill="#64b5ff"/>
+<text x="956" y="340" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">95.73%</text>
+<text x="956" y="357" text-anchor="end" font-size="10.5" fill="#8fa3c0">157/164 · 11.4m</text>
+<rect x="878" y="365" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="878" y="365" width="74.7" height="4" rx="2" fill="#64b5ff"/>
 <text x="1054" y="340" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">89.25</text>
 <text x="1054" y="357" text-anchor="end" font-size="10.5" fill="#8fa3c0">1785/2000 · 5.4m</text>
 <rect x="976" y="365" width="78" height="4" rx="2" fill="#1c2a42"/>
@@ -167,8 +173,14 @@
 <text x="540" y="483" text-anchor="middle" font-size="11" font-weight="700" fill="#ff8fb3">CUDA</text>
 <text x="584" y="483" font-size="12.5" fill="#c9d6eb">Batched (c=12-24)</text>
 <text x="758" y="483" text-anchor="end" font-size="13" font-weight="600" fill="#dbe6fa">108.5 GiB</text>
-<text x="854" y="483" text-anchor="end" font-size="14" fill="#4f607d">—</text>
-<text x="956" y="483" text-anchor="end" font-size="14" fill="#4f607d">—</text>
+<text x="854" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">89</text>
+<text x="854" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">123/138 · 5.2m</text>
+<rect x="776" y="501" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="776" y="501" width="69.4" height="4" rx="2" fill="#f582ae"/>
+<text x="956" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">94.51%</text>
+<text x="956" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">155/164 · 11.4m</text>
+<rect x="878" y="501" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="878" y="501" width="73.7" height="4" rx="2" fill="#f582ae"/>
 <text x="1054" y="476" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">92.5</text>
 <text x="1054" y="493" text-anchor="end" font-size="10.5" fill="#8fa3c0">1850/2000 · 5.2m</text>
 <rect x="976" y="501" width="78" height="4" rx="2" fill="#1c2a42"/>
