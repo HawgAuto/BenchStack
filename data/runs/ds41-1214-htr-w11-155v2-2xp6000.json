@@ -19,7 +19,7 @@
       "full_score_cases": 18,
       "wall_s": 313.9,
       "concurrency": 4,
-      "notes": "local-v3-repaired (5 verifier fixes applied to stevibe/HermesAgent-20@57d7766), same grader source as K3+ (core.mjs sha256 6583ed59…); non-pass: HA-16=30, HA-17=20"
+      "notes": "local-v3-repaired (5 verifier fixes applied to stevibe/HermesAgent-20@57d7766), same grader source as K3+ (core.mjs sha256 6583ed59\u2026); non-pass: HA-16=30, HA-17=20"
     },
     "tb21_s01": {
       "score": 75.0,
@@ -28,7 +28,27 @@
       "wall_s": 3371.6,
       "concurrency": 4,
       "notes": "Uncontested (--timeout-multiplier 2.0): passed bn-fit-modify, break-filter-js-from-html, build-cython-ext, build-pmars, build-pov-ray, cancel-async-tasks; AgentTimeoutError: adaptive-rejection-sampler, caffe-cifar-10"
+    },
+    "aa_omniscience": {
+      "score": -15.4,
+      "accuracy_pct": 38.29,
+      "hallucination_pct": 86.99,
+      "abstained": 46,
+      "partial": 2,
+      "total": 598,
+      "wall_s": 9382.3,
+      "concurrency": 12,
+      "judge": "claude-opus-5-5 (official AA grader prompt, default sampling; temperature not accepted by model)",
+      "note": "598/600 graded; ids 263+590 lost when pod hit deadline"
+    },
+    "aa_lcr": {
+      "score": 83.0,
+      "raw": "83/100",
+      "wall_s": 3115.8,
+      "concurrency": 8,
+      "judge": "claude-opus-5-5 (official AA grader prompt, default sampling; temperature not accepted by model)",
+      "loops": 0
     }
   },
-  "notes": "Public hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1-1.55v2 (mean KL 0.1809, median KL 0.00545, Top-1 89.94%, ΔPPL +0.240 vs official FP8/FP4) served natively packed on SGLang 1.0 (lmsysorg/sglang:v1.0.0, same build as the 1.55 v1 and K3+ runs; SGLANG_FP8_PAGED_MQA_LOGITS_TORCH=0 for SM120) on 2x RTX PRO 6000 Blackwell + CPU-pinned lm4 Engram. Official DeepSeek-V4.1 sampling, same suites/settings as K3+. Hermes-20 92.5, TB2.1 S1 75.0. Remaining suites pending."
+  "notes": "Public hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1-1.55v2 (mean KL 0.1809, median KL 0.00545, Top-1 89.94%, \u0394PPL +0.240 vs official FP8/FP4) served natively packed on SGLang 1.0 (lmsysorg/sglang:v1.0.0, same build as the 1.55 v1 and K3+ runs; SGLANG_FP8_PAGED_MQA_LOGITS_TORCH=0 for SM120) on 2x RTX PRO 6000 Blackwell + CPU-pinned lm4 Engram. Official DeepSeek-V4.1 sampling, same suites/settings as K3+. Hermes-20 92.5, TB2.1 S1 75.0. Remaining suites pending."
 }

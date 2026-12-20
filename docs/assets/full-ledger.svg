@@ -434,8 +434,14 @@
 <text x="1054" y="969" text-anchor="end" font-size="10.5" fill="#8fa3c0">1850/2000 · 5.2m</text>
 <rect x="976" y="977" width="78" height="4" rx="2" fill="#1c2a42"/>
 <rect x="976" y="977" width="72.2" height="4" rx="2" fill="#d7dd80"/>
-<text x="1152" y="959" text-anchor="end" font-size="14" fill="#4f607d">—</text>
-<text x="1244" y="959" text-anchor="end" font-size="14" fill="#4f607d">—</text>
+<text x="1152" y="952" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">-15.4</text>
+<text x="1152" y="969" text-anchor="end" font-size="10.5" fill="#8fa3c0">38.29% / 86.99%</text>
+<rect x="1074" y="977" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="1074" y="977" width="33.0" height="4" rx="2" fill="#d7dd80"/>
+<text x="1244" y="952" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">83%</text>
+<text x="1244" y="969" text-anchor="end" font-size="10.5" fill="#8fa3c0">83/100 · 51.9m</text>
+<rect x="1166" y="977" width="78" height="4" rx="2" fill="#1c2a42"/>
+<rect x="1166" y="977" width="64.7" height="4" rx="2" fill="#d7dd80"/>
 <text x="1344" y="952" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">75%</text>
 <text x="1344" y="969" text-anchor="end" font-size="10.5" fill="#8fa3c0">6/8 · 56.2m</text>
 <rect x="1266" y="977" width="78" height="4" rx="2" fill="#1c2a42"/>

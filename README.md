@@ -3,7 +3,7 @@
 > **Reproducible local model + engine + accelerator benchmarks on AMD Strix Halo (`gfx1151` GPU + `XDNA2` Zero-GPU NPU) & CUDA workstations.**
 > *Auto-generated from [`data/runs/`](data/runs/) · Latest run `2026-12-19` · [Open the interactive dashboard](https://hawgauto.github.io/BenchStack/)*
 
-![BenchStack Full Ledger](docs/assets/full-ledger.svg?v=dba41181)
+![BenchStack Full Ledger](docs/assets/full-ledger.svg?v=33aaab12)
 
 ## Full Ledger — All Verified Local Model + Engine Combos
 
@@ -22,7 +22,7 @@ Matches the **Full Ledger** view on the [interactive dashboard](https://hawgauto
 | **Qwen4-35B-A3B (Halogen 0.22.3 HT4)**<br><sub>HT4 (4-bit, 512K KV pool)</sub> | halogen-flash-server 0.22.3<br><sub>2026-12-07 · complete</sub> | 🔴 GPU | B=1 Solo | 18 GiB | **93**<br><sub>129/138 (93.48%) · 6.5m</sub> | **92.68%**<br><sub>152/164 · 13.3m</sub> | **86.75**<br><sub>1735/2000 · 8.4m</sub> | **2**<br><sub>22.67% acc / 26.72% hall · 59.1m</sub> | **73%**<br><sub>73/100 · 44.7m</sub> | **62.5%**<br><sub>5/8 · 195.0m</sub> | ★ **79.14 t/s**<br><sub>E2E 56.59 t/s · TTFT p50 332ms · 168/168 turns · recorded · 4.3m</sub> |
 | **Qwen4-35B-A3B (HTR-SO4 · 1207 MTP)**<br><sub>SO4-K5.0 backbone + SO4-K3.0 MoE + NVMe PLE + 1207 Calibrated MTP</sub> | HTR-xdna-server (Zero-GPU NPU)<br><sub>2026-12-07 · complete</sub> | 🟢 NPU | B=1 Solo | 14.9 GiB | **90**<br><sub>122/138 (88.41%) · 10.7m</sub> | **92.68%**<br><sub>152/164 · 30.2m</sub> | **90.25**<br><sub>1805/2000 · 10.4m</sub> | **-4.5**<br><sub>18.17% acc / 27.7% hall · 94.8m</sub> | **81%**<br><sub>81/100 · 144.0m</sub> | **62.5%**<br><sub>5/8 · 239.6m</sub> | **35.37 t/s**<br><sub>E2E 24.59 t/s · TTFT p50 838ms · 168/168 turns · recorded · 10.5m</sub> |
 | **LFM3-1.7B (HTR-SO4 v2 K5)**<br><sub>SO4-K5.0 (5.00 BPW, v2 calibrated) + DSpark-SO4-K5 + M=8 N-gram</sub> | HTR-xdna-server (Zero-GPU NPU)<br><sub>2026-12-08 · partial</sub> | 🟢 NPU | B=1 Solo | 1.7 GiB | **86**<br><sub>117/138 (84.78%) · 34.5m</sub> | **93.29%**<br><sub>153/164 · 174.1m</sub> | **85.5**<br><sub>1710/2000 · 15.1m</sub> | **1.5**<br><sub>4.83% acc / 3.5% hall · 288.2m</sub> | — | — | **16.33 t/s**<br><sub>E2E 15.00 t/s · TTFT p50 806ms · 168/168 turns · recorded · 23.1m</sub> |
-| **DeepSeek-V4.1-Flash-1214 (HTR-W1.1 1.55bpw v2)**<br><sub>HTR-W1.1 rdna24 (1.552 bpw routed MoE: 14 hot layers boosted / 11 quiet trimmed, K4/K5 dense/head, lm4 Engram)</sub> | SGLang 1.0 + HTR-W1.1 Native Packed CUDA MoE (TP=2/EP=2)<br><sub>2026-12-19 · partial</sub> | 🔴 GPU | Batched (c=12-24) | — | — | — | **92.5**<br><sub>1850/2000 · 5.2m</sub> | — | — | **75%**<br><sub>6/8 · 56.2m</sub> | — |
+| **DeepSeek-V4.1-Flash-1214 (HTR-W1.1 1.55bpw v2)**<br><sub>HTR-W1.1 rdna24 (1.552 bpw routed MoE: 14 hot layers boosted / 11 quiet trimmed, K4/K5 dense/head, lm4 Engram)</sub> | SGLang 1.0 + HTR-W1.1 Native Packed CUDA MoE (TP=2/EP=2)<br><sub>2026-12-19 · partial</sub> | 🔴 GPU | Batched (c=12-24) | — | — | — | **92.5**<br><sub>1850/2000 · 5.2m</sub> | **-15.4**<br><sub>38.29% acc / 86.99% hall · 156.4m</sub> | **83%**<br><sub>83/100 · 51.9m</sub> | **75%**<br><sub>6/8 · 56.2m</sub> | — |
 | **DeepSeek-V4.1-Flash-1214 (HTR-W1.1 1.65bpw)**<br><sub>HTR-W1.1 rdna24 (1.645 bpw routed MoE: 14 Fisher-hot layers boosted, K4/K5 dense/head, lm4 Engram)</sub> | SGLang 1.0 + HTR-W1.1 Native Packed CUDA MoE (TP=2/EP=2)<br><sub>2026-12-19 · partial</sub> | 🔴 GPU | Batched (c=12-24) | — | — | — | **89.25**<br><sub>1785/2000 · 5.4m</sub> | **-17.5**<br><sub>37% acc / 86.51% hall · 129.5m</sub> | **84%**<br><sub>84/100 · 44.9m</sub> | **75%**<br><sub>6/8 · 101.9m</sub> | — |
 
 ---
@@ -30,7 +30,7 @@ Matches the **Full Ledger** view on the [interactive dashboard](https://hawgauto
 <details>
 <summary><strong>View Ranked Bar-Chart Score Atlas (per-suite charts)</strong></summary>
 
-![BenchStack benchmark score atlas](docs/assets/score-atlas.svg?v=c5c86c11)
+![BenchStack benchmark score atlas](docs/assets/score-atlas.svg?v=7cfa7835)
 
 Each benchmark lists the highest score first, with the model and configuration beside each bar. No blended overall score. Missing results are omitted, not zero; concurrency, judges and scoring denominators differ.
 
