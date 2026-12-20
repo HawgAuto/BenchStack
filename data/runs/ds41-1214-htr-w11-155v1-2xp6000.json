@@ -7,7 +7,7 @@
   "accelerator": "2x RTX PRO 6000 Blackwell (RunPod)",
   "accelerator_class": "cuda",
   "concurrency_mode": "Batched (c=16-24)",
-  "memory_gib": 107.6,
+  "memory_gib": 108.5,
   "context_len": 262144,
   "sampling": "temp=1.0, top_p=1.0, thinking=ON (effort=high), uncapped",
   "status": "partial",
@@ -55,5 +55,5 @@
       "questions_sha256": "88b19a543ae5e499c85fdfc7b79ff2db960015c0465848266a797a40236e8524"
     }
   },
-  "notes": "Public hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1 v1 (1.55 bpw, mean KL 0.1574, median KL 0.00408, Top-1 90.73%) served natively packed on SGLang 1.0 (56.7 GB VRAM/GPU on 2x RTX PRO 6000 Blackwell + CPU-pinned lm4 Engram, 14.18M KV pool, up to 393 tok/s batched decode). Official DeepSeek-V4.1 sampling (temp=1.0, top_p=1.0, thinking=ON effort=high, uncapped). Completed 5 BenchStack-aligned suites: ToolEval 91 (125/138; non-thinking ablation 93 = 129/138), HumanEval+ 95.12% (156/164 on CPU-qualified local-humaneval-plus-repaired164-v2, sha256 88b19a54..., 685.2s, c=24; 4/5 repaired tasks pass, 6 genuine assertion fails + 2 wall-guard stalls on HE/32 & HE/145), AA-Omniscience 600 -16.33 OI (36.17% acc = 217/600 beating Maya-XS 33.83%, 315 incorrect, 5 partial, 63 abstained, audited verbatim Example-4 AGY-native), AA-LCR 100 82.0% (82/100, only 1 loop vs Maya-XS 36/100 w/ 35 loops, 1932.4s across 30 ~100K-tok doc packs, AGY-native), TB2.1 Shard 1 62.5% (5/8: bn-fit-modify, break-filter-js-from-html, build-pmars, build-pov-ray, build-cython-ext)."
+  "notes": "Public hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1 v1 (1.55 bpw, frozen 6-domain KL 0.2036 std / 0.2055 overlap-free, Top-1 86.02%, Top-5 97.33% (196,608-token eval_6domain_disjoint)) served natively packed on SGLang 1.0 (56.7 GB VRAM/GPU on 2x RTX PRO 6000 Blackwell + CPU-pinned lm4 Engram, 14.18M KV pool, up to 393 tok/s batched decode). Official DeepSeek-V4.1 sampling (temp=1.0, top_p=1.0, thinking=ON effort=high, uncapped). Completed 5 BenchStack-aligned suites: ToolEval 91 (125/138; non-thinking ablation 93 = 129/138), HumanEval+ 95.12% (156/164 on CPU-qualified local-humaneval-plus-repaired164-v2, sha256 88b19a54..., 685.2s, c=24; 4/5 repaired tasks pass, 6 genuine assertion fails + 2 wall-guard stalls on HE/32 & HE/145), AA-Omniscience 600 -16.33 OI (36.17% acc = 217/600 beating Maya-XS 33.83%, 315 incorrect, 5 partial, 63 abstained, audited verbatim Example-4 AGY-native), AA-LCR 100 82.0% (82/100, only 1 loop vs Maya-XS 36/100 w/ 35 loops, 1932.4s across 30 ~100K-tok doc packs, AGY-native), TB2.1 Shard 1 62.5% (5/8: bn-fit-modify, break-filter-js-from-html, build-pmars, build-pov-ray, build-cython-ext). Model Mem = manifest weight total excluding the CPU-pinned lm4 Engram sidecars (engram_ssd/), GiB."
 }

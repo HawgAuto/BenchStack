@@ -7,6 +7,7 @@
   "accelerator": "2x RTX PRO 6000 Blackwell (RunPod)",
   "accelerator_class": "cuda",
   "concurrency_mode": "Batched (c=12-24)",
+  "memory_gib": 114.4,
   "context_len": 262144,
   "sampling": "temp=1.0, top_p=1.0, thinking=ON (effort=high), uncapped",
   "status": "partial",
@@ -38,7 +39,7 @@
       "full_score_cases": 16,
       "wall_s": 323.0,
       "concurrency": 4,
-      "notes": "local-v3-repaired (5 verifier fixes applied to stevibe/HermesAgent-20@57d7766), same grader source as K3+ (core.mjs sha256 6583ed59…); non-pass: HA-07=70, HA-16=30, HA-17=50, HA-19=35"
+      "notes": "local-v3-repaired (5 verifier fixes applied to stevibe/HermesAgent-20@57d7766), same grader source as K3+ (core.mjs sha256 6583ed59\u2026); non-pass: HA-07=70, HA-16=30, HA-17=50, HA-19=35"
     },
     "tb21_s01": {
       "score": 75.0,
@@ -49,5 +50,5 @@
       "notes": "Uncontested (--timeout-multiplier 2.0): passed bn-fit-modify, break-filter-js-from-html, build-cython-ext, build-pmars, build-pov-ray, cancel-async-tasks; AgentTimeoutError: adaptive-rejection-sampler, caffe-cifar-10"
     }
   },
-  "notes": "Public hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1-1.65bpw (mean KL 0.1404, median KL 0.00368, Top-1 91.27%, ΔPPL +0.157 vs official FP8/FP4) served natively packed on SGLang 1.0 (lmsysorg/sglang:v1.0.0, same build as the 1.55 v1 and K3+ runs; SGLANG_FP8_PAGED_MQA_LOGITS_TORCH=0 for SM120) on 2x RTX PRO 6000 Blackwell + CPU-pinned lm4 Engram. Official DeepSeek-V4.1 sampling, same suites/settings as K3+. Hermes-20 89.25, AA-Omni -17.5, AA-LCR 84.0, TB2.1 S1 75.0. Remaining suites pending."
+  "notes": "Public hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1-1.65bpw (frozen 6-domain KLD evaluation still running, scores pending) served natively packed on SGLang 1.0 (lmsysorg/sglang:v1.0.0, same build as the 1.55 v1 and K3+ runs; SGLANG_FP8_PAGED_MQA_LOGITS_TORCH=0 for SM120) on 2x RTX PRO 6000 Blackwell + CPU-pinned lm4 Engram. Official DeepSeek-V4.1 sampling, same suites/settings as K3+. Hermes-20 89.25, AA-Omni -17.5, AA-LCR 84.0, TB2.1 S1 75.0. Remaining suites pending. Model Mem = manifest weight total excluding the CPU-pinned lm4 Engram sidecars (engram_ssd/), GiB."
 }
