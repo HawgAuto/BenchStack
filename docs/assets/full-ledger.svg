@@ -26,7 +26,7 @@
 <text x="45" y="206" font-size="14" font-weight="700" fill="#eef3ff">DeepSeek-V4.1-Flash-1214 (HTR-W1.…</text>
 <text x="45" y="225" font-size="11.5" fill="#8fa3c0">HTR-W1.1 rdna24 (K3 w13 / K3-K4 w2 routed M…</text>
 <text x="328" y="206" font-size="13" fill="#dbe6fa">SGLang 1.0 + HTR-W1.1 Nat…</text>
-<text x="328" y="225" font-size="11.5" fill="#8fa3c0">2026-12-19 · partial</text>
+<text x="328" y="225" font-size="11.5" fill="#8fa3c0">2026-12-19 · complete</text>
 <rect x="516" y="196" width="48" height="22" rx="11" fill="#351929" stroke="#7d3457"/>
 <text x="540" y="211" text-anchor="middle" font-size="11" font-weight="700" fill="#ff8fb3">CUDA</text>
 <text x="584" y="211" font-size="12.5" fill="#c9d6eb">Batched (c=12-24)</text>
@@ -100,7 +100,7 @@
 <text x="45" y="342" font-size="14" font-weight="700" fill="#eef3ff">DeepSeek-V4.1-Flash-1214 (HTR-W1.…</text>
 <text x="45" y="361" font-size="11.5" fill="#8fa3c0">HTR-W1.1 rdna24 (1.645 bpw routed MoE: 14 F…</text>
 <text x="328" y="342" font-size="13" fill="#dbe6fa">SGLang 1.0 + HTR-W1.1 Nat…</text>
-<text x="328" y="361" font-size="11.5" fill="#8fa3c0">2026-12-19 · partial</text>
+<text x="328" y="361" font-size="11.5" fill="#8fa3c0">2026-12-19 · complete</text>
 <rect x="516" y="332" width="48" height="22" rx="11" fill="#351929" stroke="#7d3457"/>
 <text x="540" y="347" text-anchor="middle" font-size="11" font-weight="700" fill="#ff8fb3">CUDA</text>
 <text x="584" y="347" font-size="12.5" fill="#c9d6eb">Batched (c=12-24)</text>
@@ -168,7 +168,7 @@
 <text x="45" y="478" font-size="14" font-weight="700" fill="#eef3ff">DeepSeek-V4.1-Flash-1214 (HTR-W1.…</text>
 <text x="45" y="497" font-size="11.5" fill="#8fa3c0">HTR-W1.1 rdna24 (1.552 bpw routed MoE: 14 h…</text>
 <text x="328" y="478" font-size="13" fill="#dbe6fa">SGLang 1.0 + HTR-W1.1 Nat…</text>
-<text x="328" y="497" font-size="11.5" fill="#8fa3c0">2026-12-19 · partial</text>
+<text x="328" y="497" font-size="11.5" fill="#8fa3c0">2026-12-19 · complete</text>
 <rect x="516" y="468" width="48" height="22" rx="11" fill="#351929" stroke="#7d3457"/>
 <text x="540" y="483" text-anchor="middle" font-size="11" font-weight="700" fill="#ff8fb3">CUDA</text>
 <text x="584" y="483" font-size="12.5" fill="#c9d6eb">Batched (c=12-24)</text>

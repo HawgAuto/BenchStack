@@ -10,7 +10,7 @@
   "memory_gib": 208.1,
   "context_len": 262144,
   "sampling": "temp=1.0, top_p=1.0, thinking=ON (effort=high), uncapped",
-  "status": "partial",
+  "status": "complete",
   "date": "2026-12-19",
   "co_resident": false,
   "scores": {

@@ -10,7 +10,7 @@
   "memory_gib": 108.5,
   "context_len": 262144,
   "sampling": "temp=1.0, top_p=1.0, thinking=ON (effort=high), uncapped",
-  "status": "partial",
+  "status": "complete",
   "date": "2026-12-19",
   "co_resident": false,
   "scores": {
@@ -66,5 +66,5 @@
       "loops": 0
     }
   },
-  "notes": "Public hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1-1.55v2 (frozen 6-domain KL 0.2247 std / 0.2250 overlap-free, Top-1 85.23%, Top-5 97.05% (196,608-token eval_6domain_disjoint)) served natively packed on SGLang 1.0 (lmsysorg/sglang:v1.0.0, same build as the 1.55 v1 and K3+ runs; SGLANG_FP8_PAGED_MQA_LOGITS_TORCH=0 for SM120) on 2x RTX PRO 6000 Blackwell + CPU-pinned lm4 Engram. Official DeepSeek-V4.1 sampling, same suites/settings as K3+. Hermes-20 92.5, TB2.1 S1 75.0. Remaining suites pending. Model Mem = manifest weight total excluding the CPU-pinned lm4 Engram sidecars (engram_ssd/), GiB."
+  "notes": "Public hstolte/DeepSeek-V4.1-Flash-1214-HTR-W1.1-1.55v2 (frozen 6-domain KL 0.2247 std / 0.2250 overlap-free, Top-1 85.23%, Top-5 97.05% (196,608-token eval_6domain_disjoint)) served natively packed on SGLang 1.0 (lmsysorg/sglang:v1.0.0, same build as the 1.55 v1 and K3+ runs; SGLANG_FP8_PAGED_MQA_LOGITS_TORCH=0 for SM120) on 2x RTX PRO 6000 Blackwell + CPU-pinned lm4 Engram. Official DeepSeek-V4.1 sampling, same suites/settings as K3+. ToolEval 89, HumanEval+ 94.51, Hermes-20 92.5, AA-Omni -15.4, AA-LCR 83.0, TB2.1 S1 75.0. Model Mem = manifest weight total excluding the CPU-pinned lm4 Engram sidecars (engram_ssd/), GiB."
 }
