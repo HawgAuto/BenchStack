@@ -3,7 +3,7 @@
 > **Reproducible local model + engine + accelerator benchmarks on AMD Strix Halo (`gfx1151` GPU + `XDNA2` Zero-GPU NPU) & CUDA workstations.**
 > *Auto-generated from [`data/runs/`](data/runs/) · Latest run `2026-12-19` · [Open the interactive dashboard](https://hawgauto.github.io/BenchStack/)*
 
-![BenchStack Full Ledger](docs/assets/full-ledger.svg?v=1fc593e9)
+![BenchStack Full Ledger](docs/assets/full-ledger.svg?v=ec5e09e8)
 
 ## Full Ledger — All Verified Local Model + Engine Combos
 
@@ -23,14 +23,14 @@ Matches the **Full Ledger** view on the [interactive dashboard](https://hawgauto
 | **Qwen4-35B-A3B (HTR-SO4 · 1207 MTP)**<br><sub>SO4-K5.0 backbone + SO4-K3.0 MoE + NVMe PLE + 1207 Calibrated MTP</sub> | HTR-xdna-server (Zero-GPU NPU)<br><sub>2026-12-07 · complete</sub> | 🟢 NPU | B=1 Solo | 14.9 GiB | **90**<br><sub>122/138 (88.41%) · 10.7m</sub> | **92.68%**<br><sub>152/164 · 30.2m</sub> | **90.25**<br><sub>1805/2000 · 10.4m</sub> | **-4.5**<br><sub>18.17% acc / 27.7% hall · 94.8m</sub> | **81%**<br><sub>81/100 · 144.0m</sub> | **62.5%**<br><sub>5/8 · 239.6m</sub> | **35.37 t/s**<br><sub>E2E 24.59 t/s · TTFT p50 838ms · 168/168 turns · recorded · 10.5m</sub> |
 | **LFM3-1.7B (HTR-SO4 v2 K5)**<br><sub>SO4-K5.0 (5.00 BPW, v2 calibrated) + DSpark-SO4-K5 + M=8 N-gram</sub> | HTR-xdna-server (Zero-GPU NPU)<br><sub>2026-12-08 · partial</sub> | 🟢 NPU | B=1 Solo | 1.7 GiB | **86**<br><sub>117/138 (84.78%) · 34.5m</sub> | **93.29%**<br><sub>153/164 · 174.1m</sub> | **85.5**<br><sub>1710/2000 · 15.1m</sub> | **1.5**<br><sub>4.83% acc / 3.5% hall · 288.2m</sub> | — | — | **16.33 t/s**<br><sub>E2E 15.00 t/s · TTFT p50 806ms · 168/168 turns · recorded · 23.1m</sub> |
 | **DeepSeek-V4.1-Flash-1214 (HTR-W1.1 1.55bpw v2)**<br><sub>HTR-W1.1 rdna24 (1.552 bpw routed MoE: 14 hot layers boosted / 11 quiet trimmed, K4/K5 dense/head, lm4 Engram)</sub> | SGLang 1.0 + HTR-W1.1 Native Packed CUDA MoE (TP=2/EP=2)<br><sub>2026-12-19 · partial</sub> | 🔴 GPU | Batched (c=12-24) | — | **89**<br><sub>123/138 (89.1%) · 5.2m</sub> | **94.51%**<br><sub>155/164 · 11.4m</sub> | **92.5**<br><sub>1850/2000 · 5.2m</sub> | — | — | **75%**<br><sub>6/8 · 56.2m</sub> | — |
-| **DeepSeek-V4.1-Flash-1214 (HTR-W1.1 1.65bpw)**<br><sub>HTR-W1.1 rdna24 (1.645 bpw routed MoE: 14 Fisher-hot layers boosted, K4/K5 dense/head, lm4 Engram)</sub> | SGLang 1.0 + HTR-W1.1 Native Packed CUDA MoE (TP=2/EP=2)<br><sub>2026-12-19 · partial</sub> | 🔴 GPU | Batched (c=12-24) | — | **91**<br><sub>125/138 (90.6%) · 5.4m</sub> | **95.73%**<br><sub>157/164 · 11.4m</sub> | **89.25**<br><sub>1785/2000 · 5.4m</sub> | **-17.5**<br><sub>37% acc / 86.51% hall · 129.5m</sub> | **84%**<br><sub>84/100 · 44.9m</sub> | — | — |
+| **DeepSeek-V4.1-Flash-1214 (HTR-W1.1 1.65bpw)**<br><sub>HTR-W1.1 rdna24 (1.645 bpw routed MoE: 14 Fisher-hot layers boosted, K4/K5 dense/head, lm4 Engram)</sub> | SGLang 1.0 + HTR-W1.1 Native Packed CUDA MoE (TP=2/EP=2)<br><sub>2026-12-19 · partial</sub> | 🔴 GPU | Batched (c=12-24) | — | — | — | **89.25**<br><sub>1785/2000 · 5.4m</sub> | **-17.5**<br><sub>37% acc / 86.51% hall · 129.5m</sub> | **84%**<br><sub>84/100 · 44.9m</sub> | **75%**<br><sub>6/8 · 101.9m</sub> | — |
 
 ---
 
 <details>
 <summary><strong>View Ranked Bar-Chart Score Atlas (per-suite charts)</strong></summary>
 
-![BenchStack benchmark score atlas](docs/assets/score-atlas.svg?v=7dbeacee)
+![BenchStack benchmark score atlas](docs/assets/score-atlas.svg?v=6476a9b3)
 
 Each benchmark lists the highest score first, with the model and configuration beside each bar. No blended overall score. Missing results are omitted, not zero; concurrency, judges and scoring denominators differ.
 
