@@ -35,7 +35,7 @@
       "full_score_cases": 18,
       "wall_s": 313.9,
       "concurrency": 4,
-      "notes": "local-v3-repaired (5 verifier fixes applied to stevibe/HermesAgent-20@57d7766), same grader source as K3+ (core.mjs sha256 6583ed59\u2026); non-pass: HA-16=30, HA-17=20"
+      "notes": "htr-hermes20-repaired:v3 (upstream 57d7766 + 5 scorer edits, core.mjs sha256 6583ed59...) - stopgap rebuild, NOT the byte-exact local-v3 (core.mjs 1d60c815, rebuilt 2026-12-19 as htr-bench-hermes20:v3-recon-20261219); local-v3 rerun pending; non-pass: HA-16=30, HA-17=20"
     },
     "tb21_s01": {
       "score": 75.0,
