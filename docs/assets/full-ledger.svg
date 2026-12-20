@@ -428,14 +428,8 @@
 <text x="540" y="959" text-anchor="middle" font-size="11" font-weight="700" fill="#ff8fb3">CUDA</text>
 <text x="584" y="959" font-size="12.5" fill="#c9d6eb">Batched (c=12-24)</text>
 <text x="758" y="959" text-anchor="end" font-size="13" font-weight="600" fill="#dbe6fa">—</text>
-<text x="854" y="952" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">89</text>
-<text x="854" y="969" text-anchor="end" font-size="10.5" fill="#8fa3c0">123/138 · 5.2m</text>
-<rect x="776" y="977" width="78" height="4" rx="2" fill="#1c2a42"/>
-<rect x="776" y="977" width="69.4" height="4" rx="2" fill="#d7dd80"/>
-<text x="956" y="952" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">94.51%</text>
-<text x="956" y="969" text-anchor="end" font-size="10.5" fill="#8fa3c0">155/164 · 11.4m</text>
-<rect x="878" y="977" width="78" height="4" rx="2" fill="#1c2a42"/>
-<rect x="878" y="977" width="73.7" height="4" rx="2" fill="#d7dd80"/>
+<text x="854" y="959" text-anchor="end" font-size="14" fill="#4f607d">—</text>
+<text x="956" y="959" text-anchor="end" font-size="14" fill="#4f607d">—</text>
 <text x="1054" y="952" text-anchor="end" font-size="14.5" font-weight="700" fill="#eef3ff">92.5</text>
 <text x="1054" y="969" text-anchor="end" font-size="10.5" fill="#8fa3c0">1850/2000 · 5.2m</text>
 <rect x="976" y="977" width="78" height="4" rx="2" fill="#1c2a42"/>
